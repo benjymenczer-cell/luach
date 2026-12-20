@@ -1,0 +1,73 @@
+// ---- Shnayim Mikra ----
+const ALY = ["Rishon", "Sheni", "Shlishi", "Revi'i", "Chamishi", "Shishi", "Shevi'i"];
+const ALYH = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי"];
+let smWeek = 0, smOpen = null, smCache = {};
+const stam = s => s.replace(/\{[פס]\}/g, " ").replace(/[\u0591-\u05C7]/g, m => m === "\u05BE" ? " " : "").replace(/[׃|]/g, "").replace(/\s+/g, " ").trim();
+const tamim = s => S.taamim === false ? s.replace(/[\u0591-\u05AF\u05BD]/g, "") : s;
+// The Shabbos of the parsha to learn: the first Shabbos from today (offset by weeks) that has a weekly parsha.
+function smShabbos(off) {
+  let rd = todayRd + ((6 - dow(todayRd)) % 7);
+  let found = 0;
+  const step = off >= 0 ? 7 : -7;
+  for (let i = 0; i < 80; i++) { if (parsha(rd)) { if (found === Math.abs(off)) return rd; found++; } rd += step; }
+  return rd;
+}
+const smParts = name => name.split("–").map(p => PAR.indexOf(p)).filter(i => i >= 0);
+const smKey = rd => "sm:" + heb(rd).y + ":" + parsha(rd);
+const smGet = rd => { try { return JSON.parse(localStorage.getItem(smKey(rd)) || "{}"); } catch (e) { return {}; } };
+const smSet = (rd, v) => { try { localStorage.setItem(smKey(rd), JSON.stringify(v)); } catch (e) {} };
+const rCache = {};
+async function smRashi(i) { if (!rCache[i]) rCache[i] = fetch("sm/r" + i + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); return rCache[i]; }
+async function smLoad(i) { if (!smCache[i]) smCache[i] = fetch("sm/" + i + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); return smCache[i]; }
+function smCount(rd) { const d = smGet(rd), parts = smParts(parsha(rd)); let done = 0; parts.forEach(p => ALY.forEach((_, a) => { if (d[p + ":" + a]) done++; })); return [done, parts.length * 7]; }
+
+async function drawSM() {
+  const rd = smShabbos(smWeek), name = parsha(rd), parts = smParts(name), g = gDate(rd), d = smGet(rd);
+  if (smOpen) return drawReader(rd, smOpen.p, smOpen.a);
+  $("smRead").hidden = true; $("smList").hidden = false;
+  let data;
+  try { data = await Promise.all(parts.map(smLoad)); } catch (e) { $("smList").innerHTML = '<div class="card">Could not load the text. Open the app once with a connection; after that it works offline.</div>'; return; }
+  const [done, tot] = smCount(rd);
+  $("smList").innerHTML = (smWeek === 0 ? learnHTML() + '<div class="sec" style="margin:18px 0 8px">Shnayim Mikra</div>' : "") + `<div class="card">
+    <div class="smh"><div><b style="font-size:20px">${esc(name)}</b><p class="gd">For Shabbos ${g.d} ${GM[g.m]}</p></div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p></div>
+    <div class="prog"><i style="width:${Math.round(done / tot * 100)}%"></i></div>
+    <p class="gd">${done === tot ? "Shnayim mikra ve'echad targum complete" : done + " of " + tot + " aliyos done"}</p>
+    ${data.map((x, k) => `${parts.length > 1 ? `<div class="sec">${esc(name.split("–")[k])}</div>` : ""}<div>${x.aliyot.map((al, a) => {
+      const on = !!d[parts[k] + ":" + a];
+      return `<div class="al"><button class="tick ${on ? "on" : ""}" data-p="${parts[k]}" data-a="${a}" aria-label="${ALY[a]} ${on ? "done" : "not done"}" aria-pressed="${on}">✓</button>
+        <div><b>${ALY[a]} <span class="he" style="color:var(--mute);font-weight:500">${ALYH[a]}</span></b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small></div>
+        <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">Read</button></div>`; }).join("")}</div>`).join("")}
+    ${done ? '<button class="chip" id="smReset" style="margin-top:14px">Clear ticks</button>' : ""}
+  </div><p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
+  fillLearn();
+}
+
+async function drawReader(rd, p, a) {
+  $("smList").hidden = true; $("smRead").hidden = false;
+  let x, rashi = null; try { x = await smLoad(p); if (S.rashi) rashi = await smRashi(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text. Open it once with a connection; after that it works offline.</div>'; return; }
+  const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
+  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
+      <div class="tg2"${S.tikkun ? " hidden" : ""}><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
+    <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">Shnayim Mikra</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">Tikkun</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">With trop</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">Without trop</button></div>
+    <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
+    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""} tk-${S.tikkun === true ? "both" : S.tikkun}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${S.tikkun === "stam" ? `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>` : ""}${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
+      return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>`}
+    <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
+}
+
+$("vSM").addEventListener("click", e => {
+  const rd = smShabbos(smWeek), t = e.target.closest("button,input");
+  if (!t) return;
+  if (t.classList.contains("tick")) { const d = smGet(rd), k = t.dataset.p + ":" + t.dataset.a; d[k] = !d[k]; smSet(rd, d); drawSM(); }
+  else if (t.classList.contains("rd")) { smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
+  else if (t.id === "smBack") { smOpen = null; drawSM(); scrollTo(0, 0); }
+  else if (t.id === "smReset") { smSet(rd, {}); drawSM(); }
+  else if (t.id === "smDone") {
+    const p = +t.dataset.p, a = +t.dataset.a, d = smGet(rd); d[p + ":" + a] = true; smSet(rd, d);
+    const parts = smParts(parsha(rd)), pi = parts.indexOf(p);
+    smOpen = a < 6 ? { p, a: a + 1 } : pi < parts.length - 1 ? { p: parts[pi + 1], a: 0 } : null;
+    drawSM(); scrollTo(0, 0);
+  }
+});
+$("vSM").addEventListener("click", e => { const b = e.target.closest("[data-tk]"); if (!b) return; S.tikkun = b.dataset.tk || false; save(); drawSM(); });
+$("vSM").addEventListener("change", e => { const k = { smTa: "taamim", smTwice: "twice", smRashi: "rashi", smTik: "tikkun" }[e.target.id]; if (k) { S[k] = e.target.checked; save(); drawSM(); } });
