@@ -259,7 +259,7 @@ a.tb{text-decoration:none;color:inherit}
 .tik.tk-trop .c1{font-size:30px}
 .tkm{margin:4px 0 14px}.tkm button{font-size:14px;padding:0 6px}
 .tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
-#iyOv{position:fixed;inset:0;isolation:isolate;z-index:20;background:var(--bg,#fff);display:flex;flex-direction:column}.iyBar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bar)}.iyBar .ib{min-width:40px;height:40px;font-size:24px}.iyBar .ib[disabled]{opacity:.3}.iyT{flex:1;display:flex;gap:10px;align-items:baseline}.iyT b{font-size:17px}.iyPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}.iyPages canvas{display:block;margin:0 auto 8px;background:#fff}.iyPages canvas.z{margin:0 0 8px}.iyHint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:5px 10px;border-radius:12px;pointer-events:none;animation:iyf 3s forwards}@keyframes iyf{0%,70%{opacity:1}100%{opacity:0}}.iyP ol{padding-left:20px;line-height:1.5}.iyP li{margin:8px 0}.iyAdd{display:flex;flex-direction:column;cursor:pointer}
+#iyOv{position:fixed;inset:0;isolation:isolate;z-index:20;background:var(--bg,#fff);display:flex;flex-direction:column}.iyBar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bar)}.iyBar .ib{min-width:40px;height:40px;font-size:24px}.iyBar .ib[disabled]{opacity:.3}.iyT{flex:1;display:flex;gap:10px;align-items:baseline}.iyT b{font-size:17px}.iyPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}.iyPages canvas{display:block;margin:0 auto 8px;background:#fff}.iyPages canvas.z{margin:0 0 8px}.iyHint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:5px 10px;border-radius:12px;pointer-events:none;animation:iyf 3s forwards}@keyframes iyf{0%,70%{opacity:1}100%{opacity:0}}.iyPick{display:flex;gap:6px;align-items:center;margin:6px 0 10px}.iyPick select,.iyPick input{font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;min-width:0}.iyPick .iyM{flex:1}.iyPick input{width:64px}.iyGoB{padding:0 14px;height:38px;font-size:15px!important;font-weight:600}.iyGo{padding:8px 10px 0;border-bottom:1px solid var(--line);background:var(--bar)}.iyP ol{padding-left:20px;line-height:1.5}.iyP li{margin:8px 0}.iyAdd{display:flex;flex-direction:column;cursor:pointer}
 .ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}.ql .tb{min-height:58px;padding:8px 10px}.ql .tb b{font-size:14px}.ql .tb span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -1009,8 +1009,8 @@ async function mishnahYomis(rd) {
   }
   return out;
 }
-// ---- Dirshu Amud HaYomi: one amud a day, every day; a masechta ending on an "a" side has no "b" ----
-const AMUD_A_END = { Berachos: 1, Eruvin: 1, Yoma: 1, "Rosh Hashanah": 1, Taanis: 1, Megillah: 1, "Moed Katan": 1, Chagigah: 1, "Bava Metzia": 1, Horayos: 1, Menachos: 1, Chullin: 1, Bechoros: 1, Arachin: 1, Temurah: 1, Niddah: 1 };
+// ---- Dirshu Amud HaYomi: one amud a day, every day; a masechta ending on an "a" side has no "b" (Dirshu learns Yoma to 88b, Shekalim to 22a) ----
+const AMUD_A_END = { Berachos: 1, Eruvin: 1, Shekalim: 1, "Rosh Hashanah": 1, Taanis: 1, Megillah: 1, "Moed Katan": 1, Chagigah: 1, "Bava Metzia": 1, Horayos: 1, Menachos: 1, Chullin: 1, Bechoros: 1, Arachin: 1, Temurah: 1, Niddah: 1 };
 const AMUDS = DAFS.map(([e, he, last]) => [e, he, (last - 1) * 2 - (AMUD_A_END[e] ? 1 : 0)]);
 function amudYomi(rd) {
   // anchor: Sukkah 2a on Mon 19 Oct 2026 (Dirshu luach; checked to Taanis 4a on 5 Jul 2027)
@@ -1022,12 +1022,6 @@ function amudYomi(rd) {
     n -= cnt;
   }
 }
-// Dirshu "Iyun HaAmud" kuntres PDFs (free, amudhayomi.com). Unknown volumes fall back to the latest on the home page.
-const IYUN = [
-  ["Yoma", 62, 88, "https://amudhayomi.com/wp-content/uploads/2026/08/Iyun-HaAmud-Yuma-3-%D7%93%D7%A3-%D7%A1%D7%91-%D7%A4%D7%97.pdf"],
-  ["Sukkah", 28, 56, "https://amudhayomi.com/wp-content/uploads/2026/12/Iyun-HaAmud-Suka-2-Vol-22-FULL-1.pdf"],
-];
-function iyunUrl(a) { const v = IYUN.find(x => x[0] === a.tr && a.daf >= x[1] && a.daf <= x[2]); return v ? v[3] : "https://amudhayomi.com/"; }
 
 // ---- "More" tab: learning, dates, tools ----
 const MONTHS_ORDER = y => leap(y) ? [7, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6] : [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6];
@@ -1186,15 +1180,26 @@ $("vMore").addEventListener("click", moreClick);
 $("vSM").addEventListener("click", moreClick);
 
 // ---- Iyun HaAmud viewer: the person's own downloaded Dirshu kuntres, kept on this device, opened at the day's amud ----
-// Page map of volumes already checked (for the #page link on a computer): "Sukkah 2" pages per amud.
-const IYUN_PAGES = { "https://amudhayomi.com/wp-content/uploads/2026/12/Iyun-HaAmud-Suka-2-Vol-22-FULL-1.pdf":
-  "Sukkah:29b=6 30a=9 30b=10 31a=13 31b=14 32a=17 32b=18 33a=21 33b=22 34a=25 34b=26 35a=29 35b=30 36a=33 36b=34 37a=37 37b=38 38a=41 38b=42 39a=45 39b=46 40a=49 40b=50 41a=53 41b=54 42a=57 42b=60 43a=63 43b=64 44a=67 44b=68 45a=71 45b=72 46a=75 46b=76 47a=79 47b=80 48a=83 48b=84 49a=87 49b=88 50a=91 50b=92 51a=95 51b=96 52a=99 52b=100 53a=103 53b=104 54a=107 54b=108 55a=111 55b=112 56a=115 56b=116" };
-function iyunLink(a) {
-  const u = iyunUrl(a), m = IYUN_PAGES[u]; if (!m) return u;
-  const [tr, list] = m.split(":"); if (tr !== a.tr) return u;
-  const hit = list.split(" ").find(x => x.startsWith(a.daf + a.side + "="));
-  return hit ? u + "#page=" + hit.split("=")[1] : u;
+// Catalogue of Dirshu's Iyun HaAmud volumes on amudhayomi.com, with the page each amud starts on (read from the PDFs).
+const IYUN_BASE = "https://amudhayomi.com/wp-content/uploads/";
+// [file, masechta, first amud, amudim, first page, page exceptions "index:page"]
+const IYUN_CAT = [["2026/12/Iyun-HaAmud-Suka-2-Vol-22-FULL-1.pdf", "Sukkah", "29b", 55, 6, "26:60"], ["2026/10/Iyun-HaAmud-Vol-21.pdf", "Sukkah", "2a", 56, 7, ""], ["2026/08/Iyun-HaAmud-Yuma-3-%D7%93%D7%A3-%D7%A1%D7%91-%D7%A4%D7%97.pdf", "Yoma", "62a", 54, 7, ""], ["2026/08/Iyun-HaAmud-Yuma-2-%D7%93%D7%A3-%D7%9B%D7%97-%D7%A1%D7%91.pdf", "Yoma", "28a", 69, 7, "19:46"], ["2026/04/Iyun-HaAmud-Yuma-1-%D7%93%D7%A3-%D7%91-%D7%9B%D7%97.pdf", "Yoma", "2a", 53, 7, ""], ["2026/03/Iyun-HaAmud-Pesachim-Vol-17.pdf", "Shekalim", "2a", 41, 7, "8:25,23:56"], ["2026/01/Iyun-HaAmud-Pesachim-4-%D7%93%D7%A3-%D7%A4%D7%96-%D7%A7%D7%9B%D7%90.pdf", "Pesachim", "87a", 70, 7, "59:126,60:131"], ["2025/10/Iyun-HaAmud-Pesachim-3-%D7%93%D7%A3-%D7%A0%D7%97-%D7%A4%D7%95.pdf", "Pesachim", "58a", 58, 7, ""], ["2025/09/Iyun-HaAmud-Pesachim-2-%D7%93%D7%A3-%D7%9C-%D7%A0%D7%96-.pdf", "Pesachim", "30b", 55, 6, ""], ["2025/07/Iyun-HaAmud-Pesachim-1-%D7%93%D7%A3-%D7%91-%D7%9C-2.pdf", "Pesachim", "2a", 58, 7, "5:18,17:44,51:114"], ["2025/06/Iyun-HaAmud-Eiruvin-4-%D7%93%D7%A3-%D7%A4%D7%91-%D7%A7%D7%94-1.pdf", "Eruvin", "82a", 47, 7, ""], ["2025/03/Iyun-HaAmud-Eiruvin-3-%D7%93%D7%A3-%D7%A0%D7%91-%D7%A4%D7%91.pdf", "Eruvin", "52b", 60, 6, ""], ["2025/03/Iyun-HaAmud-Eiruvin-2-%D7%93%D7%A3-%D7%9B%D7%95-%D7%A0%D7%91.pdf", "Eruvin", "26b", 53, 5, "29:66"], ["2025/01/Iyun-HaAmud-Vol-9-3.pdf", "Eruvin", "2a", 50, 11, "14:41"], ["2024/11/Iyun-HaAmud-Vol.-8-3.pdf", "Shabbos", "126b", 63, 6, "27:63"], ["2024/09/Iyun-HaAmud-Shabbos-4-%D7%93%D7%A3-%D7%A6%D7%95-%D7%A7%D7%9B%D7%95.pdf", "Shabbos", "96a", 62, 7, ""], ["2024/07/Iyun-HaAmud-Shabbos-3-%D7%93%D7%A3-%D7%A1%D7%97-%D7%A6%D7%95.pdf", "Shabbos", "68a", 57, 17, ""], ["2024/05/Iyun-HaAmud-5.pdf", "Shabbos", "36b", 63, 8, ""], ["2024/02/Dirshu-Iyun-HaAmud-Vol-4.pdf", "Shabbos", "2a", 70, 17, ""], ["2024/01/Iyun-HaAmud-Vol-3.pdf", "Berachos", "32a", 65, 9, "58:127"], ["2023/11/Iyun-HaAmud-Digital-File-11-23-23_compressed.pdf", "Berachos", "2a", 30, 13, ""], ["2023/11/Iyun-HaAmud-Vol-2-Reduced-2-1.pdf", "Berachos", "17a", 30, 11, "15:42,16:47,18:53,27:72,28:77"]];
+let IYIDX = null;
+function iyCat(a) {
+  if (!IYIDX) { IYIDX = {}; for (const [u, tr, first, n, p0, exs] of IYUN_CAT) {
+    const ex = Object.fromEntries(exs ? exs.split(",").map(x => x.split(":").map(Number)) : []);
+    let daf = parseInt(first), side = first.slice(-1), page = p0; const list = [];
+    for (let i = 0; i < n; i++) {
+      if (i) { const wasB = side === "b"; if (wasB) { daf++; side = "a"; } else side = "b"; page = ex[i] ?? page + (wasB ? 3 : 1); }
+      list.push([daf + side, page]);
+    }
+    const name = `${tr} ${list[0][0]}–${list[n - 1][0]}`;
+    for (const [am, pg] of list) IYIDX[tr + " " + am] ||= { u: IYUN_BASE + u, page: pg, name };
+  } }
+  return IYIDX[a.tr + " " + a.daf + a.side] || null;
 }
+function iyunUrl(a) { const c = iyCat(a); return c ? c.u : "https://amudhayomi.com/"; }
+function iyunLink(a) { const c = iyCat(a); return c ? c.u + "#page=" + c.page : "https://amudhayomi.com/"; }
 let PDFJS = null;
 async function pdfjs() {
   if (!PDFJS) { PDFJS = await import("./pdfjs/pdf.min.mjs"); PDFJS.GlobalWorkerOptions.workerSrc = "pdfjs/pdf.worker.min.mjs"; }
@@ -1210,14 +1215,14 @@ const GEMV = { "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "�
 async function iyAdd(file, msg) {
   const lib = await pdfjs(), buf = await file.arrayBuffer();
   const doc = await lib.getDocument({ data: buf.slice(0), standardFontDataUrl: "pdfjs/standard_fonts/" }).promise;
-  const names = DAFS.map(d => [d[0], d[1].replace(/ /g, "")]), entries = [], seen = {};
+  const names = [...DAFS.map(d => [d[0], d[1].replace(/ /g, "")]), ["Eruvin", "ערובין"]], entries = [], seen = {};
   for (let i = 1; i <= doc.numPages; i++) {
     if (i % 10 === 0) msg(`Reading page ${i} of ${doc.numPages}…`);
     const s = (await (await doc.getPage(i)).getTextContent()).items.map(x => x.str).join(" ").trim().slice(0, 240);
     if (!/^(\S \S ){4}/.test(s)) continue;
     const c = s.replace(/\s/g, "");
     for (const [e, he] of names) {
-      const m = c.match(new RegExp(he + "([א-ק]{1,3})([.:])"));
+      const m = c.match(new RegExp(he + "(?:העדה)?([א-ק]{1,3})([.:])"));
       if (m) { const daf = [...m[1]].reduce((a, ch) => a + (GEMV[ch] || 0), 0), k = e + " " + daf + (m[2] === "." ? "a" : "b"); if (!seen[k]) { seen[k] = 1; entries.push([e, daf, m[2] === "." ? "a" : "b", i]); } break; }
     }
   }
@@ -1243,8 +1248,8 @@ async function iyOpen(v, i) {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); }
   const heE = DAFS.find(d => d[0] === e[0]);
   ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>${esc(e[0])} ${e[1]}${e[2]}</b><span class="he">${heE ? heE[1] : ""} ${gem(e[1])}${e[2] === "a" ? "." : ":"}</span></div>
-    <button class="ib" data-iy="p" ${i ? "" : "disabled"} aria-label="Previous amud">‹</button><button class="ib" data-iy="n" ${i + 1 < v.entries.length ? "" : "disabled"} aria-label="Next amud">›</button></div><div class="iyPages"></div><div class="iyHint">Tap a page to zoom in or out</div>`;
-  ov.onclick = ev => { const b = ev.target.closest("[data-iy]"); if (!b) return; if (b.dataset.iy === "x") ov.remove(); else iyOpen(v, i + (b.dataset.iy === "n" ? 1 : -1)); };
+    <button class="ib" data-iy="g" aria-label="Go to another amud">⌕</button><button class="ib" data-iy="p" ${i ? "" : "disabled"} aria-label="Previous amud">‹</button><button class="ib" data-iy="n" ${i + 1 < v.entries.length ? "" : "disabled"} aria-label="Next amud">›</button></div><div class="iyGo" hidden>${iyPickHTML({ tr: e[0], daf: e[1], side: e[2] })}</div><div class="iyPages"></div><div class="iyHint">Tap a page to zoom in or out</div>`;
+  ov.onclick = ev => { const b = ev.target.closest("[data-iy]"); if (!b) return; if (b.dataset.iy === "x") ov.remove(); else if (b.dataset.iy === "g") { const g = ov.querySelector(".iyGo"); g.hidden = !g.hidden; } else iyOpen(v, i + (b.dataset.iy === "n" ? 1 : -1)); };
   const box = ov.querySelector(".iyPages"), w = Math.min(box.clientWidth || innerWidth, 900), dpr = Math.min(devicePixelRatio || 1, 2) * 2; // sharp enough to zoom to double width
   for (let p = from; p <= to; p++) {
     const page = await IYDOC.doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: w / vp0.width * dpr });
@@ -1253,17 +1258,26 @@ async function iyOpen(v, i) {
     if (!document.body.contains(box)) return;
   }
 }
-async function iyunTap() {
-  const a = amudYomi(todayRd), hit = await iyFind(a).catch(() => null);
+async function iyGo(a) {
+  const hit = await iyFind(a).catch(() => null);
   if (hit) return iyOpen(hit.v, hit.i);
+  $("iyOv")?.remove();
   if (S.view !== "sm") { S.view = "sm"; save(); render(); await new Promise(r => setTimeout(r, 600)); }
   await iyPanel(a); $("myText")?.scrollIntoView({ block: "start" });
 }
+const iyunTap = () => iyGo(amudYomi(todayRd));
+function iyPickHTML(a) {
+  const mas = DAFS.filter(d => d[0] === "Shekalim" ? IYUN_CAT.some(v => v[1] === "Shekalim") : IYUN_CAT.some(v => v[1] === d[0])).map(d => d[0]);
+  if (!mas.includes(a.tr)) mas.push(a.tr);
+  return `<div class="iyPick"><select class="iyM" aria-label="Masechta">${mas.map(m => `<option ${m === a.tr ? "selected" : ""}>${esc(m)}</option>`).join("")}</select><input class="iyD" type="number" inputmode="numeric" min="2" max="176" value="${a.daf}" aria-label="Daf"><select class="iyS" aria-label="Amud"><option value="a" ${a.side === "a" ? "selected" : ""}>a .</option><option value="b" ${a.side === "b" ? "selected" : ""}>b :</option></select><button class="ib iyGoB" data-iygo="1">Open</button></div>`;
+}
+function iyPicked(box) { const q = c => box.querySelector(c).value, tr = q(".iyM"), d = DAFS.find(x => x[0] === tr); return { tr, e: tr, he: d ? d[1] : "", daf: Math.max(2, +q(".iyD") || 2), side: q(".iyS") }; }
 async function iyPanel(a) {
   const box = $("myText"); if (!box) return;
   const vols = await iyVols().catch(() => []);
-  box.innerHTML = `<div class="iyP"><p><b>${esc(a.e)} ${a.daf}${a.side}</b> isn't in a kuntres saved on this device yet.</p>
-    <ol><li><a href="${iyunLink(a)}" target="_blank" rel="noopener">Open the Iyun HaAmud PDF</a> and save it to Files (Share, then Save to Files).</li>
+  const c = iyCat(a);
+  box.innerHTML = `<div class="iyP"><div class="sec" style="margin-top:0">Iyun HaAmud on any amud</div>${iyPickHTML(a)}<p><b>${esc(a.e)} ${a.daf}${a.side}</b> isn't in a kuntres saved on this device yet.${c ? ` It's in <b>${esc(c.name)}</b>, page ${c.page}.` : " Dirshu hasn't published this one yet."}</p>
+    <ol><li><a href="${iyunLink(a)}" target="_blank" rel="noopener">Open ${c ? esc(c.name) : "the Iyun HaAmud page"}</a> and save it to Files (Share, then Save to Files).</li>
     <li><label class="tb iyAdd"><b>Add the saved PDF</b><span>Kept on this phone, works offline</span><input type="file" accept="application/pdf" id="iyFile" hidden></label></li></ol>
     <p class="gd" id="iyMsg"></p>
     ${vols.length ? `<div class="sec">Saved volumes</div>${vols.map(v => `<div class="dr"><div><b>${esc(v.name)}</b><small>${v.pages} pages</small></div><button class="ib x" data-iydel="${esc(v.id)}" aria-label="Remove ${esc(v.name)}">×</button></div>`).join("")}` : ""}</div>`;
@@ -1274,7 +1288,10 @@ async function iyPanel(a) {
   };
   box.querySelectorAll("[data-iydel]").forEach(b => b.onclick = async () => { await iyDel(b.dataset.iydel); iyPanel(a); });
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-iyun]"); if (b) { e.preventDefault(); iyunTap(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-iyun]"); if (b) { e.preventDefault(); iyunTap(); return; }
+  const g = e.target.closest("[data-iygo]"); if (g) { e.preventDefault(); iyGo(iyPicked(g.closest(".iyPick"))); }
+});
 
 function extrasHTML(rd) {
   const out = [], z = Z(rd), now = Date.now();
