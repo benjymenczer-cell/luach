@@ -51,12 +51,19 @@ function zParse(pages, nearRd) {
       let cur = null; const entries = [];
       for (const l of lines) {
         l.items.sort((a, b) => b.x - a.x); const text = joinT(l.items);
-        if (/שקיעה|נאכט|הדלקת|קטנה|גדולה|זמן|לז"נ|לע"נ/.test(text)) { cur = null; continue; }
+        if (/שקיעה|נאכט|הדלקת|קטנה|גדולה|זמן|לז"נ|לע"נ|עמוד יומי|ברורה|מנחה מעריב/.test(text)) { cur = null; continue; }
         const first = l.items[0], m = text.match(/^\*?\s*(\d{1,2})\.(\d{2})\s*\*?\s*(.*)$/);
         if (m && first.x + first.w > xR - 40) { cur = { h: +m[1], mm: +m[2], star: /^\*|^\d+\.\d+\s*\*/.test(text), rest: m[3] }; entries.push(cur); }
         else if (cur) cur.rest += ", " + text;
       }
-      for (const e of entries) {
+      // a line can hold more times further along ("11.00 בית ישכר דוב 11.20 11.40"): each gets the names after it, else the nearest names
+      const split = []; for (const e of entries) {
+        const bits = e.rest.split(/\s*\b(\d{1,2})\.(\d{2})\b\s*/); const chunks = [{ h: e.h, mm: e.mm, rest: bits[0] }];
+        for (let k = 1; k + 2 < bits.length + 1; k += 3) chunks.push({ h: +bits[k], mm: +bits[k + 1], rest: bits[k + 2] || "" });
+        const named = chunks.map(c => /[א-תA-Za-z]/.test(c.rest));
+        chunks.forEach((c, k) => { if (!named[k]) { let j = k + 1; while (j < chunks.length && !named[j]) j++; if (j >= chunks.length) { j = k - 1; while (j >= 0 && !named[j]) j--; } if (j >= 0 && j < chunks.length) c.rest = chunks[j].rest; } split.push({ ...e, h: c.h, mm: c.mm, rest: c.rest }); });
+      }
+      for (const e of split) {
         let hh = e.h; if (hh === 12) hh = type === "maariv" ? 24 : 12; else if (hh < 12) hh += 12;
         // split by day markers: names before any marker are every day of the column
         const parts = []; let rx = /\(([^)]*)\)\s*:?/g, last = 0, curDays = null, mm;
@@ -77,7 +84,15 @@ function zParse(pages, nearRd) {
   for (const d in out) { const sp = new Set(out[d].filter(x => x.special).map(x => x.type)); out[d] = out[d].filter(x => x.special || !sp.has(x.type)).sort((a, b) => a.m - b.m); }
   return out;
 }
-function joinT(items0) {
-  // numbers come out of the PDF as right-to-left pieces ("40" "." "4" for 4.40): put each run of digit pieces back in order
-  const items = []; for (let i = 0; i < items0.length; ) { if (/^[\d.:-]+$/.test(items0[i].s)) { let j = i; while (j + 1 < items0.length && /^[\d.:-]+$/.test(items0[j + 1].s) && items0[j].x - (items0[j + 1].x + items0[j + 1].w) < 1.2) j++; const run = items0.slice(i, j + 1); if (run.length > 1) { const r = [...run].reverse(); items.push({ ...run[0], s: r.map(q => q.s).join(""), x: run[run.length - 1].x, w: run[0].x + run[0].w - run[run.length - 1].x }); } else items.push(run[0]); i = j + 1; } else items.push(items0[i++]); }
-  let s = ""; for (let i = 0; i < items.length; i++) { const o = items[i]; if (i) { const p = items[i - 1], gap = p.x - (o.x + o.w); s += gap > 1.2 ? " " : ""; } s += o.s; } return s.replace(/\s+/g, " ").trim(); }
+function joinT(items) {
+  // the PDF stores right-to-left text visually: runs of Latin letters and digits come out backwards ("Walk Green 23", "40" "." "4"), and brackets mirrored
+  const ltr = o => !/[א-ת]/.test(o.s) && /[A-Za-z0-9]/.test(o.s), parts = [];
+  for (let i = 0; i < items.length; ) {
+    if (ltr(items[i])) { let j = i; while (j + 1 < items.length && (ltr(items[j + 1]) || (/^[.\-:/&']$/.test(items[j + 1].s) && j + 2 < items.length && ltr(items[j + 2])))) j++;
+      const run = items.slice(i, j + 1).reverse(); let t = ""; run.forEach((o, k) => { if (k) { const p = run[k - 1]; t += o.x - (p.x + p.w) > 1.2 ? " " : ""; } t += o.s; });
+      parts.push({ s: t, x: run[0].x, w: run[run.length - 1].x + run[run.length - 1].w - run[0].x }); i = j + 1; }
+    else parts.push(items[i++]);
+  }
+  let s = ""; parts.forEach((o, i) => { if (i) { const p = parts[i - 1]; s += p.x - (o.x + o.w) > 1.2 ? " " : ""; } s += o.s; });
+  return s.replace(/[()]/g, c => c === "(" ? ")" : "(").replace(/\s+/g, " ").trim();
+}
