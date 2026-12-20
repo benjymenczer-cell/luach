@@ -1,0 +1,545 @@
+{
+ "source": "Hebcal (hebcal.com), diaspora, fetched 20 Dec 2026",
+ "holidays": [
+  [
+   "2027-01-09",
+   "Rosh Chodesh Sh’vat"
+  ],
+  [
+   "2027-01-23",
+   "Tu BiShvat"
+  ],
+  [
+   "2027-02-07",
+   "Rosh Chodesh Adar I"
+  ],
+  [
+   "2027-02-08",
+   "Rosh Chodesh Adar I"
+  ],
+  [
+   "2027-02-21",
+   "Purim Katan"
+  ],
+  [
+   "2027-03-09",
+   "Rosh Chodesh Adar II"
+  ],
+  [
+   "2027-03-10",
+   "Rosh Chodesh Adar II"
+  ],
+  [
+   "2027-03-22",
+   "Ta’anit Esther"
+  ],
+  [
+   "2027-03-23",
+   "Purim"
+  ],
+  [
+   "2027-03-24",
+   "Shushan Purim"
+  ],
+  [
+   "2027-04-08",
+   "Rosh Chodesh Nisan"
+  ],
+  [
+   "2027-04-21",
+   "Erev Pesach"
+  ],
+  [
+   "2027-04-22",
+   "Pesach I"
+  ],
+  [
+   "2027-04-23",
+   "Pesach II"
+  ],
+  [
+   "2027-04-24",
+   "Pesach III (CH’’M)"
+  ],
+  [
+   "2027-04-25",
+   "Pesach IV (CH’’M)"
+  ],
+  [
+   "2027-04-26",
+   "Pesach V (CH’’M)"
+  ],
+  [
+   "2027-04-27",
+   "Pesach VI (CH’’M)"
+  ],
+  [
+   "2027-04-28",
+   "Pesach VII"
+  ],
+  [
+   "2027-04-29",
+   "Pesach VIII"
+  ],
+  [
+   "2027-05-07",
+   "Rosh Chodesh Iyyar"
+  ],
+  [
+   "2027-05-08",
+   "Rosh Chodesh Iyyar"
+  ],
+  [
+   "2027-05-21",
+   "Pesach Sheni"
+  ],
+  [
+   "2027-05-25",
+   "Lag BaOmer"
+  ],
+  [
+   "2027-06-06",
+   "Rosh Chodesh Sivan"
+  ],
+  [
+   "2027-06-10",
+   "Erev Shavuot"
+  ],
+  [
+   "2027-06-11",
+   "Shavuot I"
+  ],
+  [
+   "2027-06-12",
+   "Shavuot II"
+  ],
+  [
+   "2027-07-05",
+   "Rosh Chodesh Tamuz"
+  ],
+  [
+   "2027-07-06",
+   "Rosh Chodesh Tamuz"
+  ],
+  [
+   "2027-07-22",
+   "Tzom Tammuz"
+  ],
+  [
+   "2027-08-04",
+   "Rosh Chodesh Av"
+  ],
+  [
+   "2027-08-12",
+   "Tish’a B’Av"
+  ],
+  [
+   "2027-08-18",
+   "Tu B’Av"
+  ],
+  [
+   "2027-09-02",
+   "Rosh Chodesh Elul"
+  ],
+  [
+   "2027-09-03",
+   "Rosh Chodesh Elul"
+  ],
+  [
+   "2027-10-01",
+   "Erev Rosh Hashana"
+  ],
+  [
+   "2027-10-02",
+   "Rosh Hashana 5788"
+  ],
+  [
+   "2027-10-03",
+   "Rosh Hashana II"
+  ],
+  [
+   "2027-10-04",
+   "Tzom Gedaliah"
+  ],
+  [
+   "2027-10-10",
+   "Erev Yom Kippur"
+  ],
+  [
+   "2027-10-11",
+   "Yom Kippur"
+  ],
+  [
+   "2027-10-15",
+   "Erev Sukkot"
+  ],
+  [
+   "2027-10-16",
+   "Sukkot I"
+  ],
+  [
+   "2027-10-17",
+   "Sukkot II"
+  ],
+  [
+   "2027-10-18",
+   "Sukkot III (CH’’M)"
+  ],
+  [
+   "2027-10-22",
+   "Sukkot VII (Hoshana Raba)"
+  ],
+  [
+   "2027-10-23",
+   "Shmini Atzeret"
+  ],
+  [
+   "2027-10-24",
+   "Simchat Torah"
+  ],
+  [
+   "2027-10-31",
+   "Rosh Chodesh Cheshvan"
+  ],
+  [
+   "2027-11-01",
+   "Rosh Chodesh Cheshvan"
+  ],
+  [
+   "2027-11-30",
+   "Rosh Chodesh Kislev"
+  ],
+  [
+   "2027-12-01",
+   "Rosh Chodesh Kislev"
+  ],
+  [
+   "2027-12-30",
+   "Rosh Chodesh Tevet"
+  ],
+  [
+   "2027-12-31",
+   "Rosh Chodesh Tevet"
+  ],
+  [
+   "2028-01-01",
+   "Chanukah: 8th Day"
+  ],
+  [
+   "2028-01-09",
+   "Asara B’Tevet"
+  ],
+  [
+   "2028-01-29",
+   "Rosh Chodesh Sh’vat"
+  ],
+  [
+   "2028-02-27",
+   "Rosh Chodesh Adar"
+  ],
+  [
+   "2028-02-28",
+   "Rosh Chodesh Adar"
+  ],
+  [
+   "2028-03-09",
+   "Ta’anit Esther"
+  ],
+  [
+   "2028-03-12",
+   "Purim"
+  ],
+  [
+   "2028-03-13",
+   "Shushan Purim"
+  ],
+  [
+   "2028-03-28",
+   "Rosh Chodesh Nisan"
+  ],
+  [
+   "2028-04-10",
+   "Erev Pesach"
+  ],
+  [
+   "2028-04-11",
+   "Pesach I"
+  ],
+  [
+   "2028-04-18",
+   "Pesach VIII"
+  ],
+  [
+   "2028-05-14",
+   "Lag BaOmer"
+  ],
+  [
+   "2028-05-30",
+   "Erev Shavuot"
+  ],
+  [
+   "2028-05-31",
+   "Shavuot I"
+  ],
+  [
+   "2028-06-01",
+   "Shavuot II"
+  ],
+  [
+   "2028-07-11",
+   "Tzom Tammuz"
+  ],
+  [
+   "2028-08-01",
+   "Tish’a B’Av"
+  ],
+  [
+   "2028-09-21",
+   "Rosh Hashana 5789"
+  ],
+  [
+   "2028-09-22",
+   "Rosh Hashana II"
+  ],
+  [
+   "2028-09-24",
+   "Tzom Gedaliah"
+  ],
+  [
+   "2028-09-30",
+   "Yom Kippur"
+  ],
+  [
+   "2028-10-05",
+   "Sukkot I"
+  ],
+  [
+   "2028-10-11",
+   "Sukkot VII (Hoshana Raba)"
+  ],
+  [
+   "2028-10-12",
+   "Shmini Atzeret"
+  ],
+  [
+   "2028-10-13",
+   "Simchat Torah"
+  ],
+  [
+   "2028-12-20",
+   "Chanukah: 8th Day"
+  ],
+  [
+   "2028-12-28",
+   "Asara B’Tevet"
+  ]
+ ],
+ "parshiyos": [
+  [
+   "2027-01-02",
+   "Parashat Shemot"
+  ],
+  [
+   "2027-01-09",
+   "Parashat Vaera"
+  ],
+  [
+   "2027-01-16",
+   "Parashat Bo"
+  ],
+  [
+   "2027-01-23",
+   "Parashat Beshalach"
+  ],
+  [
+   "2027-01-30",
+   "Parashat Yitro"
+  ],
+  [
+   "2027-02-06",
+   "Parashat Mishpatim"
+  ],
+  [
+   "2027-02-13",
+   "Parashat Terumah"
+  ],
+  [
+   "2027-02-20",
+   "Parashat Tetzaveh"
+  ],
+  [
+   "2027-02-27",
+   "Parashat Ki Tisa"
+  ],
+  [
+   "2027-03-06",
+   "Parashat Vayakhel"
+  ],
+  [
+   "2027-03-13",
+   "Parashat Pekudei"
+  ],
+  [
+   "2027-03-20",
+   "Parashat Vayikra"
+  ],
+  [
+   "2027-03-27",
+   "Parashat Tzav"
+  ],
+  [
+   "2027-04-03",
+   "Parashat Shmini"
+  ],
+  [
+   "2027-04-10",
+   "Parashat Tazria"
+  ],
+  [
+   "2027-04-17",
+   "Parashat Metzora"
+  ],
+  [
+   "2027-05-01",
+   "Parashat Achrei Mot"
+  ],
+  [
+   "2027-05-08",
+   "Parashat Kedoshim"
+  ],
+  [
+   "2027-05-15",
+   "Parashat Emor"
+  ],
+  [
+   "2027-05-22",
+   "Parashat Behar"
+  ],
+  [
+   "2027-05-29",
+   "Parashat Bechukotai"
+  ],
+  [
+   "2027-06-05",
+   "Parashat Bamidbar"
+  ],
+  [
+   "2027-06-19",
+   "Parashat Nasso"
+  ],
+  [
+   "2027-06-26",
+   "Parashat Beha’alotcha"
+  ],
+  [
+   "2027-07-03",
+   "Parashat Sh’lach"
+  ],
+  [
+   "2027-07-10",
+   "Parashat Korach"
+  ],
+  [
+   "2027-07-17",
+   "Parashat Chukat-Balak"
+  ],
+  [
+   "2027-07-24",
+   "Parashat Pinchas"
+  ],
+  [
+   "2027-07-31",
+   "Parashat Matot-Masei"
+  ],
+  [
+   "2027-08-07",
+   "Parashat Devarim"
+  ],
+  [
+   "2027-08-14",
+   "Parashat Vaetchanan"
+  ],
+  [
+   "2027-08-21",
+   "Parashat Eikev"
+  ],
+  [
+   "2027-08-28",
+   "Parashat Re’eh"
+  ],
+  [
+   "2027-09-04",
+   "Parashat Shoftim"
+  ],
+  [
+   "2027-09-11",
+   "Parashat Ki Teitzei"
+  ],
+  [
+   "2027-09-18",
+   "Parashat Ki Tavo"
+  ],
+  [
+   "2027-09-25",
+   "Parashat Nitzavim-Vayeilech"
+  ],
+  [
+   "2027-10-09",
+   "Parashat Ha’azinu"
+  ],
+  [
+   "2027-10-30",
+   "Parashat Bereshit"
+  ],
+  [
+   "2027-11-06",
+   "Parashat Noach"
+  ],
+  [
+   "2027-11-13",
+   "Parashat Lech-Lecha"
+  ],
+  [
+   "2027-11-20",
+   "Parashat Vayera"
+  ],
+  [
+   "2027-11-27",
+   "Parashat Chayei Sara"
+  ],
+  [
+   "2027-12-04",
+   "Parashat Toldot"
+  ],
+  [
+   "2027-12-11",
+   "Parashat Vayetzei"
+  ],
+  [
+   "2027-12-18",
+   "Parashat Vayishlach"
+  ],
+  [
+   "2027-12-25",
+   "Parashat Vayeshev"
+  ]
+ ],
+ "dafYomi": [
+  [
+   "2027-03-01",
+   "Meilah 11"
+  ],
+  [
+   "2027-03-02",
+   "Meilah 12"
+  ],
+  [
+   "2028-06-15",
+   "Pesachim 52"
+  ],
+  [
+   "2028-06-16",
+   "Pesachim 53"
+  ]
+ ]
+}

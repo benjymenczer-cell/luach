@@ -20,4 +20,12 @@ Hebrew and English calendar with zmanim and daily shkia, for Golders Green and o
 - `tools/make-ics.js`: makes `luach.ics` (Shabbos, Yom Tov and fast times) from the app's own code: `node tools/make-ics.js`. `tools/load.js` loads `js/calendar.js` and `js/zmanim.js` into Node for it.
 - `sid/`, `fonts/`, `pdfjs/`, `x/`, `sm/`, `m/`: siddur texts, fonts, the PDF reader and other data the code loads.
 
+## Tests
+
+`npm test` (or `node --test tests/*.test.js`, Node 22, nothing to install) checks the app's own code against sources outside it:
+- `tests/dates.test.js`: Yom Tov, fasts, Rosh Chodesh and parsha against Hebcal (diaspora); Daf Yomi against Hebcal; Amud HaYomi against Dirshu's luach.
+- `tests/zmanim.test.js`: the Kedassia zmanim against the printed Kedassia luach (`tests/fixtures/kedassia.json`, typed from photographed pages): every time within a minute, no zman matching less often than now, and the zmanim in order every day to 2030.
+
+GitHub runs them on every change (Actions tab). If one fails, the change is still published, so look there after pushing.
+
 These files are the only copy of the app's code: edit them here.

@@ -1,0 +1,6 @@
+{
+  "name": "luach",
+  "private": true,
+  "description": "Luach app: no build step; this file only names the test command.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

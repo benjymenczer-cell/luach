@@ -1,0 +1,53 @@
+// Yom Tov, fasts, Rosh Chodesh, parsha and the learning cycles against sources outside the app.
+const test = require("node:test"), assert = require("node:assert");
+const app = require("../tools/load.js"), HC = require("./fixtures/hebcal.json"), DIR = require("./fixtures/dirshu.json");
+const rd = d => { const [y, m, dd] = d.split("-").map(Number); return app.rdOf(y, m - 1, dd); };
+
+// Hebcal's spelling -> the app's
+const roman = { I: 1, II: 2, VII: 7, VIII: 8 };
+const MONTH = { "Sh’vat": "Shevat", Iyyar: "Iyar", Tamuz: "Tammuz", Tevet: "Teves" };
+function appName(t) {
+  let m;
+  if ((m = t.match(/^Rosh Chodesh (.+)$/))) return "Rosh Chodesh " + (MONTH[m[1]] || m[1]);
+  if ((m = t.match(/^(Pesach|Shavuot|Sukkot) (I|II|VII|VIII)$/))) return { Pesach: "Pesach", Shavuot: "Shavuos", Sukkot: "Sukkos" }[m[1]] + " " + roman[m[2]];
+  if ((m = t.match(/^(Pesach|Sukkot) \w+ \(CH’’M\)$/))) return "Chol HaMoed " + (m[1] === "Pesach" ? "Pesach" : "Sukkos");
+  if (/^Rosh Hashana \d+$/.test(t)) return "Rosh Hashanah I";
+  if (t === "Chanukah: 8th Day") return "Chanukah · day 8";
+  return { "Tu BiShvat": "Tu BiShvat", "Purim Katan": "Purim Katan", "Ta’anit Esther": "Taanis Esther", Purim: "Purim", "Shushan Purim": "Shushan Purim", "Erev Pesach": "Erev Pesach",
+    "Pesach Sheni": "Pesach Sheni", "Lag BaOmer": "Lag BaOmer", "Erev Shavuot": "Erev Shavuos", "Tzom Tammuz": "Shivah Asar BeTammuz", "Tish’a B’Av": "Tishah BeAv", "Tu B’Av": "Tu BeAv",
+    "Erev Rosh Hashana": "Erev Rosh Hashanah", "Rosh Hashana II": "Rosh Hashanah II", "Tzom Gedaliah": "Tzom Gedaliah", "Erev Yom Kippur": "Erev Yom Kippur", "Yom Kippur": "Yom Kippur",
+    "Erev Sukkot": "Erev Sukkos", "Sukkot VII (Hoshana Raba)": "Hoshana Rabbah", "Shmini Atzeret": "Shemini Atzeres", "Simchat Torah": "Simchas Torah", "Asara B’Tevet": "Asarah BeTeves" }[t];
+}
+
+test("Yom Tov, fasts and Rosh Chodesh fall on Hebcal's dates (2027-2028)", () => {
+  for (const [d, t] of HC.holidays) {
+    const want = appName(t); assert.ok(want, "no mapping for " + t);
+    assert.ok(app.events(rd(d)).ev.includes(want), `${d}: expected "${want}" (Hebcal: ${t}), app has: ${app.events(rd(d)).ev.join(" | ")}`);
+  }
+});
+
+test("no Yom Tov or fast on a day Hebcal doesn't have one (2027)", () => {
+  const big = /^(Pesach \d|Shavuos \d|Sukkos \d|Rosh Hashanah I+|Yom Kippur|Shemini Atzeres|Simchas Torah|Hoshana Rabbah|Taanis Esther|Shivah Asar BeTammuz|Tishah BeAv|Tzom Gedaliah|Asarah BeTeves)$/;
+  const want = new Set(HC.holidays.map(([d, t]) => d + "|" + appName(t)));
+  for (let r = rd("2027-01-01"); r <= rd("2027-12-31"); r++) for (const e of app.events(r).ev) if (big.test(e)) {
+    const d = new Date((r - 719163) * 864e5).toISOString().slice(0, 10);
+    assert.ok(want.has(d + "|" + e), `${d}: app has "${e}", Hebcal doesn't`);
+  }
+});
+
+test("parsha of each Shabbos matches Hebcal (2027, diaspora)", () => {
+  // spellings differ (Shemos/Shemot, Ki Sisa/Ki Tisa, Naso/Nasso): compare consonants, with s and t alike
+  const norm = s => s.replace(/^Parashat /, "").toLowerCase().replace(/[^a-z]/g, "").replace(/s/g, "t").replace(/[aeiouy]/g, "").replace(/(.)\1+/g, "$1").replace(/h$/, "");
+  for (const [d, t] of HC.parshiyos) {
+    const p = app.parsha(rd(d));
+    assert.ok(p && norm(p) === norm(t), `${d}: app "${p}", Hebcal "${t}"`);
+  }
+});
+
+test("Daf Yomi matches Hebcal", () => {
+  for (const [d, t] of HC.dafYomi) { const x = app.dafYomi(rd(d)); assert.strictEqual(x.e + " " + x.daf, t, d); }
+});
+
+test("Amud HaYomi matches Dirshu's luach", () => {
+  for (const [d, t] of DIR.amudYomi) { const x = app.amudYomi(rd(d)); assert.strictEqual(`${x.e} ${x.daf}${x.side}`, t, d); }
+});
