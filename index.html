@@ -259,7 +259,7 @@ a.tb{text-decoration:none;color:inherit}
 .tik.tk-trop .c1{font-size:30px}
 .tkm{margin:4px 0 14px}.tkm button{font-size:14px;padding:0 6px}
 .tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
-#iyOv{position:fixed;inset:0;z-index:20;background:var(--bg,#fff);display:flex;flex-direction:column}.iyBar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bar)}.iyBar .ib{min-width:40px;height:40px;font-size:24px}.iyBar .ib[disabled]{opacity:.3}.iyT{flex:1;display:flex;gap:10px;align-items:baseline}.iyT b{font-size:17px}.iyPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}.iyPages canvas{display:block;margin:0 auto 8px;background:#fff}.iyP ol{padding-left:20px;line-height:1.5}.iyP li{margin:8px 0}.iyAdd{display:flex;flex-direction:column;cursor:pointer}
+#iyOv{position:fixed;inset:0;isolation:isolate;z-index:20;background:var(--bg,#fff);display:flex;flex-direction:column}.iyBar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bar)}.iyBar .ib{min-width:40px;height:40px;font-size:24px}.iyBar .ib[disabled]{opacity:.3}.iyT{flex:1;display:flex;gap:10px;align-items:baseline}.iyT b{font-size:17px}.iyPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}.iyPages canvas{display:block;margin:0 auto 8px;background:#fff}.iyPages canvas.z{margin:0 0 8px}.iyHint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:5px 10px;border-radius:12px;pointer-events:none;animation:iyf 3s forwards}@keyframes iyf{0%,70%{opacity:1}100%{opacity:0}}.iyP ol{padding-left:20px;line-height:1.5}.iyP li{margin:8px 0}.iyAdd{display:flex;flex-direction:column;cursor:pointer}
 .ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}.ql .tb{min-height:58px;padding:8px 10px}.ql .tb b{font-size:14px}.ql .tb span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -1057,7 +1057,7 @@ function learnHTML() {
       <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
       <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
       <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
-    </div><div id="myText"></div><p class="cred">Daf Yomi and Amud HaYomi open on Sefaria. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi, opened from amudhayomi.com. Cycles checked against Hebcal and Dirshu's luach.</p></div>`;
+    </div><div id="myText"></div><p class="cred">Daf Yomi and Amud HaYomi open on Sefaria. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>`;
 }
 async function fillLearn() { try { const my = await mishnahYomis(todayRd); if ($("myLbl")) $("myLbl").innerHTML = my.length ? `${esc(my[0].e)} ${my[0].c}:${my[0].m}${my[1] ? "–" + (my[1].c !== my[0].c ? my[1].c + ":" : "") + my[1].m : ""}` : ""; } catch (e) { if ($("myLbl")) $("myLbl").textContent = "Needs a connection once"; } }
 function moreHTML() {
@@ -1243,12 +1243,12 @@ async function iyOpen(v, i) {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); }
   const heE = DAFS.find(d => d[0] === e[0]);
   ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>${esc(e[0])} ${e[1]}${e[2]}</b><span class="he">${heE ? heE[1] : ""} ${gem(e[1])}${e[2] === "a" ? "." : ":"}</span></div>
-    <button class="ib" data-iy="p" ${i ? "" : "disabled"} aria-label="Previous amud">‹</button><button class="ib" data-iy="n" ${i + 1 < v.entries.length ? "" : "disabled"} aria-label="Next amud">›</button></div><div class="iyPages"></div>`;
+    <button class="ib" data-iy="p" ${i ? "" : "disabled"} aria-label="Previous amud">‹</button><button class="ib" data-iy="n" ${i + 1 < v.entries.length ? "" : "disabled"} aria-label="Next amud">›</button></div><div class="iyPages"></div><div class="iyHint">Tap a page to zoom in or out</div>`;
   ov.onclick = ev => { const b = ev.target.closest("[data-iy]"); if (!b) return; if (b.dataset.iy === "x") ov.remove(); else iyOpen(v, i + (b.dataset.iy === "n" ? 1 : -1)); };
-  const box = ov.querySelector(".iyPages"), w = Math.min(box.clientWidth || innerWidth, 900), dpr = Math.min(devicePixelRatio || 1, 2.5);
+  const box = ov.querySelector(".iyPages"), w = Math.min(box.clientWidth || innerWidth, 900), dpr = Math.min(devicePixelRatio || 1, 2) * 2; // sharp enough to zoom to double width
   for (let p = from; p <= to; p++) {
     const page = await IYDOC.doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: w / vp0.width * dpr });
-    const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height; cv.style.width = w + "px"; box.appendChild(cv);
+    const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height; cv.style.width = w + "px"; cv.onclick = () => { const z = cv.classList.toggle("z"); cv.style.width = (z ? w * 2 : w) + "px"; }; box.appendChild(cv);
     await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
     if (!document.body.contains(box)) return;
   }
