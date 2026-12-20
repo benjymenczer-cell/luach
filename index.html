@@ -228,14 +228,15 @@ a.tb{text-decoration:none;color:inherit}
 .toc li{margin:2px 0}.toc small{color:var(--mute)}
 .toc .lk{border:0;background:none;color:var(--acc);text-align:left;padding:6px 0;cursor:pointer;font:inherit}
 .toc details summary{padding:4px 0}
-@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Hadassah";src:url(fonts/Hadassah-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Mekorot Rashi";src:url(fonts/MekorotRashi.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer.woff2) format("woff2"),url(fonts/FrankSofer.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer-Bold.woff2) format("woff2"),url(fonts/FrankSofer-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Hadassah";src:url(fonts/Hadassah-Bold.woff2) format("woff2"),url(fonts/Hadassah-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Mekorot Rashi";src:url(fonts/MekorotRashi.woff2) format("woff2"),url(fonts/MekorotRashi.ttf) format("truetype");font-display:swap}
 :root{--paper:light-dark(#fbf7ee,#1a1915);--pink:light-dark(#22201b,#ebe6da);--prule:light-dark(#b9ad93,#5d564a);--pacc:light-dark(#7a2e1f,#e0a48f)}
 .sidFrame{background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 0 0 1px var(--prule);position:relative}
 .sidFrame::before{content:"";position:absolute;inset:5px;border:1px solid var(--prule);border-radius:3px;pointer-events:none;opacity:.55;z-index:1}
 .sidFrame.pg{overflow:hidden;direction:ltr}
+.sidFrame:not(.pg) .cv{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .sidb{direction:rtl;text-align:justify;text-align-last:right;font-family:"Frank Sofer","Taamey Frank","Noto Serif Hebrew",serif;line-height:1.62;color:var(--pink);padding:22px 22px 26px;font-feature-settings:"kern" 1}
 .sidFrame.pg .sidb{padding:20px 22px;column-fill:auto;overflow:visible;direction:ltr;will-change:transform}.sidFrame.pg .sidb>*{direction:rtl}
 .sidb p{margin:0 0 .45em;orphans:2;widows:2}
@@ -896,7 +897,8 @@ function renderNode(n, c, path, depth, nus) {
   const k = depth > 0 ? nodeCond(n.e, path, c, nus) : null;
   const head = depth > 0 ? `<h${Math.min(depth + 2, 5)} class="sh">${esc(n.t)}</h${Math.min(depth + 2, 5)}>` : "";
   const body = n.s ? renderSegs(n.s, c) : (n.c || []).map(x => renderNode(x, c, [...path, n.e], depth + 1, nus)).join("");
-  return k && !k.ok ? hideBox(k.why, head + body) : head + body;
+  const out = k && !k.ok ? hideBox(k.why, head + body) : head + body;
+  return depth >= 1 && depth <= 2 ? `<section class="cv">${out}</section>` : out; // sections off screen skip layout until scrolled near
 }
 
 // ---- Tehillim ----
@@ -986,7 +988,7 @@ async function drawSiddur() {
 function svcFor(path) { const p = path.join(" ").toLowerCase(); return /maariv|kabbalat|evening|havdal|chanukah|bedtime|shema al|levan|motzaei/.test(p) ? "night" : /mincha|third meal/.test(p) ? "mincha" : "shacharis"; }
 async function drawSidRead() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
-  const pages = S.sidPages !== false;
+  const pages = S.sidPages === true; // scroll by default; pages if chosen
   host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ תוכן</button><button class="chip" id="sidMode">${pages ? "Scroll" : "Pages"}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
     <div class="sidRun" id="sidRun"></div><div id="sidTocWrap" class="sidTocBox" hidden><label class="sidNoteT"><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Show instructions</label><div id="sidTocBox"></div></div>
     <div id="sidFrame" class="sidFrame${pages ? " pg" : ""}"><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div></div>
@@ -1055,7 +1057,7 @@ function sidGo(k, now) {
 function sidRunHead() { // the section the reader is in, as a printed running head
   const fr = $("sidFrame"), run = $("sidRun"); if (!fr || !run) return;
   const pg = fr.classList.contains("pg"), r = fr.getBoundingClientRect(), hs = sidHeads(); let cur = null;
-  for (const h of hs) { const q = h.getBoundingClientRect(); if (pg ? q.left < r.right - 2 : q.top < 140) cur = h; else if (pg) break; }
+  for (const h of hs) { const q = h.getBoundingClientRect(); if (pg ? q.left < r.right - 2 : q.top < 140) cur = h; else break; } // in order, so stop at the first one further on
   const title = $("sidBody").querySelector("p.hd")?.textContent || "";
   run.innerHTML = `<span>${esc(title)}</span>${cur ? `<b>${esc(cur.textContent)}</b>` : ""}`;
 }
@@ -1069,7 +1071,7 @@ function sidToc() {
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
-  if (t?.id === "sidMode") { S.sidPages = !(S.sidPages !== false); save(); PG.k = 0; drawSidRead(); return; }
+  if (t?.id === "sidMode") { S.sidPages = S.sidPages !== true; save(); PG.k = 0; drawSidRead(); return; }
   if (t?.id === "sidToc") { sidToc(); return; }
   if (t?.dataset.h != null) { const h = sidHeads()[+t.dataset.h]; $("sidTocWrap").hidden = true; if ($("sidFrame").classList.contains("pg")) sidGo(sidPageOf(h), true); else { h.scrollIntoView({ block: "start" }); scrollBy(0, -130); } return; }
   if (t?.id === "pgNext") return sidGo(PG.k + 1); if (t?.id === "pgPrev") return sidGo(PG.k - 1);
