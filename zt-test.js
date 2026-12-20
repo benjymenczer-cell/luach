@@ -37,7 +37,7 @@ function zParse(pages, nearRd) {
       const S = zShabbos(head.text.replace(/^.*?פ\s*'?\s*/, ""), nearRd); if (S == null) continue;
       const tt = t.text, maariv = /מעריב/.test(tt);
       let days = null, type = maariv ? "maariv" : "mincha";
-      const fastRd = () => { for (let d = S - 6; d <= S; d++) if (events(d).some(e => /Asarah|Taanis|Tzom|Tammuz|Tishah/.test(e))) return d; return null; };
+      const fastRd = () => { for (let d = S - 6; d <= S; d++) if (events(d).kind === "fast") return d; return null; };
       if (/ערב שבת/.test(tt)) days = [S - 1];
       else if (/שבת/.test(tt) && !/מוצאי/.test(tt)) days = [S], type = maariv ? "maariv" : "mincha";
       else if (/מוצאי שבת|מוצש/.test(tt)) days = [S];
