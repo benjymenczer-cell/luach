@@ -396,8 +396,11 @@ function parYear(y) {
   const mp = {};
   const t = shabs(ny(y), fx(y, 7, 22));
   if (t.length === 2) { mp[t[0]] = "Vayeilech"; mp[t[1]] = "Haazinu"; } else if (t.length === 1) mp[t[0]] = "Haazinu";
-  fill(mp, shabs(fx(y, 7, 24), fx(y, 3, 5)), 0, 33, [31, 28, 26, 21]);
-  fill(mp, shabs(fx(y, 3, 8), fx(y, 5, 9)), 34, 43, [41, 38]);
+  // Bereishis..Bamidbar before Shavuos; in the rare years with a spare Shabbos, Naso is also read before Shavuos
+  const A = shabs(fx(y, 7, 24), fx(y, 3, 5)), B = shabs(fx(y, 3, 8), fx(y, 5, 9));
+  const spare = A.length > 34 ? A.splice(34) : [];
+  fill(mp, A, 0, 33, [31, 28, 26, 21]);
+  fill(mp, [...spare, ...B], 34, 43, [41, 38]);
   const nw = dow(ny(y + 1));
   fill(mp, shabs(fx(y, 5, 10), ny(y + 1) - 1), 44, 50, [], (nw === 4 || nw === 6) ? "Nitzavim–Vayeilech" : "Nitzavim");
   return (parC[y] = mp);
