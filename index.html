@@ -267,7 +267,8 @@ a.tb{text-decoration:none;color:inherit}
 .sidFoot{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:6px;font:500 13px Inter,sans-serif;color:var(--mute)}
 .sidFoot span{direction:rtl}
 .sidFoot .ib[disabled]{visibility:visible;opacity:.25}
-.sidTocBox{border:1px solid var(--line);border-radius:12px;padding:6px;margin:0 0 10px;max-height:55vh;overflow:auto;direction:rtl;background:var(--bg)}
+.sidTocBox{border:1px solid var(--line);border-radius:12px;padding:6px;max-height:62vh;overflow:auto;direction:rtl;background:var(--bg);position:fixed;z-index:8;left:12px;right:12px;top:calc(100px + env(safe-area-inset-top,0px));box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.sidRun{cursor:pointer}.sidRun .tocI{font-style:normal;color:var(--mute);margin-left:4px}
 .sidTocBox .lk{display:block;width:100%;text-align:right;border:0;background:none;padding:9px 10px;font:700 18px "Hadassah","Frank Sofer",serif;color:var(--ink);border-radius:8px;cursor:pointer}
 .sidTocBox .lk.sub{font:400 17px "Frank Sofer",serif;padding-right:26px;color:var(--mute)}
 .sidTocBox .lk:hover{background:var(--soft)}
@@ -1065,9 +1066,16 @@ function sidRunHead() { // the section the reader is in, as a printed running he
   const pg = fr.classList.contains("pg"), r = fr.getBoundingClientRect(), hs = sidHeads(); let cur = null;
   for (const h of hs) { const q = h.getBoundingClientRect(); if (pg ? q.left < r.right - 2 : q.top < 140) cur = h; else break; } // in order, so stop at the first one further on
   const title = $("sidBody").querySelector("p.hd")?.textContent || "";
-  run.innerHTML = `<span>${esc(title)}</span>${cur ? `<b>${esc(cur.textContent)}</b>` : ""}`;
+  run.innerHTML = `<span><i class="tocI" aria-hidden="true">☰</i> ${esc(title)}</span>${cur ? `<b>${esc(cur.textContent)}</b>` : ""}`;
 }
 function sidPageOf(el) { const fr = $("sidFrame"), r = fr.getBoundingClientRect(), q = el.getBoundingClientRect(); return Math.max(0, Math.floor((q.left - r.left + PG.k * PG.w + 4) / PG.w)); }
+// scroll to a heading: open any folded part around it, then correct a few times, as sections lay out on the way
+function sidJump(h) {
+  for (let d = h.closest("details:not([open])"); d; d = d.parentElement?.closest("details:not([open])")) d.open = true;
+  const off = () => { const run = $("sidRun"); return (run ? run.getBoundingClientRect().bottom : 100) + 8; };
+  let n = 0; const fix = () => { const dy = h.getBoundingClientRect().top - off(); if (Math.abs(dy) > 3 && n++ < 8) { scrollBy(0, dy); requestAnimationFrame(() => requestAnimationFrame(fix)); } else sidRunHead(); };
+  h.scrollIntoView({ block: "start" }); requestAnimationFrame(fix);
+}
 function sidToc() {
   const wrap = $("sidTocWrap"), box = $("sidTocBox"); if (!wrap.hidden) { wrap.hidden = true; return; }
   const hs = sidHeads();
@@ -1077,9 +1085,11 @@ function sidToc() {
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
+  const tw = $("sidTocWrap"); if (tw && !tw.hidden && !e.target.closest("#sidTocWrap,#sidToc,#sidRun")) { tw.hidden = true; return; } // tap outside closes the contents
   if (t?.id === "sidMode") { S.sidPages = S.sidPages !== true; save(); PG.k = 0; drawSidRead(); return; }
   if (t?.id === "sidToc") { sidToc(); return; }
-  if (t?.dataset.h != null) { const h = sidHeads()[+t.dataset.h]; $("sidTocWrap").hidden = true; if ($("sidFrame").classList.contains("pg")) sidGo(sidPageOf(h), true); else { h.scrollIntoView({ block: "start" }); scrollBy(0, -130); } return; }
+  if (t?.dataset.h != null) { const h = sidHeads()[+t.dataset.h]; $("sidTocWrap").hidden = true; if ($("sidFrame").classList.contains("pg")) sidGo(sidPageOf(h), true); else sidJump(h); return; }
+  if (e.target.closest("#sidRun")) { sidToc(); return; }
   if (t?.id === "pgNext") return sidGo(PG.k + 1); if (t?.id === "pgPrev") return sidGo(PG.k - 1);
   const fr = e.target.closest("#sidFrame.pg"); if (!fr || e.target.closest("summary,button,a,input,details[open]>*:not(summary)")) return;
   const r = fr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
