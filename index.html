@@ -299,6 +299,8 @@ a.tb{text-decoration:none;color:inherit}
 .dvc{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;font:500 16px/1.3 "Frank Ruhl Libre","Noto Serif Hebrew",serif;color:var(--ink);cursor:pointer}.dvc.fav{border-color:var(--acc);color:var(--acc);font-weight:700}
 .dvs{font:600 11px Inter,sans-serif;color:var(--acc);border:1px dashed var(--acc);border-radius:6px;padding:2px 5px;align-self:center;white-space:nowrap}.dvs.late{color:light-dark(#9a3b14,#f0a57e);border-color:currentColor}
 .dvf{display:flex;justify-content:space-between;margin:6px 0 4px}.dvf .lk,.dav .gd .lk{border:0;background:none;color:var(--acc);font-weight:600;padding:6px 0;cursor:pointer}
+.dvwarn{background:light-dark(#fff4dc,#3a3020);border:1px solid light-dark(#f0d48a,#6b5a2c);border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0 4px}
+.dvweek{background:var(--bg);padding:6px 16px 30px}.dvday h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:18px 0 4px;font:700 17px Inter,sans-serif;border-bottom:2px solid var(--ink);padding-bottom:4px}.dvday h3 .he{font:500 15px "Frank Ruhl Libre",serif;color:var(--mute);text-align:right}.dvfoot{text-align:center;margin-top:20px}
 .dvtip{font-size:13px;color:var(--mute);margin:2px 0 12px}
 .tsw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:16px 0 4px}.tsw button{border:0;background:none;border-radius:9px;padding:9px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer}.tsw button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .fullday{display:flex;flex-direction:column;width:100%;margin-top:12px;text-align:left}.fullday span{color:var(--mute);font-size:14px}
@@ -1649,7 +1651,9 @@ async function davLoad(force) {
     const doc = await lib.getDocument({ data: buf.slice(0) }).promise, pages = await davItems(doc); doc.destroy();
     const days = zParse(pages, todayRd);
     if (!Object.keys(days).length) throw new Error("Couldn't read the list");
-    DAV = { at: Date.now(), updated: r.headers.get("Last-Modified") || "", days };
+    const old = davCached()?.days || {}, keep = {};
+    for (const d in old) if (+d >= todayRd - 42) keep[d] = old[d];
+    DAV = { at: Date.now(), updated: r.headers.get("Last-Modified") || "", days: { ...keep, ...days }, upto: Math.max(...Object.keys(days).map(Number)) };
     ldSet(DAV_KEY, DAV);
     try { await iyTx("files", "readwrite", s => s.put(new Blob([buf], { type: "application/pdf" }), "davening.pdf")); } catch (e) {}
     return DAV;
@@ -1663,8 +1667,14 @@ const davName = n => { for (const [re, to] of DAV_NAMES) if (re.test(n)) return 
 let davMode = "next", davAllNext = false;
 const davFavs = () => S.davFav || [];
 const davNow = () => { const p = {}; for (const { type, value } of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date())) p[type] = +value; return p.hour * 60 + p.minute; };
+// a day the sheet doesn't cover yet: the same weekday from the latest week it does cover, marked as an estimate
+function davGuess(rd) {
+  const c = davCached(); if (!c || c.days[rd] || dow(rd) === 6 || events(rd).kind === "fast" || events(rd).kind === "yt") return null;
+  for (let d = rd - 7; d >= rd - 35; d -= 7) if (c.days[d] && !c.days[d].some(x => x.special)) return { from: d, list: c.days[d] };
+  return null;
+}
 function davDay(rd) { // the day's minyanim with tidy names, and only my shuls when that filter is on
-  const c = davCached(), raw = c && c.days[rd]; if (!raw) return null;
+  const c = davCached(); let raw = c && c.days[rd]; if (!raw) { const g = davGuess(rd); raw = g && g.list; } if (!raw) return null;
   const fav = davFavs(), only = S.davMine && fav.length;
   return raw.map(x => ({ ...x, names: [...new Set(x.names.map(davName))] })).map(x => only ? { ...x, names: x.names.filter(n => fav.includes(n)) } : x).filter(x => x.names.length);
 }
@@ -1680,11 +1690,12 @@ function davHTML(rd) {
   const upd = c && c.updated ? new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   const head = `<div class="sec dvh">Golders Green<span>${upd ? "list of " + upd : ""}</span></div>`;
   if (!c) return head + `<p class="gd">${navigator.onLine ? "Loading the minyan list…" : "Open once with a connection to get the minyan list."}</p>`;
-  const list = davDay(rd);
-  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"]].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
+  const list = davDay(rd), guess = !c.days[rd] && davGuess(rd);
+  const warn = guess ? `<p class="dvwarn">The new minyan list isn't out yet. These are last week's times (${WD[dow(guess.from)]} ${gDate(guess.from).d} ${GM[gDate(guess.from).m]}): check them, as times near shkia move each week.</p>` : "";
+  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ["all", "All"]].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
   if (!list || !list.length) {
     const why = S.davMine && fav.length && c.days[rd]?.length ? "None of your shuls are on the list for this day." : dow(rd) === 6 ? "Shabbos times are in the full list." : "The current minyan list doesn't cover this day yet.";
-    return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davPdf">Full list</button></div>`;
+    return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davWeek">All days ›</button></div>`;
   }
   let rows, hero = "";
   if (davMode === "next" && live) {
@@ -1692,10 +1703,10 @@ function davHTML(rd) {
     if (up.length) { const n = up[0], d = n.m - mins; hero = `<div class="dvhero"><small>Next ${n.type === "maariv" ? "Maariv" : dow(rd) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha"}</small><b>${davTm(n.m)}</b><span>${d <= 0 ? "now" : d < 60 ? "in " + d + " min" : "in " + Math.floor(d / 60) + " h " + (d % 60) + " min"}</span><em class="he">${esc(n.names.join(" · "))}</em></div>`; }
     else { const t = davDay(rd + 1); hero = t && t.length ? `<div class="dvhero"><small>No more minyanim today · tomorrow first</small><b>${davTm(t[0].m)}</b><span></span><em class="he">${esc(t[0].names.join(" · "))}</em></div>` : `<p class="gd">No more minyanim today on the list.</p>`; }
     rows = davAllNext ? list : up.slice(1, 9);
-  } else rows = davMode === "next" ? list : list.filter(x => x.type === davMode);
-  let lastT = ""; const body = rows.map(x => { const lab = x.type !== lastT && davMode === "next" ? `<div class="dvt">${x.type === "maariv" ? "Maariv" : dow(rd) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha"}</div>` : ""; lastT = x.type; return lab + davRow(x, rd, mins, live); }).join("");
-  return head + seg + hero + `<div class="dvl">${body || (hero ? "" : `<p class="gd">None for this day.</p>`)}</div>
-    <div class="dvf">${davMode === "next" && live ? `<button class="lk" id="davMore">${davAllNext ? "Next only" : "Whole day (" + list.length + ")"}</button>` : "<span></span>"}<button class="lk" id="davPdf">Full list</button></div>
+  } else rows = davMode === "next" || davMode === "all" ? list : list.filter(x => x.type === davMode);
+  let lastT = ""; const body = rows.map(x => { const lab = x.type !== lastT && (davMode === "next" || davMode === "all") ? `<div class="dvt">${x.type === "maariv" ? "Maariv" : dow(rd) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha"}</div>` : ""; lastT = x.type; return lab + davRow(x, rd, mins, live); }).join("");
+  return head + warn + seg + hero + `<div class="dvl">${body || (hero ? "" : `<p class="gd">None for this day.</p>`)}</div>
+    <div class="dvf">${davMode === "next" && live ? `<button class="lk" id="davMore">${davAllNext ? "Next only" : "Whole day (" + list.length + ")"}</button>` : "<span></span>"}<button class="lk" id="davWeek">All days ›</button></div>
     ${fav.length ? "" : `<p class="dvtip">Tip: tap a shul to make it one of yours; then "My shuls" shows just those.</p>`}`;
 }
 async function fillDav(rd) {
@@ -1705,6 +1716,15 @@ async function fillDav(rd) {
   catch (e) { if (!davCached() && $("davTimes")) $("davTimes").innerHTML = `<div class="sec dvh">Minyanim · Golders Green</div><p class="gd">Couldn't get the minyan list just now.</p>`; }
 }
 setInterval(() => { const b = $("davTimes"); if (b && S.view === "min" && sel === todayRd && !document.hidden) b.innerHTML = davHTML(sel); }, 60000);
+function davWeek() {
+  let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
+  IYCUR = { dav: 1 };
+  const c = davCached(), days = c ? Object.keys(c.days).map(Number).filter(d => d >= todayRd).sort((a, b) => a - b) : [];
+  const dayBlock = d => { const g = gDate(d), ev = events(d), list = davDay(d) || [];
+    return `<section class="dvday"><h3>${WD[dow(d)]} ${g.d} ${GM[g.m]}<span class="he">${hebStr(ev.h)}${ev.ev.length ? " · " + ev.ev.map(esc).join(" · ") : ""}</span></h3>${["mincha", "maariv"].map(t => { const r = list.filter(x => x.type === t); return r.length ? `<div class="dvt">${t === "maariv" ? "Maariv" : dow(d) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha"}</div>` + r.map(x => davRow(x, d, -1, false)).join("") : ""; }).join("") || `<p class="gd">No minyanim for this day on the list.</p>`}</section>`; };
+  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>Minyanim</b><span>Golders Green${c && c.updated ? " · list of " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</span></div></div>
+    <div class="iyPages dvweek">${days.length ? days.map(dayBlock).join("") : `<p class="iyLoad">No list yet.</p>`}<p class="dvfoot"><button class="lk" id="davPdf">Original sheet (PDF)</button></p></div>`;
+}
 async function davPdf() {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
   IYCUR = { dav: 1 };
@@ -1723,9 +1743,10 @@ async function davPdf() {
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t || !t.closest("#davTimes, #iyOv")) return;
-  const redraw = () => { $("davTimes").innerHTML = davHTML(sel); };
+  const redraw = () => { if ($("davTimes")) $("davTimes").innerHTML = davHTML(sel); if ($("iyOv")?.querySelector(".dvweek")) { const y = $("iyOv").querySelector(".iyPages").scrollTop; davWeek(); $("iyOv").querySelector(".iyPages").scrollTop = y; } };
   if (t.id === "davMore") { davAllNext = !davAllNext; redraw(); }
   else if (t.id === "davPdf") davPdf();
+  else if (t.id === "davWeek") davWeek();
   else if (t.dataset.dvm) { davMode = t.dataset.dvm; redraw(); }
   else if (t.dataset.dvmine) { S.davMine = !S.davMine; save(); redraw(); }
   else if (t.dataset.shul) { const n = t.dataset.shul, f = davFavs(); S.davFav = f.includes(n) ? f.filter(x => x !== n) : [...f, n]; if (!S.davFav.length) S.davMine = false; save(); redraw(); }
