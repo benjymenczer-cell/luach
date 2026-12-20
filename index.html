@@ -242,7 +242,12 @@ a.tb{text-decoration:none;color:inherit}
 .sidb .evs span{font:500 13px Inter,sans-serif}
 .tb.now{border-color:var(--acc);background:var(--yt)}.tb .nowt{color:var(--acc);font-weight:600;font-size:13px}
 .tik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;direction:rtl}
-.tik .c1{font:400 21px/1.9 "Noto Serif Hebrew",serif}.tik .c2{font:500 24px/1.8 "Frank Ruhl Libre",serif;border-right:1px solid var(--line);padding-right:12px}
+@font-face{font-family:"Stam Ashkenaz";src:url(fonts/StamAshkenazCLM.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Stam Sefarad";src:url(fonts/StamSefaradCLM.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Taamey Frank";src:url(fonts/TaameyFrankCLM-Medium.ttf) format("truetype");font-display:swap}
+.tik .c1{font:400 23px/2 "Taamey Frank","Noto Serif Hebrew",serif;padding:4px 0}
+.tik .c2{font:400 28px/1.65 "Stam Ashkenaz",serif;border-right:1px solid var(--line);padding:4px 12px 4px 0;text-align:right;color:var(--ink)}
+.tik.sf .c2{font-family:"Stam Sefarad",serif}
 .tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -623,7 +628,7 @@ async function drawReader(rd, p, a) {
   $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
       <div class="tg2"><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label><label><input type="checkbox" id="smTik" ${S.tikkun ? "checked" : ""}> Tikkun</label></div></div>
     <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
-    ${S.tikkun ? `<div class="tik">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
+    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
       return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>`}
     <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
 }

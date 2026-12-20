@@ -1,0 +1,1 @@
+Stam Ashkenaz CLM, Stam Sefarad CLM and Taamey Frank CLM are by Yoram Gnat, Culmus Project (https://culmus.sourceforge.io), licensed under the GNU GPL v2 with the font exception: embedding these fonts in a document does not make the document GPL.
