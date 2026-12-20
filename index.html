@@ -1050,7 +1050,7 @@ function sidGo(k, now) {
   b.style.transition = now ? "none" : "transform .3s ease"; b.style.transform = `translateX(${-PG.k * PG.w}px)`;
   $("pgNum").textContent = `עמוד ${gem(PG.k + 1).replace(/[׳״]/g, "")} · ${PG.k + 1} / ${PG.n}`;
   $("pgNext").disabled = PG.k >= PG.n - 1; $("pgPrev").disabled = PG.k <= 0;
-  setTimeout(sidRunHead, now ? 0 : 350);
+  setTimeout(sidRunHead, now ? 0 : 420);
 }
 function sidRunHead() { // the section the reader is in, as a printed running head
   const fr = $("sidFrame"), run = $("sidRun"); if (!fr || !run) return;
