@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Noto+Serif+Hebrew:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5d6470,#9aa1ad);--line:light-dark(#e3e6eb,#2a2e35);--acc:light-dark(#1d3f72,#a9c1ea);--soft:light-dark(#f4f6f9,#1a1d22);--yt:light-dark(#e4eaf4,#1f2a3a);--bar:light-dark(rgba(255,255,255,.92),rgba(18,20,23,.92))}
 *{box-sizing:border-box;min-width:0}
@@ -152,11 +152,37 @@ tbody tr{cursor:pointer}
     <p>For halachic decisions, check with your Rav or your community's printed luach.</p>
   </div>
 </section>
+
+<style>
+.smh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.smh .hd{text-align:right}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.al{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line)}
+.al:last-child{border-bottom:0}
+.tick{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;font-size:18px;color:transparent}
+.tick.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.al b{display:block;font-weight:600}
+.al small{display:block;color:var(--mute);font-size:13px}
+.rd{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px;font-weight:600;cursor:pointer;color:var(--acc)}
+.rtools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.pas{padding:14px 0;border-bottom:1px solid var(--line)}
+.pas .n{font-size:13px;color:var(--mute);font-weight:600}
+.pas .t{font:400 23px/1.9 "Noto Serif Hebrew","Frank Ruhl Libre",serif;direction:rtl;text-align:right;margin:2px 0 8px}
+.pas .o{font:400 18px/1.8 "Noto Serif Hebrew","Frank Ruhl Libre",serif;direction:rtl;text-align:right;color:var(--mute);border-right:3px solid var(--line);padding-right:10px}
+.pas .o::before{content:"תרגום ";font-size:13px;font-weight:600;color:var(--acc)}
+.done{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;margin-top:18px;cursor:pointer}
+.cred{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section id="vSM" hidden>
+  <div id="smList"></div>
+  <div id="smRead" hidden></div>
+</section>
 </main>
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tabs button{border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--acc)}
@@ -165,6 +191,7 @@ tbody tr{cursor:pointer}
   <button data-v="today"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v2M5 10l1.5 1M19 10l-1.5 1M7 21h10"/></svg>Today</button>
   <button data-v="month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Month</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>List</button>
+  <button data-v="sm"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Mikra</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
 </div></nav>
 
@@ -451,9 +478,78 @@ function dayHTML(rd) {
     <div class="note">Candle lighting ${S.cand} min before shkia · change in Settings</div>`;
 }
 
+
+// ---- Shnayim Mikra ----
+const ALY = ["Rishon", "Sheni", "Shlishi", "Revi'i", "Chamishi", "Shishi", "Shevi'i"];
+const ALYH = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי"];
+let smWeek = 0, smOpen = null, smCache = {};
+const tamim = s => S.taamim === false ? s.replace(/[\u0591-\u05AF\u05BD]/g, "") : s;
+// The Shabbos of the parsha to learn: the first Shabbos from today (offset by weeks) that has a weekly parsha.
+function smShabbos(off) {
+  let rd = todayRd + ((6 - dow(todayRd)) % 7);
+  let found = 0;
+  const step = off >= 0 ? 7 : -7;
+  for (let i = 0; i < 80; i++) { if (parsha(rd)) { if (found === Math.abs(off)) return rd; found++; } rd += step; }
+  return rd;
+}
+const smParts = name => name.split("–").map(p => PAR.indexOf(p)).filter(i => i >= 0);
+const smKey = rd => "sm:" + heb(rd).y + ":" + parsha(rd);
+const smGet = rd => { try { return JSON.parse(localStorage.getItem(smKey(rd)) || "{}"); } catch (e) { return {}; } };
+const smSet = (rd, v) => { try { localStorage.setItem(smKey(rd), JSON.stringify(v)); } catch (e) {} };
+async function smLoad(i) { if (!smCache[i]) smCache[i] = fetch("sm/" + i + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); return smCache[i]; }
+function smCount(rd) { const d = smGet(rd), parts = smParts(parsha(rd)); let done = 0; parts.forEach(p => ALY.forEach((_, a) => { if (d[p + ":" + a]) done++; })); return [done, parts.length * 7]; }
+
+async function drawSM() {
+  const rd = smShabbos(smWeek), name = parsha(rd), parts = smParts(name), g = gDate(rd), d = smGet(rd);
+  if (smOpen) return drawReader(rd, smOpen.p, smOpen.a);
+  $("smRead").hidden = true; $("smList").hidden = false;
+  let data;
+  try { data = await Promise.all(parts.map(smLoad)); } catch (e) { $("smList").innerHTML = '<div class="card">Could not load the text. Open the app once with a connection; after that it works offline.</div>'; return; }
+  const [done, tot] = smCount(rd);
+  $("smList").innerHTML = `<div class="card">
+    <div class="smh"><div><b style="font-size:20px">${esc(name)}</b><p class="gd">For Shabbos ${g.d} ${GM[g.m]}</p></div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p></div>
+    <div class="prog"><i style="width:${Math.round(done / tot * 100)}%"></i></div>
+    <p class="gd">${done === tot ? "Shnayim mikra ve'echad targum complete" : done + " of " + tot + " aliyos done"}</p>
+    ${data.map((x, k) => `${parts.length > 1 ? `<div class="sec">${esc(name.split("–")[k])}</div>` : ""}<div>${x.aliyot.map((al, a) => {
+      const on = !!d[parts[k] + ":" + a];
+      return `<div class="al"><button class="tick ${on ? "on" : ""}" data-p="${parts[k]}" data-a="${a}" aria-label="${ALY[a]} ${on ? "done" : "not done"}" aria-pressed="${on}">✓</button>
+        <div><b>${ALY[a]} <span class="he" style="color:var(--mute);font-weight:500">${ALYH[a]}</span></b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small></div>
+        <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">Read</button></div>`; }).join("")}</div>`).join("")}
+    ${done ? '<button class="chip" id="smReset" style="margin-top:14px">Clear ticks</button>' : ""}
+  </div><p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain) and Targum Onkelos (Torat Emet, CC BY-NC), via Sefaria.</p>`;
+}
+
+async function drawReader(rd, p, a) {
+  $("smList").hidden = true; $("smRead").hidden = false;
+  let x; try { x = await smLoad(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text.</div>'; return; }
+  const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
+  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)"><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"} style="width:20px;height:20px"> Taamim</label></div>
+    <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
+    ${al.v.map(([c, v, t, o]) => `<div class="pas"><div class="n">${c}:${v}</div><div class="t">${esc(tamim(t))}</div>${o ? `<div class="o">${esc(o)}</div>` : ""}</div>`).join("")}
+    <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
+}
+
+$("vSM").addEventListener("click", e => {
+  const rd = smShabbos(smWeek), t = e.target.closest("button,input");
+  if (!t) return;
+  if (t.classList.contains("tick")) { const d = smGet(rd), k = t.dataset.p + ":" + t.dataset.a; d[k] = !d[k]; smSet(rd, d); drawSM(); }
+  else if (t.classList.contains("rd")) { smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
+  else if (t.id === "smBack") { smOpen = null; drawSM(); scrollTo(0, 0); }
+  else if (t.id === "smReset") { smSet(rd, {}); drawSM(); }
+  else if (t.id === "smDone") {
+    const p = +t.dataset.p, a = +t.dataset.a, d = smGet(rd); d[p + ":" + a] = true; smSet(rd, d);
+    const parts = smParts(parsha(rd)), pi = parts.indexOf(p);
+    smOpen = a < 6 ? { p, a: a + 1 } : pi < parts.length - 1 ? { p: parts[pi + 1], a: 0 } : null;
+    drawSM(); scrollTo(0, 0);
+  }
+});
+$("vSM").addEventListener("change", e => { if (e.target.id === "smTa") { S.taamim = e.target.checked; save(); drawSM(); } });
+
 function setTitle() {
   const t = $("title");
   if (S.view === "set") { t.innerHTML = "<b>Settings</b><span>" + esc(L()[0]) + "</span>"; return; }
+  if (S.view === "sm") { t.innerHTML = "<b>Shnayim Mikra</b><span>" + esc(parsha(smShabbos(smWeek))) + "</span>"; return; }
   if (S.view === "today") { const g = gDate(sel); t.innerHTML = `<b>${sel === todayRd ? "Today" : WD[dow(sel)]}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
   const first = rdOf(cy, cm, 1), last = rdOf(cy, cm + 1, 1) - 1, a = heb(first), b = heb(last);
   t.innerHTML = `<b>${GM[cm]} ${cy}</b><span class="he">${mName(a.m, a.y, true)}${a.m !== b.m ? " – " + mName(b.m, b.y, true) : ""} ${gem(b.y)}</span>`;
@@ -484,19 +580,21 @@ function drawList() {
 }
 
 function render() {
-  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["set", "vSet"]]) $(id).hidden = S.view !== v;
+  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["sm", "vSM"], ["set", "vSet"]]) $(id).hidden = S.view !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
   document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   $("prev").disabled = $("next").disabled = S.view === "set";
-  $("prev").setAttribute("aria-label", S.view === "today" ? "Previous day" : "Previous month");
-  $("next").setAttribute("aria-label", S.view === "today" ? "Next day" : "Next month");
+  $("prev").setAttribute("aria-label", S.view === "today" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
+  $("next").setAttribute("aria-label", S.view === "today" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
-  if (S.view === "today") $("todayCard").innerHTML = dayHTML(sel);
+  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); $("todayCard").innerHTML = dayHTML(sel) + `<button class="chip" id="toSM" style="margin-top:16px;width:100%">Shnayim Mikra · ${esc(parsha(r))} · ${dn} of ${tt}</button>`; $("toSM").onclick = () => { S.view = "sm"; smWeek = 0; smOpen = null; save(); render(); scrollTo(0, 0); }; }
   if (S.view === "month") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "list") drawList();
+  if (S.view === "sm") drawSM();
 }
 const setMonthFrom = rd => { const g = gDate(rd); cy = g.y; cm = g.m; };
 function move(k) {
+  if (S.view === "sm") { smWeek += k; smOpen = null; render(); return; }
   if (S.view === "today") { sel += k; setMonthFrom(sel); }
   else { cm += k; if (cm < 0) { cm = 11; cy--; } if (cm > 11) { cm = 0; cy++; } const f = rdOf(cy, cm, 1), l = rdOf(cy, cm + 1, 1); sel = todayRd >= f && todayRd < l ? todayRd : f; }
   render();
@@ -513,6 +611,7 @@ $("jump").addEventListener("change", e => { const v = e.target.value; if (!v) re
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   if (b.dataset.v === "today" && S.view === "today") sel = todayRd;
   if (b.dataset.v === "today") setMonthFrom(sel);
+  if (b.dataset.v === "sm" && S.view === "sm") { smWeek = 0; smOpen = null; }
   S.view = b.dataset.v; save(); render(); scrollTo(0, 0);
 });
 $("grid").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); $("dayCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
