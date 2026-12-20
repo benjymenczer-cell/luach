@@ -103,6 +103,7 @@ main{padding-block:16px 24px}
 .chip{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px;font-weight:600;cursor:pointer}
 </style>
 <section id="vMonth" hidden>
+  <div class="seg2 mvt"><button data-mv="grid" class="on">Grid</button><button data-mv="list">List</button></div>
   <div class="mtools"><label>Go to <input type="date" id="jump"></label><button class="chip" id="goToday">Today</button></div>
   <div class="dows"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Shab</div></div>
   <div class="grid" id="grid"></div>
@@ -122,6 +123,7 @@ tbody tr{cursor:pointer}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}}
 </style>
 <section id="vList" hidden>
+  <div class="seg2 mvt"><button data-mv="grid">Grid</button><button data-mv="list" class="on">List</button></div>
   <table id="list"><thead><tr><th>Date</th><th>Hebrew</th><th>Netz</th><th>Shkia</th><th>Notes</th></tr></thead><tbody></tbody></table>
 </section>
 
@@ -135,6 +137,31 @@ tbody tr{cursor:pointer}
 .about{font-size:14px;color:var(--mute);line-height:1.55}
 .about p{margin:0 0 10px}
 </style>
+<style>
+.dl{display:grid;gap:2px;margin-top:6px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:10px;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
+.dr small{display:block;color:var(--mute);font-size:13px}.dn{text-align:right}.dn b{display:block}
+.ib.x{width:36px;height:36px;font-size:22px;color:var(--mute)}
+.add summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:40px;display:flex;align-items:center}
+.frm{display:grid;gap:10px;margin-top:8px}
+.frm label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.frm input,.frm select,.frm textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;color:var(--ink)}
+.frm textarea{padding:10px;min-height:120px}
+.frm .ck{display:flex;gap:8px;align-items:center}.frm .ck input{min-height:0;width:20px;height:20px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cout{margin-top:6px}.cout p{margin:6px 0}
+a.tb{text-decoration:none;color:inherit}
+.comp{display:grid;place-items:center;gap:10px;margin-top:14px}
+.dial{width:220px;height:220px;border-radius:50%;border:2px solid var(--line);position:relative;transition:transform .2s}
+.nN{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--mute)}
+.arr{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.arr::before{content:"";position:absolute;left:-10px;top:-95px;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:95px solid var(--acc)}
+.info{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.info b{color:var(--acc)}
+.cd{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--yt);border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.cd b{font-size:20px;font-variant-numeric:tabular-nums}
+</style>
+<section id="vMore" hidden><div id="moreBody"></div><div class="sec" style="margin:22px 0 8px">Settings</div></section>
 <section id="vSet" hidden>
   <div class="gh">Times follow</div>
   <div class="grp"><label class="row"><span>Luach</span><select id="sLuach"><option value="ked">Kedassia (UOHC), London</option><option value="calc">Calculated for a location</option></select></label></div>
@@ -213,6 +240,10 @@ tbody tr{cursor:pointer}
 .sidb .dim{opacity:.45;font-size:.8em}
 .sidb .vn{font:600 .55em Inter,sans-serif;color:var(--acc);vertical-align:super;margin-inline:2px 4px}
 .sidb .evs span{font:500 13px Inter,sans-serif}
+.tb.now{border-color:var(--acc);background:var(--yt)}.tb .nowt{color:var(--acc);font-weight:600;font-size:13px}
+.tik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;direction:rtl}
+.tik .c1{font:400 21px/1.9 "Noto Serif Hebrew",serif}.tik .c2{font:500 24px/1.8 "Frank Ruhl Libre",serif;border-right:1px solid var(--line);padding-right:12px}
+.tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
 <section id="vSid" hidden><div id="sidHome"></div><div id="sidRead" hidden></div></section>
@@ -225,7 +256,7 @@ tbody tr{cursor:pointer}
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tabs button{border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;padding:0;font-weight:600;color:var(--mute);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--acc)}
@@ -233,10 +264,9 @@ tbody tr{cursor:pointer}
 <nav class="tabs" aria-label="Views"><div class="wrap">
   <button data-v="today"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v2M5 10l1.5 1M19 10l-1.5 1M7 21h10"/></svg>Today</button>
   <button data-v="month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Month</button>
-  <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>List</button>
   <button data-v="sid"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2V3z"/><path d="M6 17a2 2 0 0 1 2-2h11M12 7v5M10 9h4"/></svg>Siddur</button>
   <button data-v="sm"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Mikra</button>
-  <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+  <button data-v="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
 </div></nav>
 
 <script>
@@ -346,6 +376,11 @@ function events(rd) {
   if (m === 5 && ((d === 9 && w !== 6) || (d === 10 && w === 0))) add("Tishah BeAv", "fast");
   if (m === 5 && d === 15) add("Tu BeAv");
   if (m === 6 && d === 29) add("Erev Rosh Hashanah");
+  // Yom Kippur Katan: the day before Rosh Chodesh, brought forward to Thursday from Friday/Shabbos (not before Tishrei, Teves or Iyar)
+  { const rcd = (x) => { const q = heb(x); return q.d === 1 || q.d === 30; };
+    const firstRc = r => rcd(r) && !rcd(r - 1);
+    for (const k of [1, 2, 3]) { const t = rd + k; if (!firstRc(t)) continue; const q = heb(t); const mm = q.d === 30 ? (q.m === lastM(q.y) ? 1 : q.m + 1) : q.m;
+      if ([7, 10, 2].includes(mm)) break; let e = t - 1; while (dow(e) === 5 || dow(e) === 6) e--; if (e === rd) add("Yom Kippur Katan"); break; } }
   if (d === 30 || (d === 1 && m !== 7)) add("Rosh Chodesh " + mName(d === 30 ? (m === lastM(y) ? 1 : m + 1) : m, y), "rc");
   const om = rd - fx(y, 1, 15) + 1;
   if (m <= 3 && om >= 1 && om <= 49) ev.push("Omer tonight: " + om);
@@ -473,7 +508,7 @@ const todayRd = rdOf(now.getFullYear(), now.getMonth(), now.getDate());
 let cy = now.getFullYear(), cm = now.getMonth(), sel = todayRd;
 
 const KED = S => S.luach !== "calc";
-const L = () => KED(S) ? ["London (Kedassia)", 51.5700, -0.0730, "Europe/London"] : (LOCS[S.loc] || LOCS[0]);
+const L = () => KED(S) ? ["London (Kedassia)", 51.5700, -0.0730, "Europe/London"] : (S.loc === "gps" && S.gps ? ["Current location", S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
 const zc = {};
 const Z = rd => { const k = S.luach + S.loc + ":" + rd; return zc[k] || (zc[k] = zmanim(rd, L()[1], L()[2])); };
 function tm(ms, mode) {
@@ -530,6 +565,7 @@ function dayHTML(rd) {
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
     <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    ${extrasHTML(rd)}
     <div class="sec">Zmanim · ${esc(L()[0])}</div>
     <dl class="zl">${rows.map(r => `<dt class="${cls(r)}">${r.name}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
     ${z.alos == null ? '<div class="note">In midsummer the sun does not reach 16.1° below the horizon here, so there is no alos by degrees; many follow 72 minutes before netz (' + tm(z.netz - 72 * 6e4, "c") + ').</div>' : ""}
@@ -541,6 +577,7 @@ function dayHTML(rd) {
 const ALY = ["Rishon", "Sheni", "Shlishi", "Revi'i", "Chamishi", "Shishi", "Shevi'i"];
 const ALYH = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי"];
 let smWeek = 0, smOpen = null, smCache = {};
+const stam = s => s.replace(/\{[פס]\}/g, " ").replace(/[\u0591-\u05C7]/g, m => m === "\u05BE" ? " " : "").replace(/[׃|]/g, "").replace(/\s+/g, " ").trim();
 const tamim = s => S.taamim === false ? s.replace(/[\u0591-\u05AF\u05BD]/g, "") : s;
 // The Shabbos of the parsha to learn: the first Shabbos from today (offset by weeks) that has a weekly parsha.
 function smShabbos(off) {
@@ -584,10 +621,10 @@ async function drawReader(rd, p, a) {
   let x, rashi = null; try { x = await smLoad(p); if (S.rashi) rashi = await smRashi(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text. Open it once with a connection; after that it works offline.</div>'; return; }
   const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
   $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
-      <div class="tg2"><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
+      <div class="tg2"><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label><label><input type="checkbox" id="smTik" ${S.tikkun ? "checked" : ""}> Tikkun</label></div></div>
     <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
-    <div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
-      return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>
+    ${S.tikkun ? `<div class="tik">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
+      return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>`}
     <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
 }
 
@@ -605,7 +642,7 @@ $("vSM").addEventListener("click", e => {
     drawSM(); scrollTo(0, 0);
   }
 });
-$("vSM").addEventListener("change", e => { const k = { smTa: "taamim", smTwice: "twice", smRashi: "rashi" }[e.target.id]; if (k) { S[k] = e.target.checked; save(); drawSM(); } });
+$("vSM").addEventListener("change", e => { const k = { smTa: "taamim", smTwice: "twice", smRashi: "rashi", smTik: "tikkun" }[e.target.id]; if (k) { S[k] = e.target.checked; save(); drawSM(); } });
 
 // ---- Siddur and Tehillim ----
 const SID = { a: null, s: null }, sidFiles = {};
@@ -650,7 +687,7 @@ function sidCtx(svc) {
   const Y = gDate(ny(h.y)).y, leapNext = (Y + 1) % 4 === 0;
   const tal = rd >= rdOf(Y, 11, leapNext ? 6 : 5) && rd < fx(h.y, 1, 15);
   const motzei = svc === "night" && (dow(rd - 1) === 6 || isYT(rd - 1));
-  const omer = rd - fx(h.y, 1, 15) + (svc === "night" ? 0 : 0);   // Nisan 16 = day 1
+  const omer = rd - fx(h.y, 1, 15) + (svc === "night" ? 0 : 1);   // the count said tonight
   const om = m <= 3 && omer >= 1 && omer <= 49 ? omer : 0;
   const elul = (m === 6) || (m === 7 && d <= 21);
   const noTach = w === 6 || yt || rc || ch || chanukah || m === 1 || (m === 2 && (d === 14 || d === 18)) || (m === 3 && d <= 12) ||
@@ -683,6 +720,7 @@ function ctxNotes(c) {
 const DOWL = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"];
 function labelCond(lab, c) {
   const L = norm(lab).replace(/[:\s]+$/, "");
+  if (/מדלגין/.test(L)) return { ok: !((c.rc && !c.chanukah) || (c.pesach && c.h.d >= 17)), why: "half Hallel today" };
   if (/^(בעשי"ת|בעשרת ימי תשובה|בעשי'ת)/.test(L)) return { ok: c.aseres, why: "Aseres Yemei Teshuvah", replace: /מסיים|יסיים/.test(L) };
   if (/^בקיץ/.test(L)) return { ok: !c.winter, why: "summer" };
   if (/^בחורף/.test(L)) return { ok: c.winter, why: "winter" };
@@ -788,7 +826,7 @@ function todayList() {
     add("Havdalah", A ? ["Shabbat", "Havdalah"] : ["Motzaei Shabbat ", "Havdala"], "night", "הבדלה");
   } else {
     add("Shacharis", A ? ["Weekday", "Shacharit"] : ["Weekday Shacharit"], "shacharis", "שחרית");
-    if (c.rc || c.chanukah || c.ch) add("Hallel", A ? ["Festivals", "Rosh Chodesh", "Hallel"] : ["Rosh Chodesh", "Hallel"], "shacharis", "הלל");
+    if (c.rc || c.chanukah || c.ch) add(c.chanukah || (c.ch && !c.pesach) ? "Hallel (full)" : "Hallel (half)", A ? ["Festivals", "Rosh Chodesh", "Hallel"] : ["Rosh Chodesh", "Hallel"], "shacharis", "הלל");
     if (c.rc) add("Musaf Rosh Chodesh", A ? ["Festivals", "Rosh Chodesh", "Musaf Amidah for Rosh Chodesh"] : ["Rosh Chodesh", "Mussaf"], "shacharis", "מוסף לראש חודש");
     if (c.yt || c.ch) add("Yom Tov tefillos", A ? ["Festivals", "Shalosh Regalim"] : ["Holidays"], "shacharis", "תפילות יום טוב");
     add("Mincha", A ? ["Weekday", "Minchah"] : (w === 5 ? ["Shabbat Eve Mincha"] : ["Weekday Mincha"]), "mincha", "מנחה");
@@ -809,6 +847,19 @@ const EVERY = nus => nus === "a" ? [
   ["Kiddush Levanah", ["Kiddush Levanah"], "קידוש לבנה"], ["Other tefillos and segulos", ["Various Prayers & Segulot"], "תפילות וסגולות"]
 ];
 
+function SEASONAL(nus, c) {
+  const h = c.h, m = h.m, d = h.d, am = lastM(h.y), A = nus === "a";
+  return [
+    { label: "Megillas Esther", he: "מגילת אסתר", book: "x/megillah.json", now: m === am && d >= 13 && d <= 15 },
+    { label: "Haggadah shel Pesach", he: "הגדה של פסח", file: "x/haggadah.json", now: m === 1 && d >= 10 && d <= 16 },
+    { label: "Eichah", he: "מגילת איכה", book: "x/eicha.json", now: m === 5 && d >= 8 && d <= 10 },
+    { label: "Kinnos", he: "קינות", file: "x/kinnos.json", now: m === 5 && d >= 8 && d <= 10 },
+    { label: "Selichos", he: "סליחות", path: A ? ["Festivals", "Selichot"] : ["Fast Days"], now: m === 6 && d >= 20 || (m === 7 && d <= 9) || c.fast },
+    { label: "Hoshanos", he: "הושענות", path: A ? ["Festivals", "Sukkot", "Hosha'anot"] : ["Sukkot"], now: m === 7 && d >= 15 && d <= 21 },
+    { label: "Chanukah candles", he: "הדלקת נר חנוכה", path: A ? ["Festivals", "Chanukah"] : ["Chanukah"], now: c.chanukah || (m === 9 && d === 24) },
+    { label: "Yom Tov davening", he: "תפילות יום טוב", path: A ? ["Festivals", "Shalosh Regalim"] : ["Holidays"], now: c.yt || c.ch }
+  ];
+}
 async function drawSiddur() {
   const host = $("sidHome"), rd = $("sidRead");
   if (sidOpen) return drawSidRead();
@@ -826,6 +877,8 @@ async function drawSiddur() {
       <div class="tl"><button class="tb" data-t="m"><b>Today's Tehillim · day ${dom}</b><span>${tRange(td)}${td2 ? ", " + tRange(td2) : ""}</span></button>
       <button class="tb" data-t="w"><b>Weekly · ${WD[dow(todayRd)]}</b><span>${tw[0]}–${tw[1]}</span></button>
       <button class="tb" data-t="all"><b>All 150 kapitlach</b><span>Choose a kapitel</span></button></div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Seasonal</div>
+      <div class="tl">${SEASONAL(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-x="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span>${x.now ? '<span class="nowt">In season</span>' : ""}</button>`).join("")}</div></div>
     <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Every day</div>
       <div class="tl">${EVERY(nus).map((x, i) => `<button class="tb" data-e="${i}"><b>${esc(x[0])}</b><span class="he">${x[2]}</span></button>`).join("")}</div></div>
     <details class="card toc" style="margin-top:14px"><summary>Full contents of the siddur</summary><div id="toc">Loading…</div></details>
@@ -843,6 +896,16 @@ async function drawSidRead() {
   const o = sidOpen;
   host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><label><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Instructions</label><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div>`;
   try {
+    if (o.book) {
+      const bk = await getJSON(o.book);
+      $("sidBody").innerHTML = `<p class="hd he">${esc(o.label)}</p>` + bk.map((ch, i) => `<h3 class="sh">פרק ${gem(i + 1)}</h3><p>${ch.map((v, j) => `<span class="vn">${gem(j + 1).replace(/[׳״]/g, "")}</span>${esc(tamim(v))}`).join(" ")}</p>`).join("");
+      return;
+    }
+    if (o.file) {
+      const n = await getJSON(o.file), c = sidCtx(o.svc); blk = 0;
+      $("sidBody").innerHTML = renderNode(n, c, [], 0, o.nus).replace(/^/, `<p class="hd he">${esc(n.t)}</p>`);
+      return;
+    }
     if (o.teh) {
       const ps = await teh(), [a, b] = o.range, out = [];
       for (let k = a; k <= b; k++) {
@@ -870,6 +933,7 @@ $("vSid").addEventListener("click", e => {
   if (t.dataset.n) { S.nusach = t.dataset.n; save(); drawSiddur(); return; }
   if (t.dataset.i != null) { const x = todayList()[+t.dataset.i]; sidOpen = { nus, path: x.path, svc: x.svc, label: x.label, notes: 1 }; }
   else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
+  else if (t.dataset.x != null) { const x = SEASONAL(nus, sidCtx("shacharis"))[+t.dataset.x]; sidOpen = x.path ? { nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, file: x.file, label: x.he, svc: "night" }; }
   else if (t.dataset.p) { const p = JSON.parse(t.dataset.p); sidOpen = { nus, path: p, svc: svcFor(p), label: p[p.length - 1] }; }
   else if (t.dataset.t) {
     const h = heb(todayRd), dom = h.d;
@@ -886,9 +950,228 @@ $("vSid").addEventListener("click", e => {
 });
 $("vSid").addEventListener("change", e => { if (e.target.id === "sidNotes") { S.notes = e.target.checked; save(); drawSidRead(); } });
 
+// ---- molad, Kiddush Levanah, tekufah ----
+// Molad (Reingold): moment in days from R.D. epoch, Jerusalem mean time.
+function molad(y, m) {
+  const yy = m < 7 ? y + 1 : y;
+  const me = m - 7 + Math.floor((235 * yy - 234) / 19);
+  return EPOCH - 876 / 25920 + me * (29 + 13753 / 25920);
+}
+// as a JS time (ms, UTC): Jerusalem mean time is UTC + 2h 20m 56.6s (35.2354°E)
+const moladMs = (y, m) => (molad(y, m) - 719163) * 864e5 - (35.2354 / 15) * 3600e3;
+function moladParts(y, m) { const x = molad(y, m), day = Math.floor(x), f = x - day; const p = Math.round(f * 25920); return { dow: ((day % 7) + 7) % 7, h: Math.floor(p / 1080), min: Math.floor((p % 1080) / 18), ch: (p % 1080) % 18 }; }
+// Tekufos (Shmuel): every 91 days 7.5 hours; anchor = Tekufas Teves 5787, 6 Jan 2027 22:30 (as printed in the UOHC luach)
+const TEK0 = Date.UTC(2027, 0, 6, 22, 30), TEKSTEP = (91 * 24 + 7.5) * 3600e3, TEKN = ["Teves", "Nisan", "Tammuz", "Tishrei"];
+function tekufahOn(rd) { const a = (rd - 719163) * 864e5, b = a + 864e5; const k0 = Math.ceil((a - TEK0) / TEKSTEP); const t = TEK0 + k0 * TEKSTEP; return t < b ? { ms: t, name: TEKN[((k0 % 4) + 4) % 4] } : null; }
+
+// ---- daily learning cycles ----
+const DAFS = [["Berachos","ברכות",64],["Shabbos","שבת",157],["Eruvin","עירובין",105],["Pesachim","פסחים",121],["Shekalim","שקלים",22],["Yoma","יומא",88],["Sukkah","סוכה",56],["Beitzah","ביצה",40],["Rosh Hashanah","ראש השנה",35],["Taanis","תענית",31],["Megillah","מגילה",32],["Moed Katan","מועד קטן",29],["Chagigah","חגיגה",27],["Yevamos","יבמות",122],["Kesubos","כתובות",112],["Nedarim","נדרים",91],["Nazir","נזיר",66],["Sotah","סוטה",49],["Gittin","גיטין",90],["Kiddushin","קידושין",82],["Bava Kamma","בבא קמא",119],["Bava Metzia","בבא מציעא",119],["Bava Basra","בבא בתרא",176],["Sanhedrin","סנהדרין",113],["Makkos","מכות",24],["Shevuos","שבועות",49],["Avodah Zarah","עבודה זרה",76],["Horayos","הוריות",14],["Zevachim","זבחים",120],["Menachos","מנחות",110],["Chullin","חולין",142],["Bechoros","בכורות",61],["Arachin","ערכין",34],["Temurah","תמורה",34],["Kerisos","כריתות",28],["Meilah","מעילה",37],["Niddah","נדה",73]];
+const SEF_DAF = {"Berachos":"Berakhot","Shabbos":"Shabbat","Taanis":"Taanit","Moed Katan":"Moed_Katan","Rosh Hashanah":"Rosh_Hashanah","Yevamos":"Yevamot","Kesubos":"Ketubot","Bava Kamma":"Bava_Kamma","Bava Metzia":"Bava_Metzia","Bava Basra":"Bava_Batra","Makkos":"Makkot","Shevuos":"Shevuot","Avodah Zarah":"Avodah_Zarah","Horayos":"Horayot","Menachos":"Menachot","Bechoros":"Bekhorot","Kerisos":"Keritot","Shekalim":"Jerusalem_Talmud_Shekalim"};
+function dafYomi(rd) {
+  const start = rdOf(2020, 0, 5), total = DAFS.reduce((a, x) => a + x[2] - 1, 0);
+  let n = ((rd - start) % total + total) % total;
+  for (const [e, he, last] of DAFS) {
+    if (n < last - 1) { const daf = n + 2; let label = e, heL = he;
+      if (e === "Meilah" && daf > 22) { if (daf <= 25) { label = "Kinnim"; heL = "קנים"; } else if (daf <= 33) { label = "Tamid"; heL = "תמיד"; } else { label = "Middos"; heL = "מדות"; } }
+      return { e: label, he: heL, daf, tr: e }; }
+    n -= last - 1;
+  }
+}
+let MIDX = null;
+const mIndex = () => MIDX || (MIDX = fetch("m/index.json").then(r => r.json()));
+async function mishnahYomis(rd) {
+  const idx = await mIndex(), total = idx.reduce((a, x) => a + x[2].reduce((p, q) => p + q, 0), 0);
+  const start = rdOf(1947, 4, 20), day = ((rd - start) % (total / 2) + total / 2) % (total / 2);
+  const out = []; let k = day * 2;
+  for (let t = 0; t < idx.length && out.length < 2; t++) for (let c = 0; c < idx[t][2].length && out.length < 2; c++) {
+    if (k < idx[t][2][c]) { while (out.length < 2 && k < idx[t][2][c]) { out.push({ t, e: idx[t][0], he: idx[t][1], c: c + 1, m: k + 1 }); k++; } k = 0; }
+    else k -= idx[t][2][c];
+  }
+  return out;
+}
+
+// ---- "More" tab: learning, dates, tools ----
+const MONTHS_ORDER = y => leap(y) ? [7, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6] : [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6];
+const fmtG = rd => { const g = gDate(rd); return `${dow(rd) === 6 ? "Shab" : WD[dow(rd)].slice(0, 3)} ${g.d} ${GM[g.m].slice(0, 3)} ${g.y}`; };
+const ldGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch (e) { return d; } };
+const ldSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+// Hebrew anniversary of (hd, hm, original year hy) in Hebrew year y.
+function anniv(hd, hm, hy, y, kind) {
+  let m = hm;
+  if (hm === 13 && !leap(y)) m = 12;                       // Adar II -> Adar
+  else if (hm === 12 && leap(hy) && !leap(y)) m = 12;      // Adar I -> Adar
+  else if (hm === 12 && !leap(hy) && leap(y)) m = kind === "yahrzeit" ? 12 : 13;  // Adar -> Adar I (yahrzeit) / Adar II (birthday)
+  const d = Math.min(hd, mlen(m, y));
+  return fx(y, m, d);
+}
+function nextAnniv(x) { const hy = heb(todayRd).y; for (const y of [hy - 1, hy, hy + 1]) { const r = anniv(x.hd, x.hm, x.hy, y, x.kind); if (r >= todayRd) return r; } return null; }
+
+function moreHTML() {
+  const dates = ldGet("luach-dates", []).map(x => ({ ...x, next: nextAnniv(x) })).sort((a, b) => a.next - b.next);
+  const df = dafYomi(todayRd);
+  const monthOpts = (y, sel) => MONTHS_ORDER(y || 5787).map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${mName(m, y || 5787)}</option>`).join("");
+  const th = heb(todayRd);
+  return `
+  <div class="card"><div class="sec" style="margin-top:0">Daily learning · ${esc(engHeb(th))}</div>
+    <div class="tl">
+      <a class="tb" href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener"><b>Daf Yomi</b><span>${esc(df.e)} ${df.daf} · <span class="he">${df.he} ${gem(df.daf)}</span></span></a>
+      <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
+      <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
+      <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
+    </div><div id="myText"></div><p class="cred">Daf Yomi opens on Sefaria. Daf Yomi and Mishnah Yomis cycles checked against Hebcal.</p></div>
+
+  <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Yahrzeits and birthdays</div>
+    ${dates.length ? `<div class="dl">${dates.map((x, i) => `<div class="dr"><div><b>${esc(x.name)}</b><small>${x.kind === "yahrzeit" ? "Yahrzeit" : "Birthday"} · ${x.hd} ${esc(mName(x.hm, x.hy))}${x.kind === "yahrzeit" ? " · from nightfall the evening before" : ""}</small></div><div class="dn"><b>${x.next === todayRd ? "Today" : (x.next - todayRd) + " days"}</b><small>${fmtG(x.next)}</small></div><button class="ib x" data-del="${i}" aria-label="Remove ${esc(x.name)}">×</button></div>`).join("")}</div>` : `<p class="gd">Add a yahrzeit or Hebrew birthday and the app works out its date every year.</p>`}
+    <details class="add"><summary>Add a date</summary>
+      <div class="frm"><label>Name<input id="dName" autocomplete="off"></label>
+      <label>Type<select id="dKind"><option value="yahrzeit">Yahrzeit</option><option value="birthday">Birthday</option></select></label>
+      <label>English date<input type="date" id="dG"></label><label class="ck"><input type="checkbox" id="dSun"> After shkia</label>
+      <p class="gd" style="margin:0">or the Hebrew date:</p>
+      <div class="row3"><select id="dHd">${Array.from({ length: 30 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select><select id="dHm">${monthOpts(th.y, th.m)}</select><input id="dHy" type="number" value="${th.y}" inputmode="numeric"></div>
+      <button class="done" id="dAdd">Add</button></div></details></div>
+
+  <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Date converter and bar mitzvah</div>
+    <div class="frm"><label>English date<input type="date" id="cG"></label><label class="ck"><input type="checkbox" id="cSun"> After shkia</label>
+    <div class="row3"><select id="cHd">${Array.from({ length: 30 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select><select id="cHm">${monthOpts(th.y, th.m)}</select><input id="cHy" type="number" value="${th.y}" inputmode="numeric"></div>
+    <div class="row3"><button class="chip" id="cToH">English → Hebrew</button><button class="chip" id="cToG">Hebrew → English</button><button class="chip" id="cBM">Bar / bat mitzvah</button></div>
+    <div id="cOut" class="cout"></div></div></div>
+
+  <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Tools</div>
+    <div class="tl">
+      <button class="tb" id="sheetBtn"><b>Shabbos sheet</b><span>Share this week's times</span></button>
+      <button class="tb" id="compBtn"><b>Mizrach compass</b><span>Direction of Yerushalayim</span></button>
+      <a class="tb" href="webcal://benjymenczer-cell.github.io/luach/luach.ics"><b>Add to iPhone Calendar</b><span>Shabbos, Yom Tov, fasts</span></a>
+      <button class="tb" id="dlBtn"><b>Download for offline</b><span id="dlLbl">All texts, about 15 MB</span></button>
+      <button class="tb" id="bkBtn"><b>Backup and restore</b><span>Settings, ticks and dates</span></button>
+    </div><div id="toolOut"></div>
+    <p class="cred">Calendar: tap the link, then Subscribe. Times are the Kedassia (London) times. To get alerts, turn off "Remove Alerts" for this calendar in iPhone Settings › Calendar › Accounts.</p></div>`;
+}
+
+async function drawMore() {
+  $("moreBody").innerHTML = moreHTML();
+  try { const my = await mishnahYomis(todayRd); $("myLbl").innerHTML = my.length ? `${esc(my[0].e)} ${my[0].c}:${my[0].m}${my[1] ? "–" + (my[1].c !== my[0].c ? my[1].c + ":" : "") + my[1].m : ""}` : ""; } catch (e) { $("myLbl").textContent = "Needs a connection once"; }
+}
+
+function hebFromInputs(p) { const d = +$(p + "Hd").value, m = +$(p + "Hm").value, y = +$(p + "Hy").value; return { d: Math.min(d, mlen(m, y)), m: leap(y) || m !== 13 ? m : 12, y }; }
+function gFromInput(id, sunId) { const v = $(id).value; if (!v) return null; return rdOf(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)) + ($(sunId).checked ? 1 : 0); }
+function describeDay(rd) { const ev = events(rd), h = ev.h; return `<p><b>${fmtG(rd)}</b> = <b>${esc(engHeb(h))}</b> · <span class="he">${hebStr(h)}</span></p>${ev.ev.length ? `<p class="gd">${esc(ev.ev.join(" · "))}</p>` : ""}`; }
+function shabbosOnOrAfter(rd) { let r = rd; while (dow(r) !== 6) r++; return r; }
+
+// ---- Shabbos sheet ----
+function drawSheet() {
+  const fri = (() => { let r = todayRd; while (dow(r) !== 5) r++; return r; })(), sat = fri + 1, zf = Z(fri), zs = Z(sat);
+  const ev = events(sat), p = parsha(sat) || ev.ev[0] || "Shabbos", h = heb(sat), cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350; const g = cv.getContext("2d");
+  const dark = "#14171c", acc = "#1d3f72", mute = "#5d6470";
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1080, 1350); g.fillStyle = acc; g.fillRect(0, 0, 1080, 230);
+  g.fillStyle = "#fff"; g.font = "600 40px Inter, sans-serif"; g.fillText("Shabbos", 70, 95);
+  g.font = "700 76px Inter, sans-serif"; g.fillText(p.length > 22 ? p.slice(0, 22) : p, 70, 185);
+  g.textAlign = "right"; g.font = "700 64px 'Frank Ruhl Libre', serif"; g.fillText(gem(h.d) + " " + mName(h.m, h.y, true), 1010, 185); g.textAlign = "left";
+  const gd = gDate(sat); g.fillStyle = mute; g.font = "500 38px Inter, sans-serif"; g.fillText(`${gDate(fri).d}–${gd.d} ${GM[gd.m]} ${gd.y} · ${L()[0]}`, 70, 300);
+  const rows = [["Kabbolas Shabbos (Friday)", tm(zf.shkia - (KED(S) ? 15 : +S.cand) * 6e4, "f"), 1], ["Shkia (Friday)", tm(zf.shkia, "f")], ["Sof zman Shema – MGA", tm(zs.shmaM, "f")], ["Sof zman Shema – Gra", tm(zs.shmaG, "f")], ["Mincha gedolah", tm(zs.mg, "r")], ["Shkia (Shabbos)", tm(zs.shkia, "f")], ["Motzei Shabbos", tm(ends(sat), "c"), 1], ["Rabbeinu Tam", tm(KED(S) ? zs.motzeiRT : zs.t72, "c")]];
+  let y = 400; for (const [k, v, b] of rows) { g.fillStyle = b ? acc : dark; g.font = (b ? "700 " : "500 ") + "46px Inter, sans-serif"; g.fillText(k, 70, y); g.textAlign = "right"; g.fillText(v, 1010, y); g.textAlign = "left"; g.fillStyle = "#e3e6eb"; g.fillRect(70, y + 28, 940, 2); y += 100; }
+  const mev = ev.ev.find(e => e.startsWith("Mevarchim"));
+  if (mev) { const nm = h.m === lastM(h.y) ? 1 : h.m + 1, mp = moladParts(nm === 1 ? h.y + 0 : h.y, nm); g.fillStyle = mute; g.font = "500 36px Inter, sans-serif"; g.fillText(`${mev} · Molad ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Shabbos"][mp.dow]} ${String(mp.h).padStart(2, "0")}:${String(mp.min).padStart(2, "0")} and ${mp.ch} chalakim`, 70, y + 10); }
+  g.fillStyle = mute; g.font = "400 28px Inter, sans-serif"; g.fillText(KED(S) ? "Times as the Kedassia (UOHC) luach" : "Calculated times", 70, 1300);
+  return cv;
+}
+async function shareSheet() {
+  const cv = drawSheet(), out = $("toolOut");
+  const blob = await new Promise(r => cv.toBlob(r, "image/png")), file = new File([blob], "Shabbos times.png", { type: "image/png" });
+  const url = URL.createObjectURL(blob);
+  out.innerHTML = `<img src="${url}" alt="This week's Shabbos times" style="width:100%;border-radius:12px;border:1px solid var(--line);margin-top:12px"><div class="row3" style="margin-top:8px"><button class="chip" id="shShare">Share</button><a class="chip" href="${url}" download="Shabbos times.png" style="display:grid;place-items:center;text-decoration:none">Save image</a></div>`;
+  $("shShare").onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: "Shabbos times" }); else await navigator.share({ title: "Shabbos times", text: "Shabbos times" }); } catch (e) {} };
+}
+
+// ---- compass ----
+function bearingTo(lat1, lon1, lat2, lon2) { const R = Math.PI / 180, y = Math.sin((lon2 - lon1) * R) * Math.cos(lat2 * R), x = Math.cos(lat1 * R) * Math.sin(lat2 * R) - Math.sin(lat1 * R) * Math.cos(lat2 * R) * Math.cos((lon2 - lon1) * R); return (Math.atan2(y, x) / R + 360) % 360; }
+async function startCompass() {
+  const out = $("toolOut"), [_, lat, lon] = L(), br = bearingTo(lat, lon, 31.7781, 35.2354);
+  out.innerHTML = `<div class="comp"><div class="dial" id="dial"><div class="nN">N</div><div class="arr" id="arr" style="transform:rotate(${br}deg)"></div></div><p class="gd" id="compTxt">Yerushalayim is at ${Math.round(br)}° from north (east-south-east). Hold the phone flat; the arrow turns as you move.</p></div>`;
+  const onOri = e => { const hd = e.webkitCompassHeading ?? (e.alpha != null ? 360 - e.alpha : null); if (hd == null) return; $("dial").style.transform = `rotate(${-hd}deg)`; $("compTxt").textContent = `Face the arrow: Yerushalayim is ${Math.round(br)}° from north.`; };
+  try { if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) { const p = await DeviceOrientationEvent.requestPermission(); if (p !== "granted") return; } addEventListener("deviceorientation", onOri, true); } catch (e) {}
+}
+
+// ---- offline download ----
+async function downloadAll() {
+  const lbl = $("dlLbl");
+  try {
+    const files = await fetch("files.json").then(r => r.json()); const cache = await caches.open("luach-data");
+    let done = 0; const batch = 6;
+    for (let i = 0; i < files.length; i += batch) { await Promise.all(files.slice(i, i + batch).map(f => cache.match(f).then(hit => hit || cache.add(f)).catch(() => {}))); done = Math.min(files.length, i + batch); lbl.textContent = `Downloading ${done} of ${files.length}…`; }
+    lbl.textContent = "Everything is saved for offline use";
+  } catch (e) { lbl.textContent = "Download failed: try again with a connection"; }
+}
+
+// ---- backup ----
+function backupUI() {
+  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(luach-|sm:)/.test(k)) data[k] = localStorage.getItem(k); }
+  $("toolOut").innerHTML = `<div class="frm"><label>Your backup (copy and keep it somewhere safe, e.g. a note or an email to yourself)<textarea id="bkTxt" rows="5">${esc(JSON.stringify(data))}</textarea></label>
+    <div class="row3"><button class="chip" id="bkCopy">Copy</button><button class="chip" id="bkLoad">Restore from pasted text</button></div><p class="gd" id="bkMsg"></p></div>`;
+  $("bkCopy").onclick = async () => { try { await navigator.clipboard.writeText($("bkTxt").value); $("bkMsg").textContent = "Copied."; } catch (e) { $("bkTxt").select(); $("bkMsg").textContent = "Select all and copy."; } };
+  $("bkLoad").onclick = () => { try { const d = JSON.parse($("bkTxt").value); let n = 0; for (const k in d) if (/^(luach-|sm:)/.test(k)) { localStorage.setItem(k, d[k]); n++; } $("bkMsg").textContent = `Restored ${n} items. Reopen the app.`; } catch (e) { $("bkMsg").textContent = "That text isn't a valid backup."; } };
+}
+
+$("vMore").addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "mYomi") {
+    const my = await mishnahYomis(todayRd), f = await getJSON("m/" + my[0].t + ".json"), f2 = my[1] && my[1].t !== my[0].t ? await getJSON("m/" + my[1].t + ".json") : f;
+    $("myText").innerHTML = `<div class="sidb" style="font-size:${S.fs || 22}px">${my.map((x, i) => { const src = i && f2 ? f2 : f; return `<h4 class="sh">${esc(src.he || x.he)} ${gem(x.c)}:${gem(x.m)}</h4><p>${esc(src.ch[x.c - 1][x.m - 1])}</p>`; }).join("")}</div>`;
+  } else if (t.id === "chumashToday") { const a = Math.min(dow(todayRd), 6), r = smShabbos(0), parts = smParts(parsha(r)); S.view = "sm"; smWeek = 0; smOpen = { p: parts[0], a }; S.rashi = true; save(); render(); scrollTo(0, 0); }
+  else if (t.id === "tehToday") { S.view = "sid"; save(); render(); setTimeout(() => document.querySelector('[data-t="m"]')?.click(), 50); }
+  else if (t.dataset.del != null) { const list = ldGet("luach-dates", []).map(x => ({ ...x, next: nextAnniv(x) })).sort((a, b) => a.next - b.next); const rm = list[+t.dataset.del]; ldSet("luach-dates", ldGet("luach-dates", []).filter(x => !(x.name === rm.name && x.hd === rm.hd && x.hm === rm.hm && x.hy === rm.hy))); drawMore(); }
+  else if (t.id === "dAdd") {
+    const name = $("dName").value.trim(); if (!name) { $("dName").focus(); return; }
+    const g = gFromInput("dG", "dSun"); const h = g != null ? heb(g) : hebFromInputs("d");
+    const list = ldGet("luach-dates", []); list.push({ name, kind: $("dKind").value, hd: h.d, hm: h.m, hy: h.y }); ldSet("luach-dates", list); drawMore();
+  }
+  else if (t.id === "cToH") { const g = gFromInput("cG", "cSun"); $("cOut").innerHTML = g == null ? "Choose an English date." : describeDay(g); }
+  else if (t.id === "cToG") { const h = hebFromInputs("c"); $("cOut").innerHTML = describeDay(fx(h.y, h.m, h.d)); }
+  else if (t.id === "cBM") {
+    const g = gFromInput("cG", "cSun"), bh = g != null ? heb(g) : hebFromInputs("c");
+    const one = (age, kind) => { const r = anniv(bh.d, bh.m, bh.y, bh.y + age, "birthday"), sh = shabbosOnOrAfter(r); return `<p><b>${kind} (${age}):</b> ${fmtG(r)} · ${esc(engHeb(heb(r)))}<br><span class="gd">First Shabbos: ${fmtG(sh)} · ${esc(parsha(sh) || events(sh).ev[0] || "")}</span></p>`; };
+    $("cOut").innerHTML = `<p class="gd">Born ${esc(engHeb(bh))}</p>${one(13, "Bar mitzvah")}${one(12, "Bat mitzvah")}<p class="gd">A bar mitzvah begins at nightfall on the evening before the date shown.</p>`;
+  }
+  else if (t.id === "sheetBtn") shareSheet();
+  else if (t.id === "compBtn") startCompass();
+  else if (t.id === "dlBtn") downloadAll();
+  else if (t.id === "bkBtn") backupUI();
+});
+
+function extrasHTML(rd) {
+  const out = [], z = Z(rd), now = Date.now();
+  if (rd === todayRd) {
+    out.push('<div class="cd" id="cd"></div>');
+    if (now > z.tzeis) { const nh = heb(rd + 1), ne = events(rd + 1).ev.filter(e => !e.startsWith("Omer")); out.push(`<div class="info">After nightfall it is <b>${esc(engHeb(nh))}</b>${ne.length ? " · " + esc(ne.join(" · ")) : ""}</div>`); }
+    const df = dafYomi(rd); out.push(`<div class="info">Daf Yomi <b>${esc(df.e)} ${df.daf}</b></div>`);
+  }
+  const h = heb(rd);
+  // Kiddush Levanah window for this month
+  const ms = moladMs(h.y, h.m), from3 = ms + 3 * 864e5, from7 = ms + 7 * 864e5, sof = ms + (14 * 24 + 18) * 3600e3 + 22 * 6e4 + 1.67 * 3333 - 6e4;
+  const dayA = msOf(rd), dayB = dayA + 864e5 + 12 * 3600e3;
+  if (from3 < dayB && sof > dayA && h.d <= 15) out.push(`<div class="info">Kiddush Levanah: from ${fmtWhen(from3)} (7 days: ${fmtWhen(from7)}) until <b>${fmtWhen(sof, "f")}</b></div>`);
+  const ev = events(rd);
+  if (ev.ev.some(e => e.startsWith("Mevarchim")) || h.d === 29 || h.d === 30 || h.d === 1) { const nm = h.d >= 23 ? (h.m === lastM(h.y) ? 1 : h.m === 6 ? 7 : h.m + 1) : h.m, ny2 = nm === 7 && h.m === 6 ? h.y + 1 : h.y, mp = moladParts(ny2, nm);
+    out.push(`<div class="info">Molad ${esc(mName(nm, ny2))}: <b>${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Shabbos"][mp.dow]} ${String(mp.h).padStart(2, "0")}:${String(mp.min).padStart(2, "0")}</b> and ${mp.ch} chalakim (Yerushalayim time)</div>`); }
+  const tk = tekufahOn(rd); if (tk) out.push(`<div class="info">Tekufas ${tk.name}: <b>${new Date(tk.ms).toISOString().slice(11, 16)}</b> (Shmuel). Many avoid drinking water from half an hour before to half an hour after.</div>`);
+  return out.join("");
+}
+const fmtWhen = (ms, mode) => { const d = new Date(ms); const day = new Intl.DateTimeFormat("en-GB", { timeZone: L()[3], weekday: "short", day: "numeric", month: "short" }).format(d); return day + " " + tm(ms, mode || "c"); };
+function tick() {
+  const el = $("cd"); if (!el) return;
+  const z = Z(todayRd), now = Date.now(), rows = [["Netz", z.netz], ["Sof zman Shema (MGA)", z.shmaM], ["Sof zman Shema (Gra)", z.shmaG], ["Chatzos", z.chatzos], ["Mincha gedolah", z.mg], ["Plag haMincha", z.plag], ["Shkia", z.shkia], [KED(S) ? "Laila" : "Tzeis", KED(S) ? z.lila8 : z.tzeis]];
+  if (holy(todayRd + 1) && !holy(todayRd)) rows.push([KED(S) ? "Kabbolas Shabbos" : "Candle lighting", z.shkia - (KED(S) ? 15 : +S.cand) * 6e4]);
+  const nx = rows.filter(r => r[1] > now).sort((a, b) => a[1] - b[1])[0];
+  if (!nx) { el.hidden = true; return; }
+  const m = Math.round((nx[1] - now) / 6e4), hh = Math.floor(m / 60), mm = m % 60;
+  el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px">${esc(nx[0])}</b> at ${tm(nx[1], "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
+}
+setInterval(tick, 30000);
+function alertBox(t) { const d = document.createElement("div"); d.className = "info"; d.textContent = t; $("vSet").prepend(d); setTimeout(() => d.remove(), 8000); }
 function setTitle() {
   const t = $("title");
-  if (S.view === "set") { t.innerHTML = "<b>Settings</b><span>" + esc(L()[0]) + "</span>"; return; }
+  if (S.view === "more") { t.innerHTML = "<b>More</b><span>Learning, dates, tools and settings</span>"; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = "<b>Shnayim Mikra</b><span>" + esc(parsha(smShabbos(smWeek))) + "</span>"; return; }
   if (S.view === "today") { const g = gDate(sel); t.innerHTML = `<b>${sel === todayRd ? "Today" : WD[dow(sel)]}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
@@ -921,17 +1204,21 @@ function drawList() {
 }
 
 function render() {
-  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["set", "vSet"]]) $(id).hidden = S.view !== v;
+  if (S.view === "list") { S.view = "month"; S.mview = "list"; } if (S.view === "set") S.view = "more";
+  const mv = S.view === "month" ? (S.mview === "list" ? "list" : "month") : S.view;
+  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
   document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("prev").disabled = $("next").disabled = S.view === "set" || S.view === "sid";
+  $("prev").disabled = $("next").disabled = S.view === "more" || S.view === "sid";
   $("prev").setAttribute("aria-label", S.view === "today" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
   $("next").setAttribute("aria-label", S.view === "today" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
   $("calcOpts").hidden = KED(S);
+  if (S.view === "today") setTimeout(tick, 0);
   if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); $("todayCard").innerHTML = dayHTML(sel) + `<button class="chip" id="toSM" style="margin-top:16px;width:100%">Shnayim Mikra · ${esc(parsha(r))} · ${dn} of ${tt}</button>`; $("toSM").onclick = () => { S.view = "sm"; smWeek = 0; smOpen = null; save(); render(); scrollTo(0, 0); }; }
-  if (S.view === "month") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
-  if (S.view === "list") drawList();
+  if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
+  if (S.view === "month" && S.mview === "list") drawList();
+  if (S.view === "more") drawMore();
   if (S.view === "sm") drawSM();
   if (S.view === "sid") drawSiddur();
 }
@@ -943,10 +1230,17 @@ function move(k) {
   render();
 }
 
-$("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join("");
-$("sLuach").value = S.luach; $("sLoc").value = S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt;
+$("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join("") + '<option value="gps">Current location (GPS)</option>';
+$("sLuach").value = S.luach; $("sLoc").value = S.loc === "gps" ? "gps" : S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt;
 for (const [id, k] of [["sLuach", "luach"], ["sLoc", "loc"], ["sCand", "cand"], ["sEnd", "end"], ["sFmt", "fmt"]])
-  $(id).addEventListener("change", e => { S[k] = k === "loc" ? +e.target.value : e.target.value; save(); render(); });
+  $(id).addEventListener("change", e => {
+    if (k === "loc" && e.target.value === "gps") {
+      navigator.geolocation.getCurrentPosition(p => { S.gps = { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; S.loc = "gps"; save(); render(); },
+        () => { e.target.value = 0; S.loc = 0; save(); render(); alertBox("Location wasn't allowed. Allow it for Safari in iPhone Settings › Privacy › Location Services."); }, { enableHighAccuracy: false, timeout: 15000 });
+      return;
+    }
+    S[k] = k === "loc" ? +e.target.value : e.target.value; save(); render(); });
+document.querySelectorAll(".mvt button").forEach(b => b.onclick = () => { S.mview = b.dataset.mv; save(); render(); });
 $("prev").onclick = () => move(-1);
 $("next").onclick = () => move(1);
 $("goToday").onclick = () => { sel = todayRd; setMonthFrom(sel); render(); };
