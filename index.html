@@ -248,6 +248,11 @@ a.tb{text-decoration:none;color:inherit}
 .tik .c1{font:400 23px/2 "Taamey Frank","Noto Serif Hebrew",serif;padding:4px 0}
 .tik .c2{font:400 28px/1.65 "Stam Ashkenaz",serif;border-right:1px solid var(--line);padding:4px 12px 4px 0;text-align:right;color:var(--ink)}
 .tik.sf .c2{font-family:"Stam Sefarad",serif}
+.tik.tk-trop,.tik.tk-stam{grid-template-columns:minmax(0,1fr)}
+.tik.tk-trop .c2,.tik.tk-stam .c1{display:none}
+.tik.tk-stam .c2{border:0;padding-right:0;font-size:32px}
+.tik.tk-trop .c1{font-size:26px}
+.tkm{margin:4px 0 14px}.tkm button{font-size:14px;padding:0 6px}
 .tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -626,9 +631,10 @@ async function drawReader(rd, p, a) {
   let x, rashi = null; try { x = await smLoad(p); if (S.rashi) rashi = await smRashi(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text. Open it once with a connection; after that it works offline.</div>'; return; }
   const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
   $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
-      <div class="tg2"><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label><label><input type="checkbox" id="smTik" ${S.tikkun ? "checked" : ""}> Tikkun</label></div></div>
+      <div class="tg2"><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
+    <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">Shnayim Mikra</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">Tikkun</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">With trop</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">Without trop</button></div>
     <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
-    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
+    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""} tk-${S.tikkun === true ? "both" : S.tikkun}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(tamim(t))}</div><div class="c2">${S.tikkun === "stam" ? `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>` : ""}${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
       return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>`}
     <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
 }
@@ -647,6 +653,7 @@ $("vSM").addEventListener("click", e => {
     drawSM(); scrollTo(0, 0);
   }
 });
+$("vSM").addEventListener("click", e => { const b = e.target.closest("[data-tk]"); if (!b) return; S.tikkun = b.dataset.tk || false; save(); drawSM(); });
 $("vSM").addEventListener("change", e => { const k = { smTa: "taamim", smTwice: "twice", smRashi: "rashi", smTik: "tikkun" }[e.target.id]; if (k) { S[k] = e.target.checked; save(); drawSM(); } });
 
 // ---- Siddur and Tehillim ----
