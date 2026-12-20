@@ -178,13 +178,13 @@ a.tb{text-decoration:none;color:inherit}
   <div class="gh">Display</div>
   <div class="grp"><label class="row"><span>Time format</span><select id="sFmt"><option value="24">24-hour</option><option value="12">12-hour</option></select></label>
     <label class="row"><span>Shkia on month grid</span><select id="sGrid"><option value="0">Hide</option><option value="1">Show</option></select></label></div>
-  <div class="gh">How the times are worked out</div>
+  <details class="aboutd"><summary class="gh">How the times are worked out</summary>
   <div class="about">
     <p>Everything is calculated on the phone; nothing is downloaded, so the app works offline. Hebrew dates use the fixed calendar rules (molad and dechiyos). Sun times use the NOAA solar position formulas for the chosen place, without elevation.</p>
     <p><b>Kedassia mode</b> reproduces the UOHC luach for London: alos early 16.1° (chatzos halaila in midsummer, when the sun doesn't reach 16.1°) and alos 72 min before netz; misheyakir early 11° and 52 min before netz; sof zman Shema per the MGA (early: 16.1° to 16.1°; and 72 min) and from netz; mincha gedolah half an hour of the 72-minute day after chatzos; laila 8°; motzei Shabbos 8.5°; Rabbeinu Tam 72 min (on motzei Shabbos the later of 74 min after shkia and 8 min after motzei Shabbos); kabbolas Shabbos 15 min before shkia; fasts end at 7.083°. Checked against the printed luach for winter (Dec 2026–Jan 2027) and summer (Jun–Sep 2027): most times match to the minute, the rest are a minute out.</p>
     <p><b>Calculated mode:</b> alos 16.1°, misheyakir 11.5°, tzeis 8.5°. Sof zman Shema and Tefillah are given per the Magen Avraham (72 fixed minutes) and the Gra. Deadlines are rounded down and start times up. Diaspora calendar, two days Yom Tov.</p>
     <p>For halachic decisions, check with your Rav or your community's printed luach.</p>
-  </div>
+  </div></details>
 </section>
 
 <style>
@@ -294,6 +294,8 @@ a.tb{text-decoration:none;color:inherit}
 .dvr{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}.dvr b{font-variant-numeric:tabular-nums;font-size:17px}.dvr .he{direction:rtl;text-align:right;font-size:17px;line-height:1.35}.dvr.past{opacity:.45}
 .dvs{font:500 11px Inter,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 4px;white-space:nowrap}
 .dvf{display:flex;justify-content:space-between;margin:6px 0 12px}.dvf .lk,.dav .gd .lk{border:0;background:none;color:var(--acc);font-weight:600;padding:6px 0;cursor:pointer}
+.aboutd summary{cursor:pointer;list-style:none}.aboutd summary::after{content:" ›";color:var(--mute)}.aboutd[open] summary::after{content:" ⌄"}
+.fullday{display:flex;flex-direction:column;width:100%;margin-top:12px;text-align:left}.fullday span{color:var(--mute);font-size:14px}
 .ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}.ql .tb{min-height:58px;padding:8px 10px}.ql .tb b{font-size:14px}.ql .tb span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -612,7 +614,14 @@ function shabTimes(rd) {
   return out;
 }
 
-function dayHTML(rd) {
+function dayHead(rd, ev, h, g, big, z) {
+  return `<p class="hd he">${hebStr(h)}</p>
+    <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
+    ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <button class="tb fullday" data-goday="${rd}"><b>Full day and zmanim ›</b><span>Netz ${tm(z.netz, "c")} · Shkia ${tm(z.shkia, "f")} · ${KED(S) ? "Laila " + tm(z.lila8, "c") : "Tzeis " + tm(z.tzeis, "c")}</span></button>`;
+}
+function dayHTML(rd, compact) {
   const ev = events(rd), h = ev.h, z = Z(rd), g = gDate(rd), st = shabTimes(rd), live = rd === todayRd, nowMs = Date.now();
   const R = (name, ms, mode, k) => ({ name, t: tm(ms, mode), ms, k });
   const rows = KED(S) ? [
@@ -631,14 +640,16 @@ function dayHTML(rd) {
   ];
   const big = [["Shkia", tm(z.shkia, "f"), "k"], ...st.slice(0, 2)];
   const cls = r => (r.k ? "k" : "") + (live && r.ms != null && r.ms < nowMs && !r.k ? " past" : "");
+  if (compact) return dayHead(rd, ev, h, g, big, z);
   return `<p class="hd he">${hebStr(h)}</p>
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
     <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
-    ${extrasHTML(rd)}
+    <!--SLOT-->
     <div class="sec">Zmanim · ${esc(L()[0])}</div>
     <dl class="zl">${rows.map(r => `<dt class="${cls(r)}">${r.name}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
     ${z.alos == null ? '<div class="note">In midsummer the sun does not reach 16.1° below the horizon here, so there is no alos by degrees; many follow 72 minutes before netz (' + tm(z.netz - 72 * 6e4, "c") + ').</div>' : ""}
+    ${extrasHTML(rd)}
     <div class="note">${KED(S) ? "Following the Kedassia (UOHC) luach for London" : "Candle lighting " + S.cand + " min before shkia"} · change in Settings</div>`;
 }
 
@@ -1174,7 +1185,17 @@ function moreHTML() {
   const monthOpts = (y, sel) => MONTHS_ORDER(y || 5787).map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${mName(m, y || 5787)}</option>`).join("");
   const th = heb(todayRd);
   return `
-  <div class="card"><div class="sec" style="margin-top:0">Yahrzeits and birthdays</div>
+  <div class="card"><div class="sec" style="margin-top:0">Tools</div>
+    <div class="tl">
+      <button class="tb" id="sheetBtn"><b>Shabbos sheet</b><span>Share this week's times</span></button>
+      <button class="tb" id="compBtn"><b>Mizrach compass</b><span>Direction of Yerushalayim</span></button>
+      <a class="tb" href="webcal://benjymenczer-cell.github.io/luach/luach.ics"><b>Add to iPhone Calendar</b><span>Shabbos, Yom Tov, fasts</span></a>
+      <button class="tb" id="dlBtn"><b>Download for offline</b><span id="dlLbl">All texts, about 15 MB</span></button>
+      <button class="tb" id="bkBtn"><b>Backup and restore</b><span>Settings, ticks and dates</span></button>
+    </div><div id="toolOut"></div>
+    <p class="cred">Calendar: tap the link, then Subscribe. Times are the Kedassia (London) times. To get alerts, turn off "Remove Alerts" for this calendar in iPhone Settings › Calendar › Accounts.</p></div>
+
+  <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Yahrzeits and birthdays</div>
     ${dates.length ? `<div class="dl">${dates.map((x, i) => `<div class="dr"><div><b>${esc(x.name)}</b><small>${x.kind === "yahrzeit" ? "Yahrzeit" : "Birthday"} · ${x.hd} ${esc(mName(x.hm, x.hy))}${x.kind === "yahrzeit" ? " · from nightfall the evening before" : ""}</small></div><div class="dn"><b>${x.next === todayRd ? "Today" : (x.next - todayRd) + " days"}</b><small>${fmtG(x.next)}</small></div><button class="ib x" data-del="${i}" aria-label="Remove ${esc(x.name)}">×</button></div>`).join("")}</div>` : `<p class="gd">Add a yahrzeit or Hebrew birthday and the app works out its date every year.</p>`}
     <details class="add"><summary>Add a date</summary>
       <div class="frm"><label>Name<input id="dName" autocomplete="off"></label>
@@ -1188,17 +1209,7 @@ function moreHTML() {
     <div class="frm"><label>English date<input type="date" id="cG"></label><label class="ck"><input type="checkbox" id="cSun"> After shkia</label>
     <div class="row3"><select id="cHd">${Array.from({ length: 30 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select><select id="cHm">${monthOpts(th.y, th.m)}</select><input id="cHy" type="number" value="${th.y}" inputmode="numeric"></div>
     <div class="row3"><button class="chip" id="cToH">To Hebrew</button><button class="chip" id="cToG">To English</button><button class="chip" id="cBM">Bar mitzvah</button></div>
-    <div id="cOut" class="cout"></div></div></div>
-
-  <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Tools</div>
-    <div class="tl">
-      <button class="tb" id="sheetBtn"><b>Shabbos sheet</b><span>Share this week's times</span></button>
-      <button class="tb" id="compBtn"><b>Mizrach compass</b><span>Direction of Yerushalayim</span></button>
-      <a class="tb" href="webcal://benjymenczer-cell.github.io/luach/luach.ics"><b>Add to iPhone Calendar</b><span>Shabbos, Yom Tov, fasts</span></a>
-      <button class="tb" id="dlBtn"><b>Download for offline</b><span id="dlLbl">All texts, about 15 MB</span></button>
-      <button class="tb" id="bkBtn"><b>Backup and restore</b><span>Settings, ticks and dates</span></button>
-    </div><div id="toolOut"></div>
-    <p class="cred">Calendar: tap the link, then Subscribe. Times are the Kedassia (London) times. To get alerts, turn off "Remove Alerts" for this calendar in iPhone Settings › Calendar › Accounts.</p></div>`;
+    <div id="cOut" class="cout"></div></div></div>`;
 }
 
 async function drawMore() {
@@ -1731,7 +1742,7 @@ function drawGrid() {
       <span class="l">${esc(lab)}</span>${S.gridShkia ? `<span class="s">${tm(Z(rd).shkia, "f")}</span>` : ""}</button>`);
   }
   $("grid").innerHTML = cells.join(""); $("grid").classList.toggle("sk", !!S.gridShkia);
-  $("dayCard").innerHTML = dayHTML(sel);
+  $("dayCard").innerHTML = dayHTML(sel, true);
 }
 
 function drawList() {
@@ -1756,7 +1767,7 @@ function render() {
   setTitle();
   $("calcOpts").hidden = KED(S);
   if (S.view === "today") setTimeout(tick, 0);
-  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-go="learn"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<div class="sec">Zmanim', ql + '<div id="davTimes" class="dav"></div><div class="sec">Zmanim'); fillDav(sel);
+  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-go="learn"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<!--SLOT-->', '<div id="davTimes" class="dav"></div>' + ql); fillDav(sel);
     document.querySelectorAll("#todayCard [data-go]").forEach(b => b.onclick = () => { S.view = b.dataset.go === "sid" ? "sid" : "sm"; smWeek = 0; smOpen = null; sidOpen = null; save(); render(); scrollTo(0, 0); }); }
   if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "month" && S.mview === "list") drawList();
@@ -1795,6 +1806,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   if (b.dataset.v === "sid" && S.view === "sid") sidOpen = null;
   S.view = b.dataset.v; save(); render(); scrollTo(0, 0);
 });
+$("dayCard").addEventListener("click", e => { const b = e.target.closest("[data-goday]"); if (!b) return; sel = +b.dataset.goday; S.view = "today"; save(); render(); scrollTo(0, 0); });
 $("grid").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); $("dayCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("list").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; S.view = "today"; save(); render(); scrollTo(0, 0); });
 addEventListener("keydown", e => { if (/SELECT|INPUT/.test(e.target.tagName)) return; if (e.key === "ArrowLeft") move(-1); if (e.key === "ArrowRight") move(1); });
