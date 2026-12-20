@@ -259,6 +259,7 @@ a.tb{text-decoration:none;color:inherit}
 .tik.tk-trop .c1{font-size:30px}
 .tkm{margin:4px 0 14px}.tkm button{font-size:14px;padding:0 6px}
 .tik .vn{font:600 12px Inter,sans-serif;color:var(--acc);vertical-align:super}
+#iyOv{position:fixed;inset:0;z-index:20;background:var(--bg,#fff);display:flex;flex-direction:column}.iyBar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line);background:var(--bar)}.iyBar .ib{min-width:40px;height:40px;font-size:24px}.iyBar .ib[disabled]{opacity:.3}.iyT{flex:1;display:flex;gap:10px;align-items:baseline}.iyT b{font-size:17px}.iyPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}.iyPages canvas{display:block;margin:0 auto 8px;background:#fff}.iyP ol{padding-left:20px;line-height:1.5}.iyP li{margin:8px 0}.iyAdd{display:flex;flex-direction:column;cursor:pointer}
 .ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}.ql .tb{min-height:58px;padding:8px 10px}.ql .tb b{font-size:14px}.ql .tb span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
 </style>
@@ -1052,7 +1053,7 @@ function learnHTML() {
     <div class="tl">
       <a class="tb" href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener"><b>Daf Yomi</b><span>${esc(df.e)} ${df.daf} · <span class="he">${df.he} ${gem(df.daf)}</span></span></a>
       <a class="tb" href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener"><b>Amud HaYomi</b><span>${esc(am.e)} ${am.daf}${am.side} · <span class="he">${am.he} ${gem(am.daf)}${am.side === "a" ? "." : ":"}</span></span></a>
-      <a class="tb" href="${iyunUrl(am)}" target="_blank" rel="noopener"><b>Iyun HaAmud</b><span>Dirshu kuntres (PDF)</span></a>
+      <button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>Opens at ${am.daf}${am.side}</span></button>
       <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
       <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
       <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
@@ -1184,6 +1185,97 @@ async function moreClick(e) {
 $("vMore").addEventListener("click", moreClick);
 $("vSM").addEventListener("click", moreClick);
 
+// ---- Iyun HaAmud viewer: the person's own downloaded Dirshu kuntres, kept on this device, opened at the day's amud ----
+// Page map of volumes already checked (for the #page link on a computer): "Sukkah 2" pages per amud.
+const IYUN_PAGES = { "https://amudhayomi.com/wp-content/uploads/2026/12/Iyun-HaAmud-Suka-2-Vol-22-FULL-1.pdf":
+  "Sukkah:29b=6 30a=9 30b=10 31a=13 31b=14 32a=17 32b=18 33a=21 33b=22 34a=25 34b=26 35a=29 35b=30 36a=33 36b=34 37a=37 37b=38 38a=41 38b=42 39a=45 39b=46 40a=49 40b=50 41a=53 41b=54 42a=57 42b=60 43a=63 43b=64 44a=67 44b=68 45a=71 45b=72 46a=75 46b=76 47a=79 47b=80 48a=83 48b=84 49a=87 49b=88 50a=91 50b=92 51a=95 51b=96 52a=99 52b=100 53a=103 53b=104 54a=107 54b=108 55a=111 55b=112 56a=115 56b=116" };
+function iyunLink(a) {
+  const u = iyunUrl(a), m = IYUN_PAGES[u]; if (!m) return u;
+  const [tr, list] = m.split(":"); if (tr !== a.tr) return u;
+  const hit = list.split(" ").find(x => x.startsWith(a.daf + a.side + "="));
+  return hit ? u + "#page=" + hit.split("=")[1] : u;
+}
+let PDFJS = null;
+async function pdfjs() {
+  if (!PDFJS) { PDFJS = await import("./pdfjs/pdf.min.mjs"); PDFJS.GlobalWorkerOptions.workerSrc = "pdfjs/pdf.worker.min.mjs"; }
+  return PDFJS;
+}
+function iyDB() {
+  return new Promise((ok, no) => { const r = indexedDB.open("luach-iyun", 1); r.onupgradeneeded = () => { r.result.createObjectStore("vols", { keyPath: "id" }); r.result.createObjectStore("files"); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+async function iyTx(store, mode, fn) { const db = await iyDB(); return new Promise((ok, no) => { const t = db.transaction(store, mode), s = t.objectStore(store); const r = fn(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); }
+const iyVols = () => iyTx("vols", "readonly", s => s.getAll()).then(v => v || []);
+const GEMV = { "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9, "י": 10, "כ": 20, "ל": 30, "מ": 40, "נ": 50, "ס": 60, "ע": 70, "פ": 80, "צ": 90, "ק": 100 };
+// Gemara pages in the kuntres carry a spaced-letter header such as "ס ו כ ה ל ." (Sukkah 30a); the pages after each are its iyun.
+async function iyAdd(file, msg) {
+  const lib = await pdfjs(), buf = await file.arrayBuffer();
+  const doc = await lib.getDocument({ data: buf.slice(0), standardFontDataUrl: "pdfjs/standard_fonts/" }).promise;
+  const names = DAFS.map(d => [d[0], d[1].replace(/ /g, "")]), entries = [], seen = {};
+  for (let i = 1; i <= doc.numPages; i++) {
+    if (i % 10 === 0) msg(`Reading page ${i} of ${doc.numPages}…`);
+    const s = (await (await doc.getPage(i)).getTextContent()).items.map(x => x.str).join(" ").trim().slice(0, 240);
+    if (!/^(\S \S ){4}/.test(s)) continue;
+    const c = s.replace(/\s/g, "");
+    for (const [e, he] of names) {
+      const m = c.match(new RegExp(he + "([א-ק]{1,3})([.:])"));
+      if (m) { const daf = [...m[1]].reduce((a, ch) => a + (GEMV[ch] || 0), 0), k = e + " " + daf + (m[2] === "." ? "a" : "b"); if (!seen[k]) { seen[k] = 1; entries.push([e, daf, m[2] === "." ? "a" : "b", i]); } break; }
+    }
+  }
+  if (!entries.length) throw new Error("No Gemara pages found. Is this an Iyun HaAmud kuntres?");
+  const first = entries[0], last = entries[entries.length - 1], id = file.name + ":" + file.size;
+  const vol = { id, name: `${first[0]} ${first[1]}${first[2]}–${last[1]}${last[2]}`, pages: doc.numPages, entries, added: Date.now() };
+  try { await navigator.storage?.persist?.(); } catch (e) {}
+  await iyTx("files", "readwrite", s => s.put(new Blob([buf], { type: "application/pdf" }), id));
+  await iyTx("vols", "readwrite", s => s.put(vol));
+  return vol;
+}
+async function iyFind(a) {
+  for (const v of await iyVols()) { const i = v.entries.findIndex(x => x[0] === a.tr && x[1] === a.daf && x[2] === a.side); if (i >= 0) return { v, i }; }
+  return null;
+}
+async function iyDel(id) { await iyTx("files", "readwrite", s => s.delete(id)); await iyTx("vols", "readwrite", s => s.delete(id)); }
+
+let IYDOC = null;
+async function iyOpen(v, i) {
+  const lib = await pdfjs();
+  if (!IYDOC || IYDOC.id !== v.id) { const blob = await iyTx("files", "readonly", s => s.get(v.id)); IYDOC = { id: v.id, doc: await lib.getDocument({ data: await blob.arrayBuffer(), standardFontDataUrl: "pdfjs/standard_fonts/" }).promise }; }
+  const e = v.entries[i], from = e[3], to = i + 1 < v.entries.length ? v.entries[i + 1][3] - 1 : Math.min(v.pages, from + 3);
+  let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); }
+  const heE = DAFS.find(d => d[0] === e[0]);
+  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>${esc(e[0])} ${e[1]}${e[2]}</b><span class="he">${heE ? heE[1] : ""} ${gem(e[1])}${e[2] === "a" ? "." : ":"}</span></div>
+    <button class="ib" data-iy="p" ${i ? "" : "disabled"} aria-label="Previous amud">‹</button><button class="ib" data-iy="n" ${i + 1 < v.entries.length ? "" : "disabled"} aria-label="Next amud">›</button></div><div class="iyPages"></div>`;
+  ov.onclick = ev => { const b = ev.target.closest("[data-iy]"); if (!b) return; if (b.dataset.iy === "x") ov.remove(); else iyOpen(v, i + (b.dataset.iy === "n" ? 1 : -1)); };
+  const box = ov.querySelector(".iyPages"), w = Math.min(box.clientWidth || innerWidth, 900), dpr = Math.min(devicePixelRatio || 1, 2.5);
+  for (let p = from; p <= to; p++) {
+    const page = await IYDOC.doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: w / vp0.width * dpr });
+    const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height; cv.style.width = w + "px"; box.appendChild(cv);
+    await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+    if (!document.body.contains(box)) return;
+  }
+}
+async function iyunTap() {
+  const a = amudYomi(todayRd), hit = await iyFind(a).catch(() => null);
+  if (hit) return iyOpen(hit.v, hit.i);
+  if (S.view !== "sm") { S.view = "sm"; save(); render(); await new Promise(r => setTimeout(r, 600)); }
+  await iyPanel(a); $("myText")?.scrollIntoView({ block: "start" });
+}
+async function iyPanel(a) {
+  const box = $("myText"); if (!box) return;
+  const vols = await iyVols().catch(() => []);
+  box.innerHTML = `<div class="iyP"><p><b>${esc(a.e)} ${a.daf}${a.side}</b> isn't in a kuntres saved on this device yet.</p>
+    <ol><li><a href="${iyunLink(a)}" target="_blank" rel="noopener">Open the Iyun HaAmud PDF</a> and save it to Files (Share, then Save to Files).</li>
+    <li><label class="tb iyAdd"><b>Add the saved PDF</b><span>Kept on this phone, works offline</span><input type="file" accept="application/pdf" id="iyFile" hidden></label></li></ol>
+    <p class="gd" id="iyMsg"></p>
+    ${vols.length ? `<div class="sec">Saved volumes</div>${vols.map(v => `<div class="dr"><div><b>${esc(v.name)}</b><small>${v.pages} pages</small></div><button class="ib x" data-iydel="${esc(v.id)}" aria-label="Remove ${esc(v.name)}">×</button></div>`).join("")}` : ""}</div>`;
+  $("iyFile").onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return; const m = t => $("iyMsg") && ($("iyMsg").textContent = t);
+    try { m("Reading the kuntres…"); const v = await iyAdd(f, m); m(`Saved ${v.name}.`); const hit = await iyFind(a); if (hit) iyOpen(hit.v, hit.i); else iyPanel(a); }
+    catch (e) { m(e.message || "Couldn't read that file."); }
+  };
+  box.querySelectorAll("[data-iydel]").forEach(b => b.onclick = async () => { await iyDel(b.dataset.iydel); iyPanel(a); });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-iyun]"); if (b) { e.preventDefault(); iyunTap(); } });
+
 function extrasHTML(rd) {
   const out = [], z = Z(rd), now = Date.now();
   if (rd === todayRd) {
@@ -1259,7 +1351,7 @@ function render() {
   setTitle();
   $("calcOpts").hidden = KED(S);
   if (S.view === "today") setTimeout(tick, 0);
-  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-go="learn"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><a class="tb" href="${iyunUrl(amudYomi(todayRd))}" target="_blank" rel="noopener"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></a></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<div class="sec">Zmanim', ql + '<div class="sec">Zmanim');
+  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-go="learn"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<div class="sec">Zmanim', ql + '<div class="sec">Zmanim');
     document.querySelectorAll("#todayCard [data-go]").forEach(b => b.onclick = () => { S.view = b.dataset.go === "sid" ? "sid" : "sm"; smWeek = 0; smOpen = null; sidOpen = null; save(); render(); scrollTo(0, 0); }); }
   if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "month" && S.mview === "list") drawList();
