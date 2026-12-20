@@ -79,7 +79,8 @@ function zParse(pages, nearRd) {
         while ((mm = rx.exec(e.rest))) { parts.push([curDays, e.rest.slice(last, mm.index)]); curDays = zDays(mm[1]); last = rx.lastIndex; }
         parts.push([curDays, e.rest.slice(last)]);
         for (const [dset, txt] of parts) {
-          const names = txt.split(/[,،]/).map(s => s.replace(/[*:]/g, "").replace(/\s+/g, " ").trim()).filter(s => s && /[א-תA-Za-z]/.test(s));
+          const names = txt.split(/[,،]/).flatMap(s => s.split(/(?<=[א-ת"'״])\s+(?=(?:\d+\s+)?[A-Za-z])/)) // a Hebrew name followed by an English one is two shuls
+            .map(s => s.replace(/[*:]/g, "").replace(/\s+/g, " ").trim()).filter(s => s && /[א-תA-Za-z]/.test(s));
           if (!names.length) continue;
           for (const d of days) { if (dset && !dset.includes(dow(d))) continue; (out[d] ||= []).push({ m: hh * 60 + e.mm, type, names, star: e.star || /\*/.test(txt), special }); }
         }
@@ -97,13 +98,15 @@ function zParse(pages, nearRd) {
 function joinT(items) {
   // the PDF stores right-to-left text visually: runs of Latin letters and digits come out backwards ("Walk Green 23", "40" "." "4"), and brackets mirrored
   const ltr = o => !/[א-ת]/.test(o.s) && /[A-Za-z0-9]/.test(o.s), parts = [];
+  items = [...items].sort((a, b) => b.x - a.x); // right to left, as the line reads
   for (let i = 0; i < items.length; ) {
     if (ltr(items[i])) { let j = i; while (j + 1 < items.length && (ltr(items[j + 1]) || (/^[.\-:/&']$/.test(items[j + 1].s) && j + 2 < items.length && ltr(items[j + 2])))) j++;
-      const run = items.slice(i, j + 1).reverse(); let t = ""; run.forEach((o, k) => { if (k) { const p = run[k - 1]; t += o.x - (p.x + p.w) > 1.2 ? " " : ""; } t += o.s; });
+      const run = items.slice(i, j + 1).sort((a, b) => a.x - b.x); /* left to right, whatever order the PDF stored them in */ let t = ""; run.forEach((o, k) => { if (k) { const p = run[k - 1]; t += o.x - (p.x + p.w) > 1.2 ? " " : ""; } t += o.s; });
       parts.push({ s: t, x: run[0].x, w: run[run.length - 1].x + run[run.length - 1].w - run[0].x }); i = j + 1; }
     else parts.push(items[i++]);
   }
-  let s = ""; parts.forEach((o, i) => { if (i) { const p = parts[i - 1]; s += p.x - (o.x + o.w) > 1.2 ? " " : ""; } s += o.s; });
+  // a wide gap next to an English name is a shul of its own with no comma ("בית שמואל, ברידזש ליין   23 Green Walk")
+  let s = ""; parts.forEach((o, i) => { if (i) { const p = parts[i - 1], g = p.x - (o.x + o.w); s += g > 12 && (ltr(o) || ltr(p)) && /[א-תA-Za-z]/.test(p.s) && /[א-תA-Za-z]/.test(o.s) ? ", " : g > 1.2 ? " " : ""; } s += o.s; });
   return s.replace(/[()]/g, c => c === "(" ? ")" : "(").replace(/\s+/g, " ").trim();
 }
 
