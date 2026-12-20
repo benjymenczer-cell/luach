@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luach</title>
+<meta name="theme-color" content="#f2733d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luach">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14121a);--ink:light-dark(#1c1a2e,#f3eff6);--mute:light-dark(#6b6780,#a9a3b8);--line:light-dark(#ece9f1,#2a2733);--sun:light-dark(#e8622f,#ff8a55);--band1:light-dark(#f2733d,#6e2a1b);--band2:light-dark(#f6b04d,#a8512a);--blue:light-dark(#2340a8,#8ea6ff);--shab:light-dark(#fff3ea,#241c1c);--yt:light-dark(#ffe0b5,#4a3016);--fast:light-dark(#ececf2,#26252e);--rc:light-dark(#e9eeff,#1d2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.he{font-family:"Frank Ruhl Libre",serif;direction:rtl}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+footer .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(180deg,var(--band1),var(--band2));color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:22px;position:relative;z-index:1}
+header h1{font:700 clamp(30px,6vw,46px)/1.05 "Frank Ruhl Libre",serif;margin:0}
+header .sub{font-size:16px;opacity:.92;margin-top:4px}
+.today{text-align:right}
+.today b{display:block;font:700 clamp(34px,8vw,52px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.today span{font-size:14px;opacity:.9}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:60%;z-index:0}
+</style>
+<header>
+  <svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="300" cy="92" r="34" fill="#fff" opacity=".28"/>
+    <circle cx="300" cy="92" r="22" fill="#fff6d8" opacity=".55"/>
+    <path d="M0 88 C60 78 120 92 190 84 S320 76 400 86 V100 H0Z" fill="#000" opacity=".12"/>
+    <path d="M0 94 C80 88 160 98 240 92 S350 90 400 95 V100 H0Z" fill="#000" opacity=".16"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1 id="hTitle">Luach</h1>
+      <div class="sub"><span id="hHeb" class="he"></span> · <span id="hLoc"></span></div>
+    </div>
+    <div class="today"><span>Shkia today</span><b id="tShk">—</b><span id="tDate"></span></div>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.bar .nav{display:flex;gap:6px;align-items:center;flex:1 1 auto}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mon{font-weight:700;font-size:19px;padding:0 6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+</style>
+<div class="wrap bar">
+  <div class="nav">
+    <button class="btn" id="prev" aria-label="Previous month">‹</button>
+    <button class="btn" id="next" aria-label="Next month">›</button>
+    <span class="mon" id="monName"></span>
+  </div>
+  <button class="btn" id="goToday">Today</button>
+  <div class="seg"><button class="btn on" id="vGrid">Month</button><button class="btn" id="vList">List</button></div>
+  <button class="btn" id="setBtn" aria-expanded="false">Settings</button>
+</div>
+
+<style>
+#settings{display:none;padding-block:14px;border-bottom:1px solid var(--line)}
+#settings.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#settings label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+#settings select{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+</style>
+<div class="wrap" id="settings">
+  <label>Location<select id="sLoc"></select></label>
+  <label>Candle lighting<select id="sCand"><option value="15">15 min before shkia</option><option value="18">18 min before shkia</option><option value="20">20 min before shkia</option><option value="40">40 min before shkia</option></select></label>
+  <label>Shabbos / Yom Tov ends<select id="sEnd"><option value="t85">Tzeis (8.5°)</option><option value="m50">50 min after shkia</option><option value="m72">Rabbeinu Tam (72 min)</option></select></label>
+  <label>Time format<select id="sFmt"><option value="24">24-hour (15:52)</option><option value="12">12-hour (3:52)</option></select></label>
+</div>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-block:18px 40px}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.dows,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dows div{font-size:13px;color:var(--mute);text-align:center;padding-bottom:4px;font-weight:600}
+.dows div:last-child{color:var(--sun)}
+.cell{border:0;border-radius:10px;background:transparent;padding:6px 5px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;position:relative}
+.cell:hover{background:var(--line)}
+.cell .t{display:flex;justify-content:space-between;align-items:baseline;gap:2px}
+.cell .g{font-weight:700;font-size:16px}
+.cell .h{font-size:15px;color:var(--mute)}
+.cell .s{font-size:13px;font-weight:600;color:var(--sun);font-variant-numeric:tabular-nums}
+.cell .l{font-size:13px;line-height:1.2;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none}
+@media(min-width:640px){.cell{min-height:96px}.cell .l{display:block}}
+.cell.shab{background:var(--shab)}.cell.yt{background:var(--yt)}.cell.fast{background:var(--fast)}.cell.rc,.cell.fest,.cell.ch{background:var(--rc)}
+.cell.today{box-shadow:inset 0 0 0 2px var(--blue)}
+.cell.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.cell.pad{visibility:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sk{color:var(--sun);font-weight:700}
+tr.shab td{background:var(--shab)}tr.yt td{background:var(--yt)}tr.fast td{background:var(--fast)}
+tr{cursor:pointer}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}}
+</style>
+<main><div class="wrap">
+  <section>
+    <div id="gridView">
+      <div class="dows"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Shab</div></div>
+      <div class="grid" id="grid"></div>
+      <div class="key"><span><i style="background:var(--shab)"></i>Shabbos</span><span><i style="background:var(--yt)"></i>Yom Tov</span><span><i style="background:var(--rc)"></i>Rosh Chodesh, Chol HaMoed, Chanukah, Purim</span><span><i style="background:var(--fast)"></i>Fast</span><span style="color:var(--sun);font-weight:600">15:52 = shkia</span></div>
+    </div>
+    <div id="listView" hidden>
+      <table id="list"><thead><tr><th>Date</th><th>Hebrew</th><th>Netz</th><th>Shkia</th><th>Notes</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+<style>
+.day{border-radius:18px;background:var(--shab);padding:18px;align-self:start;position:sticky;top:12px}
+@media(max-width:820px){.day{position:static}}
+.day .hd{font:700 30px/1.15 "Frank Ruhl Libre",serif}
+.day .gd{color:var(--mute);margin-bottom:8px}
+.day .evs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.day .evs span{background:var(--bg);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:500}
+.day .big{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.day .big div{background:var(--bg);border-radius:12px;padding:8px 12px;flex:1 1 120px}
+.day .big small{display:block;font-size:13px;color:var(--mute)}
+.day .big b{font-size:26px;font-variant-numeric:tabular-nums}
+.day .big .k b{color:var(--sun)}
+.zl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:0}
+.zl dt,.zl dd{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);margin:0}
+.zl dd{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.zl .hi{color:var(--sun)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+  <aside class="day" id="day" aria-live="polite"></aside>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:16px 28px;font-size:13px;color:var(--mute)}
+</style>
+<footer><div class="wrap">Diaspora calendar (two days Yom Tov). Zmanim are calculated from the sun's position for the chosen location, without elevation; Sof zman Shema and Tefillah are given per the Magen Avraham (72 min) and the Gra. Alos is 16.1°, misheyakir 11.5°, tzeis 8.5°. Times are rounded to the safe side. For halachic decisions, check with your Rav or your community's printed luach.</div></footer>
+
+<script>
+{
+// ---- Hebrew calendar (arithmetic, Reingold & Dershowitz) ----
+const EPOCH = -1373427;
+const leap = y => ((7 * y + 1) % 19) < 7;
+function elapsed(y) {
+  const m = Math.floor((235 * y - 234) / 19);
+  const p = 12084 + 13753 * m;
+  let d = 29 * m + Math.floor(p / 25920);
+  if ((3 * (d + 1)) % 7 < 3) d++;
+  return d;
+}
+const nyC = {};
+function ny(y) {
+  if (nyC[y] != null) return nyC[y];
+  const a = elapsed(y - 1), b = elapsed(y), c = elapsed(y + 1);
+  const corr = (c - b === 356) ? 2 : ((b - a === 382) ? 1 : 0);
+  return (nyC[y] = EPOCH + b + corr);
+}
+const ylen = y => ny(y + 1) - ny(y);
+const lastM = y => leap(y) ? 13 : 12;
+function mlen(m, y) {
+  if ([2, 4, 6, 10, 13].includes(m)) return 29;
+  if (m === 12 && !leap(y)) return 29;
+  if (m === 8 && ylen(y) % 10 !== 5) return 29;
+  if (m === 9 && ylen(y) % 10 === 3) return 29;
+  return 30;
+}
+function fx(y, m, d) {
+  let r = ny(y) + d - 1;
+  if (m < 7) {
+    for (let i = 7; i <= lastM(y); i++) r += mlen(i, y);
+    for (let i = 1; i < m; i++) r += mlen(i, y);
+  } else for (let i = 7; i < m; i++) r += mlen(i, y);
+  return r;
+}
+function heb(rd) {
+  let y = Math.floor((rd - EPOCH) / (35975351 / 98496));
+  while (ny(y + 1) <= rd) y++;
+  while (ny(y) > rd) y--;
+  let m = rd < fx(y, 1, 1) ? 7 : 1;
+  while (rd > fx(y, m, mlen(m, y))) m++;
+  return { y, m, d: rd - fx(y, m, 1) + 1 };
+}
+const rdOf = (y, m, d) => Math.floor(Date.UTC(y, m, d) / 864e5) + 719163; // m 0-based
+const msOf = rd => (rd - 719163) * 864e5;
+const dow = rd => ((rd % 7) + 7) % 7; // 0 = Sunday
+
+// ---- names ----
+const MEN = ["", "Nisan", "Iyar", "Sivan", "Tammuz", "Av", "Elul", "Tishrei", "Cheshvan", "Kislev", "Teves", "Shevat", "Adar", "Adar II"];
+const MHE = ["", "ניסן", "אייר", "סיון", "תמוז", "אב", "אלול", "תשרי", "חשון", "כסלו", "טבת", "שבט", "אדר", "אדר ב׳"];
+const mName = (m, y, he) => (m === 12 && leap(y)) ? (he ? "אדר א׳" : "Adar I") : (he ? MHE : MEN)[m];
+function gem(n) {
+  const o = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"], t = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"], h = ["", "ק", "ר", "ש", "ת"];
+  n %= 1000; let s = "";
+  while (n >= 400) { s += "ת"; n -= 400; }
+  if (n >= 100) { s += h[Math.floor(n / 100)]; n %= 100; }
+  if (n === 15) s += "טו"; else if (n === 16) s += "טז"; else s += t[Math.floor(n / 10)] + o[n % 10];
+  return s.length === 1 ? s + "׳" : s.slice(0, -1) + "״" + s.slice(-1);
+}
+
+// ---- holidays (diaspora) ----
+const YT = { 7: [1, 2, 10, 15, 16, 22, 23], 1: [15, 16, 21, 22], 3: [6, 7] };
+const isYT = rd => { const h = heb(rd); return (YT[h.m] || []).includes(h.d); };
+const isCH = h => (h.m === 7 && h.d >= 17 && h.d <= 21) || (h.m === 1 && h.d >= 17 && h.d <= 20);
+
+function events(rd) {
+  const h = heb(rd), { y, m, d } = h, w = dow(rd), am = leap(y) ? 13 : 12;
+  const ev = []; let kind = "";
+  const add = (n, k) => { ev.push(n); if (k && (!kind || k === "yt")) kind = k; };
+  if (m === 7) {
+    if (d <= 2) add("Rosh Hashanah " + (d === 1 ? "I" : "II"), "yt");
+    if ((d === 3 && w !== 6) || (d === 4 && w === 0)) add("Tzom Gedaliah", "fast");
+    if (d === 9) add("Erev Yom Kippur");
+    if (d === 10) add("Yom Kippur", "yt");
+    if (d === 14) add("Erev Sukkos");
+    if (d === 15 || d === 16) add("Sukkos " + (d - 14), "yt");
+    if (d >= 17 && d <= 20) add("Chol HaMoed Sukkos", "ch");
+    if (d === 21) add("Hoshana Rabbah", "ch");
+    if (d === 22) add("Shemini Atzeres", "yt");
+    if (d === 23) add("Simchas Torah", "yt");
+  }
+  const c = rd - fx(y, 9, 25);
+  if (c >= 0 && c < 8) add("Chanukah · day " + (c + 1), "fest");
+  if (m === 9 && d === 24) add("Erev Chanukah");
+  if (m === 10 && d === 10) add("Asarah BeTeves", "fast");
+  if (m === 11 && d === 15) add("Tu BiShvat");
+  if (leap(y) && m === 12 && d === 14) add("Purim Katan");
+  if (m === am) {
+    if ((d === 13 && w !== 6) || (d === 11 && w === 4)) add("Taanis Esther", "fast");
+    if (d === 14) add("Purim", "fest");
+    if (d === 15) add("Shushan Purim");
+  }
+  if (m === 1) {
+    if (d === 14) add("Erev Pesach");
+    if (d === 15 || d === 16) add("Pesach " + (d - 14), "yt");
+    if (d >= 17 && d <= 20) add("Chol HaMoed Pesach", "ch");
+    if (d === 21 || d === 22) add("Pesach " + (d - 14), "yt");
+  }
+  if (m === 2 && d === 14) add("Pesach Sheni");
+  if (m === 2 && d === 18) add("Lag BaOmer", "fest");
+  if (m === 3 && d === 5) add("Erev Shavuos");
+  if (m === 3 && (d === 6 || d === 7)) add("Shavuos " + (d - 5), "yt");
+  if (m === 4 && ((d === 17 && w !== 6) || (d === 18 && w === 0))) add("Shivah Asar BeTammuz", "fast");
+  if (m === 5 && ((d === 9 && w !== 6) || (d === 10 && w === 0))) add("Tishah BeAv", "fast");
+  if (m === 5 && d === 15) add("Tu BeAv");
+  if (m === 6 && d === 29) add("Erev Rosh Hashanah");
+  if (d === 30 || (d === 1 && m !== 7)) add("Rosh Chodesh " + mName(d === 30 ? (m === lastM(y) ? 1 : m + 1) : m, y), "rc");
+  const om = rd - fx(y, 1, 15) + 1;
+  if (m <= 3 && om >= 1 && om <= 49) ev.push("Omer tonight: " + om);
+  if (w === 6) {
+    const p = parsha(rd); if (p) { ev.unshift(p); }
+    const sp = special(rd, h); if (sp) ev.push(sp);
+  }
+  return { h, ev, kind: kind || (w === 6 ? "shab" : "") };
+}
+
+function special(rd, h) {
+  const { y, m, d } = h, am = leap(y) ? 13 : 12;
+  const s = [];
+  if (m === 7 && d >= 3 && d <= 9) s.push("Shabbos Shuvah");
+  const a1 = fx(y, am, 1), n1 = fx(y, 1, 1);
+  if (m >= 11 || m === 1) {
+    if (rd >= a1 - 6 && rd <= a1) s.push("Shabbos Shekalim");
+    if (rd >= fx(y, am, 14) - 7 && rd <= fx(y, am, 13)) s.push("Shabbos Zachor");
+    if (rd + 7 >= n1 - 6 && rd + 7 <= n1) s.push("Shabbos Parah");
+    if (rd >= n1 - 6 && rd <= n1) s.push("Shabbos HaChodesh");
+  }
+  if (m === 1 && d >= 8 && d <= 14) s.push("Shabbos HaGadol");
+  if (m === 5 && d >= 3 && d <= 9) s.push("Shabbos Chazon");
+  if (m === 5 && d >= 10 && d <= 16) s.push("Shabbos Nachamu");
+  if (d >= 23 && d <= 29 && m !== 6) s.push("Mevarchim " + mName(m === lastM(y) ? 1 : m + 1, y));
+  return s.join(" · ");
+}
+
+// ---- parsha (diaspora) ----
+const PAR = ["Bereishis", "Noach", "Lech Lecha", "Vayeira", "Chayei Sarah", "Toldos", "Vayeitzei", "Vayishlach", "Vayeishev", "Mikeitz", "Vayigash", "Vayechi",
+  "Shemos", "Va'eira", "Bo", "Beshalach", "Yisro", "Mishpatim", "Terumah", "Tetzaveh", "Ki Sisa", "Vayakhel", "Pekudei",
+  "Vayikra", "Tzav", "Shemini", "Tazria", "Metzora", "Acharei Mos", "Kedoshim", "Emor", "Behar", "Bechukosai",
+  "Bamidbar", "Naso", "Behaaloscha", "Shelach", "Korach", "Chukas", "Balak", "Pinchas", "Mattos", "Masei",
+  "Devarim", "Vaeschanan", "Eikev", "Re'eh", "Shoftim", "Ki Seitzei", "Ki Savo", "Nitzavim", "Vayeilech", "Haazinu"];
+const parC = {};
+function fill(map, rds, from, to, order, last) {
+  const n = to - from + 1, comb = new Set(order.slice(0, Math.max(0, n - rds.length)));
+  const slots = [];
+  for (let i = from; i <= to; i++) {
+    if (comb.has(i)) { slots.push(PAR[i] + "–" + PAR[i + 1]); i++; } else slots.push(PAR[i]);
+  }
+  if (last) slots[slots.length - 1] = last;
+  rds.forEach((r, i) => { if (slots[i]) map[r] = slots[i]; });
+}
+function shabs(a, b) { const r = []; for (let x = a; x <= b; x++) if (dow(x) === 6 && !isYT(x) && !isCH(heb(x))) r.push(x); return r; }
+function parYear(y) {
+  if (parC[y]) return parC[y];
+  const mp = {};
+  const t = shabs(ny(y), fx(y, 7, 22));
+  if (t.length === 2) { mp[t[0]] = "Vayeilech"; mp[t[1]] = "Haazinu"; } else if (t.length === 1) mp[t[0]] = "Haazinu";
+  fill(mp, shabs(fx(y, 7, 24), fx(y, 3, 5)), 0, 33, [31, 28, 26, 21]);
+  fill(mp, shabs(fx(y, 3, 8), fx(y, 5, 9)), 34, 43, [41, 38]);
+  const nw = dow(ny(y + 1));
+  fill(mp, shabs(fx(y, 5, 10), ny(y + 1) - 1), 44, 50, [], (nw === 4 || nw === 6) ? "Nitzavim–Vayeilech" : "Nitzavim");
+  return (parC[y] = mp);
+}
+const parsha = rd => parYear(heb(rd).y)[rd] || "";
+
+// ---- sun (NOAA) ----
+const R = Math.PI / 180;
+function solar(jd) {
+  const T = (jd - 2451545) / 36525;
+  const L0 = (280.46646 + T * (36000.76983 + T * 0.0003032)) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = Math.sin(M * R) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * M * R) * (0.019993 - 0.000101 * T) + Math.sin(3 * M * R) * 0.000289;
+  const om = 125.04 - 1934.136 * T;
+  const lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om * R);
+  const eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(om * R);
+  const decl = Math.asin(Math.sin(eps * R) * Math.sin(lam * R));
+  const yy = Math.tan(eps * R / 2) ** 2;
+  const eot = 4 / R * (yy * Math.sin(2 * L0 * R) - 2 * e * Math.sin(M * R) + 4 * e * yy * Math.sin(M * R) * Math.cos(2 * L0 * R) - 0.5 * yy * yy * Math.sin(4 * L0 * R) - 1.25 * e * e * Math.sin(2 * M * R));
+  return { decl, eot };
+}
+function sunEv(base, lat, lon, alt, dir) {
+  let t = 720 - 4 * lon;
+  for (let i = 0; i < 3; i++) {
+    const s = solar((base + t * 6e4) / 864e5 + 2440587.5);
+    const noon = 720 - 4 * lon - s.eot;
+    if (!dir) { t = noon; continue; }
+    const ch = (Math.sin(alt * R) - Math.sin(lat * R) * Math.sin(s.decl)) / (Math.cos(lat * R) * Math.cos(s.decl));
+    if (Math.abs(ch) > 1) return null;
+    t = noon + dir * 4 * Math.acos(ch) / R;
+  }
+  return base + t * 6e4;
+}
+function zmanim(rd, lat, lon) {
+  const b = msOf(rd), E = (a, d) => sunEv(b, lat, lon, a, d);
+  const netz = E(-0.833, -1), shkia = E(-0.833, 1), noon = E(0, 0);
+  const sh = (shkia - netz) / 12, a72 = netz - 72 * 6e4, t72 = shkia + 72 * 6e4, mh = (t72 - a72) / 12;
+  return {
+    alos: E(-16.1, -1), mish: E(-11.5, -1), netz, shkia, chatzos: noon,
+    shmaM: a72 + 3 * mh, shmaG: netz + 3 * sh, tefM: a72 + 4 * mh, tefG: netz + 4 * sh,
+    mg: noon + Math.max(30 * 6e4, sh / 2), mk: netz + 9.5 * sh, plag: netz + 10.75 * sh,
+    tzeis: E(-8.5, 1), t72
+  };
+}
+
+
+
+const LOCS = [
+  ["Golders Green", 51.5724, -0.1941, "Europe/London"],
+  ["Hendon", 51.5865, -0.2290, "Europe/London"],
+  ["Edgware", 51.6136, -0.2750, "Europe/London"],
+  ["Stamford Hill", 51.5700, -0.0730, "Europe/London"],
+  ["Manchester (Salford)", 53.5030, -2.2610, "Europe/London"],
+  ["Gateshead", 54.9527, -1.6034, "Europe/London"],
+  ["Antwerp", 51.2194, 4.4025, "Europe/Brussels"],
+  ["Brooklyn", 40.6782, -73.9442, "America/New_York"]
+];
+const $ = i => document.getElementById(i);
+let S = { loc: 0, cand: "18", end: "t85", fmt: "24", view: "grid" };
+try { Object.assign(S, JSON.parse(localStorage.getItem("luach-settings") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("luach-settings", JSON.stringify(S)); } catch (e) {} };
+
+const now = new Date();
+const todayRd = rdOf(now.getFullYear(), now.getMonth(), now.getDate());
+let cy = now.getFullYear(), cm = now.getMonth(), sel = todayRd;
+
+const L = () => LOCS[S.loc] || LOCS[0];
+const zc = {};
+const Z = rd => { const k = S.loc + ":" + rd; return zc[k] || (zc[k] = zmanim(rd, L()[1], L()[2])); };
+// mode: "f" floor (deadlines), "c" ceil (start times), "r" round
+function tm(ms, mode) {
+  if (ms == null || isNaN(ms)) return "—";
+  const u = 6e4, v = mode === "f" ? Math.floor(ms / u) * u : mode === "c" ? Math.ceil(ms / u) * u : Math.round(ms / u) * u;
+  const o = { timeZone: L()[3], hour: "numeric", minute: "2-digit", hour12: S.fmt === "12" };
+  if (S.fmt === "24") o.hour = "2-digit";
+  return new Intl.DateTimeFormat("en-GB", o).format(new Date(v)).replace(/\s?[ap]m$/i, "");
+}
+const GM = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Shabbos"];
+const gDate = rd => { const d = new Date(msOf(rd)); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() }; };
+const hebStr = h => gem(h.d) + " " + mName(h.m, h.y, true) + " " + gem(h.y);
+const engHeb = h => h.d + " " + mName(h.m, h.y) + " " + h.y;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function ends(rd) {
+  const z = Z(rd);
+  return S.end === "m72" ? z.shkia + 72 * 6e4 : S.end === "m50" ? z.shkia + 50 * 6e4 : z.tzeis;
+}
+const holy = rd => dow(rd) === 6 || (heb(rd).m === 7 && heb(rd).d === 10) || isYT(rd);
+// candle lighting and end of Shabbos / Yom Tov for a civil day
+function shabTimes(rd) {
+  const out = [], z = Z(rd), tom = rd + 1, todayH = holy(rd), tomH = holy(tom);
+  if (tomH) {
+    if (todayH && dow(rd) !== 5) out.push(["Candle lighting", "after " + tm(ends(rd), "c")]);
+    else out.push(["Candle lighting", tm(z.shkia - (+S.cand) * 6e4, "f")]);
+  }
+  if (todayH && !tomH) out.push([dow(rd) === 6 ? "Shabbos ends" : "Yom Tov ends", tm(ends(rd), "c")]);
+  const ev = events(rd);
+  if (ev.kind === "fast") {
+    if (ev.ev.some(e => e.startsWith("Tishah"))) out.push(["Fast began", "shkia the evening before"]);
+    else out.push(["Fast begins", tm(z.alos, "c")]);
+    out.push(["Fast ends", tm(z.tzeis, "c")]);
+  }
+  return out;
+}
+
+function title() {
+  const first = rdOf(cy, cm, 1), last = rdOf(cy, cm + 1, 1) - 1, a = heb(first), b = heb(last);
+  $("monName").textContent = GM[cm] + " " + cy;
+  $("hTitle").textContent = GM[cm] + " " + cy;
+  $("hHeb").textContent = mName(a.m, a.y, true) + (a.m !== b.m ? " – " + mName(b.m, b.y, true) : "") + " " + gem(b.y);
+  $("hLoc").textContent = L()[0];
+  $("tShk").textContent = tm(Z(todayRd).shkia, "f");
+  const th = heb(todayRd);
+  $("tDate").textContent = engHeb(th);
+}
+
+function cellLabel(ev) { return ev.ev.filter(e => !e.startsWith("Omer") && !e.startsWith("Mevarchim")).join(" · "); }
+
+function drawGrid() {
+  const first = rdOf(cy, cm, 1), n = rdOf(cy, cm + 1, 1) - first, cells = [];
+  for (let i = 0; i < dow(first); i++) cells.push('<div class="cell pad"></div>');
+  for (let i = 0; i < n; i++) {
+    const rd = first + i, ev = events(rd), h = ev.h, lab = cellLabel(ev);
+    const cls = ["cell", ev.kind, rd === todayRd ? "today" : "", rd === sel ? "sel" : ""].join(" ");
+    const hd = h.d === 1 ? gem(1) + " " + mName(h.m, h.y, true) : gem(h.d);
+    cells.push(`<button class="${cls}" data-rd="${rd}" aria-label="${i + 1} ${GM[cm]}, ${esc(engHeb(h))}, shkia ${tm(Z(rd).shkia, "f")}${lab ? ", " + esc(lab) : ""}">
+      <span class="t"><span class="g">${i + 1}</span><span class="h he">${hd}</span></span>
+      <span class="l">${esc(lab)}</span>
+      <span class="s">${tm(Z(rd).shkia, "f")}</span></button>`);
+  }
+  $("grid").innerHTML = cells.join("");
+}
+
+function drawList() {
+  const first = rdOf(cy, cm, 1), n = rdOf(cy, cm + 1, 1) - first, rows = [];
+  for (let i = 0; i < n; i++) {
+    const rd = first + i, ev = events(rd), z = Z(rd), st = shabTimes(rd);
+    const notes = [...ev.ev, ...st.map(s => s[0] + " " + s[1])].join(" · ");
+    rows.push(`<tr class="${ev.kind}" data-rd="${rd}"><td class="n">${WD[dow(rd)].slice(0, 3)} ${i + 1}</td><td class="he">${gem(ev.h.d)} ${mName(ev.h.m, ev.h.y, true)}</td><td class="n">${tm(z.netz, "c")}</td><td class="n sk">${tm(z.shkia, "f")}</td><td>${esc(notes)}</td></tr>`);
+  }
+  $("list").tBodies[0].innerHTML = rows.join("");
+}
+
+function drawDay() {
+  const ev = events(sel), h = ev.h, z = Z(sel), g = gDate(sel), st = shabTimes(sel);
+  const rows = [
+    ["Alos hashachar (16.1°)", tm(z.alos, "c")],
+    ["Misheyakir (11.5°)", tm(z.mish, "c")],
+    ["Netz (sunrise)", tm(z.netz, "c")],
+    ["Sof zman Shema – MGA", tm(z.shmaM, "f")],
+    ["Sof zman Shema – Gra", tm(z.shmaG, "f")],
+    ["Sof zman Tefillah – MGA", tm(z.tefM, "f")],
+    ["Sof zman Tefillah – Gra", tm(z.tefG, "f")],
+    ["Chatzos", tm(z.chatzos, "r")],
+    ["Mincha gedolah", tm(z.mg, "c")],
+    ["Mincha ketanah", tm(z.mk, "c")],
+    ["Plag haMincha", tm(z.plag, "c")],
+    ["Shkia (sunset)", tm(z.shkia, "f"), "hi"],
+    ["Tzeis hakochavim (8.5°)", tm(z.tzeis, "c")],
+    ["Tzeis – Rabbeinu Tam (72 min)", tm(z.t72, "c")]
+  ];
+  const big = [["Shkia", tm(z.shkia, "f"), "k"], ...st.slice(0, 2)];
+  $("day").innerHTML = `
+    <div class="hd he">${hebStr(h)}</div>
+    <div class="gd">${WD[dow(sel)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</div>
+    ${ev.ev.length ? `<div class="evs">${ev.ev.map(e => `<span>${esc(e)}</span>`).join("")}</div>` : ""}
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <dl class="zl">${rows.map(r => `<dt class="${r[2] || ""}">${r[0]}</dt><dd class="${r[2] || ""}">${r[1]}</dd>`).join("")}${st.slice(2).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    ${z.alos == null ? '<div class="note">In midsummer the sun does not reach 16.1° below the horizon here, so there is no alos by degrees; many follow 72 minutes before netz (' + tm(z.netz - 72 * 6e4, "c") + ').</div>' : ""}
+    <div class="note">${esc(L()[0])} · candle lighting ${S.cand} min before shkia</div>`;
+}
+
+function render() {
+  title(); drawDay();
+  const grid = S.view !== "list";
+  $("gridView").hidden = !grid; $("listView").hidden = grid;
+  $("vGrid").classList.toggle("on", grid); $("vList").classList.toggle("on", !grid);
+  grid ? drawGrid() : drawList();
+}
+function move(k) { cm += k; if (cm < 0) { cm = 11; cy--; } if (cm > 11) { cm = 0; cy++; } const f = rdOf(cy, cm, 1); if (gDate(sel).m !== cm || gDate(sel).y !== cy) sel = (todayRd >= f && todayRd < rdOf(cy, cm + 1, 1)) ? todayRd : f; render(); }
+
+$("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join("");
+$("sLoc").value = S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt;
+for (const [id, k] of [["sLoc", "loc"], ["sCand", "cand"], ["sEnd", "end"], ["sFmt", "fmt"]])
+  $(id).addEventListener("change", e => { S[k] = k === "loc" ? +e.target.value : e.target.value; save(); render(); });
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("goToday").onclick = () => { cy = now.getFullYear(); cm = now.getMonth(); sel = todayRd; render(); };
+$("vGrid").onclick = () => { S.view = "grid"; save(); render(); };
+$("vList").onclick = () => { S.view = "list"; save(); render(); };
+$("setBtn").onclick = e => { const o = $("settings").classList.toggle("open"); e.target.setAttribute("aria-expanded", o); };
+const pick = e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); if (innerWidth <= 820) $("day").scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("grid").addEventListener("click", pick);
+$("list").addEventListener("click", pick);
+addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowLeft") move(-1); if (e.key === "ArrowRight") move(1); });
+addEventListener("claude:export", e => {
+  const first = rdOf(cy, cm, 1), n = rdOf(cy, cm + 1, 1) - first, rows = [];
+  for (let i = 0; i < n; i++) { const rd = first + i, ev = events(rd), z = Z(rd); rows.push({ Date: WD[dow(rd)] + " " + (i + 1) + " " + GM[cm], Hebrew: engHeb(ev.h), Netz: tm(z.netz, "c"), Shkia: tm(z.shkia, "f"), Notes: [...ev.ev, ...shabTimes(rd).map(s => s[0] + " " + s[1])].join("; ") }); }
+  e.detail.setRows("#list", rows);
+});
+render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// refresh "today" when the app is reopened on a new day
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { const n = new Date(); if (rdOf(n.getFullYear(), n.getMonth(), n.getDate()) !== todayRd) location.reload(); } });
+}
+</script>
+</body>
+</html>
