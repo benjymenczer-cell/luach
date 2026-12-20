@@ -1,5 +1,5 @@
 // Offline cache for the Luach app. Bump VERSION when files change.
-const VERSION = "luach-v33";
+const VERSION = "luach-v34";
 // siddur texts and fonts rarely change: keep them across updates so a new version does not download them again
 const KEEP = u => /\/(sid|fonts)\//.test(u);
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/FrankSofer.woff2", "fonts/FrankSofer-Bold.woff2", "fonts/Hadassah-Bold.woff2", "fonts/MekorotRashi.woff2"];
