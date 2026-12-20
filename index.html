@@ -181,7 +181,7 @@ a.tb{text-decoration:none;color:inherit}
   <div class="gh">How the times are worked out</div>
   <div class="about">
     <p>Everything is calculated on the phone; nothing is downloaded, so the app works offline. Hebrew dates use the fixed calendar rules (molad and dechiyos). Sun times use the NOAA solar position formulas for the chosen place, without elevation.</p>
-    <p><b>Kedassia mode</b> reproduces the UOHC luach: times for Stamford Hill; alos early 16.1° and alos 72 min before netz; misheyakir early 11° and 52 min before netz; sof zman Shema per the MGA (early: 16.1° to 16.1°; and 72 min) and from netz; laila 8°; motzei Shabbos 8.5°; Rabbeinu Tam 72 min (74 on motzei Shabbos); kabbolas Shabbos 15 min before shkia; fasts end at 7.083°. Checked against the printed luach for 20 Dec 2026 to 9 Jan 2027.</p>
+    <p><b>Kedassia mode</b> reproduces the UOHC luach for London: alos early 16.1° (chatzos halaila in midsummer, when the sun doesn't reach 16.1°) and alos 72 min before netz; misheyakir early 11° and 52 min before netz; sof zman Shema per the MGA (early: 16.1° to 16.1°; and 72 min) and from netz; mincha gedolah half an hour of the 72-minute day after chatzos; laila 8°; motzei Shabbos 8.5°; Rabbeinu Tam 72 min (on motzei Shabbos the later of 74 min after shkia and 8 min after motzei Shabbos); kabbolas Shabbos 15 min before shkia; fasts end at 7.083°. Checked against the printed luach for winter (Dec 2026–Jan 2027) and summer (Jun–Sep 2027): most times match to the minute, the rest are a minute out.</p>
     <p><b>Calculated mode:</b> alos 16.1°, misheyakir 11.5°, tzeis 8.5°. Sof zman Shema and Tefillah are given per the Magen Avraham (72 fixed minutes) and the Gra. Deadlines are rounded down and start times up. Diaspora calendar, two days Yom Tov.</p>
     <p>For halachic decisions, check with your Rav or your community's printed luach.</p>
   </div>
@@ -536,6 +536,25 @@ function zmanim(rd, lat, lon) {
   };
 }
 
+// Kedassia (UOHC) London luach. Fitted to its printed pages for winter (Dec–Jan) and summer (Jun–Sep):
+// sun at 51.60N 0.075W, sunrise and sunset at 0.85 deg below the horizon; when the sun never reaches 16.1 deg (midsummer)
+// early alos is chatzos halaila; mincha gedolah is half an hour of the 72-minute day after chatzos (at least 30 min);
+// motzei Shabbos R"T is the later of 74 min after shkia and 8 min after motzei Shabbos.
+const KED_LAT = 51.60, KED_LON = -0.075;
+function zmanimKed(rd) {
+  const b = msOf(rd), E = (a, d) => sunEv(b, KED_LAT, KED_LON, a, d);
+  const netz = E(-0.85, -1), shkia = E(-0.85, 1), noon = E(0, 0), chL = noon - 12 * 36e5, chN = noon + 12 * 36e5;
+  const sh = (shkia - netz) / 12, a72 = netz - 72 * 6e4, t72 = shkia + 72 * 6e4, mh = (t72 - a72) / 12;
+  const aE = E(-16.1, -1) ?? chL, tE = E(-16.1, 1) ?? chN, motzei = E(-8.5, 1);
+  return {
+    alos: aE, mish: E(-11.5, -1), netz, shkia, chatzos: noon,
+    shmaM: a72 + 3 * mh, shmaG: netz + 3 * sh, tefM: a72 + 4 * mh, tefG: netz + 4 * sh,
+    mg: noon + Math.max(30 * 6e4, mh / 2), mk: netz + 9.5 * sh, plag: netz + 10.75 * sh,
+    tzeis: motzei, t72, alos72: a72, mish11: E(-11, -1) ?? chL, mish52: netz - 52 * 6e4, shmaMm: aE + 3 * (tE - aE) / 12,
+    lila8: E(-8, 1), fast7: E(-7.083, 1), motzei, motzeiRT: Math.max(shkia + 74 * 6e4, Math.ceil(motzei / 6e4) * 6e4 + 8 * 6e4)
+  };
+}
+
 
 
 const LOCS = [
@@ -559,9 +578,9 @@ const todayRd = rdOf(now.getFullYear(), now.getMonth(), now.getDate());
 let cy = now.getFullYear(), cm = now.getMonth(), sel = todayRd;
 
 const KED = S => S.luach !== "calc";
-const L = () => KED(S) ? ["London (Kedassia)", 51.5700, -0.0730, "Europe/London"] : (S.loc === "gps" && S.gps ? ["Current location", S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
+const L = () => KED(S) ? ["London (Kedassia)", 51.60, -0.075, "Europe/London"] : (S.loc === "gps" && S.gps ? ["Current location", S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
 const zc = {};
-const Z = rd => { const k = S.luach + S.loc + ":" + rd; return zc[k] || (zc[k] = zmanim(rd, L()[1], L()[2])); };
+const Z = rd => { const k = S.luach + S.loc + ":" + rd; return zc[k] || (zc[k] = KED(S) ? zmanimKed(rd) : zmanim(rd, L()[1], L()[2])); };
 function tm(ms, mode) {
   if (ms == null || isNaN(ms)) return "—";
   const u = 6e4, v = mode === "f" ? Math.floor(ms / u) * u : mode === "c" ? Math.ceil(ms / u) * u : Math.round(ms / u) * u;
