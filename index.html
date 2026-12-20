@@ -853,7 +853,7 @@ async function drawSidRead() {
     const n = await sidNode(o.nus, o.path);
     if (!n) { $("sidBody").textContent = "This section isn't in this nusach's text."; return; }
     const c = sidCtx(o.svc); blk = 0;
-    $("sidBody").innerHTML = `<p class="hd he">${esc(n.t)}</p>${o.notes || /Shacharit|Minch|Maariv|Musaf|Mussaf/.test(o.path.join(" ")) ? `<div class="evs" style="direction:ltr">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}` + renderNode(n, c, o.path.slice(0, -1), 0, o.nus);
+    $("sidBody").innerHTML = `<p class="hd he">${esc(n.t)}</p>${o.notes || /Amid/.test(o.path.join(" ")) ? `<div class="evs" style="direction:ltr">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}` + renderNode(n, c, o.path.slice(0, -1), 0, o.nus);
   } catch (e) { $("sidBody").textContent = "Could not load the text. Open it once with a connection; after that it works offline."; }
 }
 function tehPicker() {
