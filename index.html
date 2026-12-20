@@ -1687,12 +1687,13 @@ function davRow(x, rd, mins, live) {
 }
 function davHTML(rd) {
   const c = davCached(), live = rd === todayRd, mins = live ? davNow() : -1, fav = davFavs();
+  if (!live && davMode === "all") davMode = "next"; // on other days "Next" already shows the whole day
   const upd = c && c.updated ? new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   const head = `<div class="sec dvh">Golders Green<span>${upd ? "list of " + upd : ""}</span></div>`;
   if (!c) return head + `<p class="gd">${navigator.onLine ? "Loading the minyan list…" : "Open once with a connection to get the minyan list."}</p>`;
   const list = davDay(rd), guess = !c.days[rd] && davGuess(rd);
   const warn = guess ? `<p class="dvwarn">The new minyan list isn't out yet. These are last week's times (${WD[dow(guess.from)]} ${gDate(guess.from).d} ${GM[gDate(guess.from).m]}): check them, as times near shkia move each week.</p>` : "";
-  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ["all", "All"]].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
+  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ...(live ? [["all", "All"]] : [])].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
   if (!list || !list.length) {
     const why = S.davMine && fav.length && c.days[rd]?.length ? "None of your shuls are on the list for this day." : dow(rd) === 6 ? "Shabbos times are in the full list." : "The current minyan list doesn't cover this day yet.";
     return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davWeek">All days ›</button></div>`;
