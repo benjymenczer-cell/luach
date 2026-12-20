@@ -1188,6 +1188,14 @@ const IY_RELAY = "https://qdeqbkqfrtqjnuqvcxqm.supabase.co/functions/v1/luach-iy
 // [file, masechta, first amud, amudim, first page, page exceptions "index:page"]
 const IYUN_CAT = [["2026/12/Iyun-HaAmud-Suka-2-Vol-22-FULL-1.pdf", "Sukkah", "29b", 55, 6, "26:60"], ["2026/10/Iyun-HaAmud-Vol-21.pdf", "Sukkah", "2a", 56, 7, ""], ["2026/08/Iyun-HaAmud-Yuma-3-%D7%93%D7%A3-%D7%A1%D7%91-%D7%A4%D7%97.pdf", "Yoma", "62a", 54, 7, ""], ["2026/08/Iyun-HaAmud-Yuma-2-%D7%93%D7%A3-%D7%9B%D7%97-%D7%A1%D7%91.pdf", "Yoma", "28a", 69, 7, "19:46"], ["2026/04/Iyun-HaAmud-Yuma-1-%D7%93%D7%A3-%D7%91-%D7%9B%D7%97.pdf", "Yoma", "2a", 53, 7, ""], ["2026/03/Iyun-HaAmud-Pesachim-Vol-17.pdf", "Shekalim", "2a", 41, 7, "8:25,23:56"], ["2026/01/Iyun-HaAmud-Pesachim-4-%D7%93%D7%A3-%D7%A4%D7%96-%D7%A7%D7%9B%D7%90.pdf", "Pesachim", "87a", 70, 7, "59:126,60:131"], ["2025/10/Iyun-HaAmud-Pesachim-3-%D7%93%D7%A3-%D7%A0%D7%97-%D7%A4%D7%95.pdf", "Pesachim", "58a", 58, 7, ""], ["2025/09/Iyun-HaAmud-Pesachim-2-%D7%93%D7%A3-%D7%9C-%D7%A0%D7%96-.pdf", "Pesachim", "30b", 55, 6, ""], ["2025/07/Iyun-HaAmud-Pesachim-1-%D7%93%D7%A3-%D7%91-%D7%9C-2.pdf", "Pesachim", "2a", 58, 7, "5:18,17:44,51:114"], ["2025/06/Iyun-HaAmud-Eiruvin-4-%D7%93%D7%A3-%D7%A4%D7%91-%D7%A7%D7%94-1.pdf", "Eruvin", "82a", 47, 7, ""], ["2025/03/Iyun-HaAmud-Eiruvin-3-%D7%93%D7%A3-%D7%A0%D7%91-%D7%A4%D7%91.pdf", "Eruvin", "52b", 60, 6, ""], ["2025/03/Iyun-HaAmud-Eiruvin-2-%D7%93%D7%A3-%D7%9B%D7%95-%D7%A0%D7%91.pdf", "Eruvin", "26b", 53, 5, "29:66"], ["2025/01/Iyun-HaAmud-Vol-9-3.pdf", "Eruvin", "2a", 50, 11, "14:41"], ["2024/11/Iyun-HaAmud-Vol.-8-3.pdf", "Shabbos", "126b", 63, 6, "27:63"], ["2024/09/Iyun-HaAmud-Shabbos-4-%D7%93%D7%A3-%D7%A6%D7%95-%D7%A7%D7%9B%D7%95.pdf", "Shabbos", "96a", 62, 7, ""], ["2024/07/Iyun-HaAmud-Shabbos-3-%D7%93%D7%A3-%D7%A1%D7%97-%D7%A6%D7%95.pdf", "Shabbos", "68a", 57, 17, ""], ["2024/05/Iyun-HaAmud-5.pdf", "Shabbos", "36b", 63, 8, ""], ["2024/02/Dirshu-Iyun-HaAmud-Vol-4.pdf", "Shabbos", "2a", 70, 17, ""], ["2024/01/Iyun-HaAmud-Vol-3.pdf", "Berachos", "32a", 65, 9, "58:127"], ["2023/11/Iyun-HaAmud-Digital-File-11-23-23_compressed.pdf", "Berachos", "2a", 30, 13, ""], ["2023/11/Iyun-HaAmud-Vol-2-Reduced-2-1.pdf", "Berachos", "17a", 30, 11, "15:42,16:47,18:53,27:72,28:77"]];
 let IYIDX = null;
+// pages for amud i of a volume: its Gemara page, then the iyun pages up to the next Gemara page.
+// Where amud a and b face each other (b straight after a), the iyun for both follows the b page, so a gets it too.
+function iyAmudPages(pg, i, last) {
+  const end = j => j + 1 < pg.length ? pg[j + 1] - 1 : Math.min(last, pg[j] + 3), out = [pg[i]];
+  let j = i; if (i + 1 < pg.length && pg[i + 1] === pg[i] + 1 && end(i + 1) > pg[i + 1]) j = i + 1;
+  for (let p = pg[j] + 1; p <= end(j); p++) out.push(p);
+  return out;
+}
 function iyIndexVol(f, tr, first, n, p0, exs, into) {
   const ex = Object.fromEntries(exs ? exs.split(",").map(x => x.split(":").map(Number)) : []);
   let daf = parseInt(first), side = first.slice(-1), page = p0; const list = [];
@@ -1196,7 +1204,8 @@ function iyIndexVol(f, tr, first, n, p0, exs, into) {
     list.push([daf + side, page]);
   }
   const name = `${tr} ${list[0][0]}–${list[n - 1][0]}`;
-  list.forEach(([am, pg], i) => { into[tr + " " + am] ||= { f: decodeURIComponent(f), u: IYUN_BASE + f, page: pg, end: i + 1 < n ? list[i + 1][1] - 1 : pg + 3, name }; });
+  const pgs = list.map(x => x[1]);
+  list.forEach(([am, pg], i) => { into[tr + " " + am] ||= { f: decodeURIComponent(f), u: IYUN_BASE + f, page: pg, pages: iyAmudPages(pgs, i, 9999), name }; });
 }
 function iyCat(a) {
   if (!IYIDX) {
@@ -1238,29 +1247,29 @@ async function iySource(a) {
   const k = iyKey(a);
   for (const v of await iyVols().catch(() => [])) {
     const i = v.entries.findIndex(x => x[0] + " " + x[1] + x[2] === k);
-    if (i >= 0) return { key: "v:" + v.id, from: v.entries[i][3], to: i + 1 < v.entries.length ? v.entries[i + 1][3] - 1 : Math.min(v.pages, v.entries[i][3] + 3),
+    if (i >= 0) return { key: "v:" + v.id, pages: iyAmudPages(v.entries.map(x => x[3]), i, v.pages),
       open: async () => { const lib = await pdfjs(), blob = await iyTx("files", "readonly", s => s.get(v.id)); return lib.getDocument({ data: await blob.arrayBuffer() }).promise; } };
   }
   const c = iyCat(a); if (!c) return null;
-  return { key: "r:" + c.f, from: c.page, to: c.end, name: c.name, f: c.f,
+  return { key: "r:" + c.f, pages: c.pages, name: c.name, f: c.f,
     open: async () => (await pdfjs()).getDocument({ url: IY_RELAY + "?f=" + encodeURIComponent(c.f), disableAutoFetch: true, disableStream: true, rangeChunkSize: 524288 }).promise };
 }
 // draw an amud's pages to JPEG pictures and keep them (about 0.3 MB a page)
-const IY_W = 1170;
+const IY_W = 1170, IY_VER = 2;
 async function iyPages(a, onPage) {
   const k = iyKey(a), have = await iyTx("pages", "readonly", s => s.get(k)).catch(() => null);
-  if (have && have.imgs?.length) { have.imgs.forEach((b, i) => onPage && onPage(b, i, have.imgs.length)); return have.imgs; }
+  if (have && have.imgs?.length && have.v === IY_VER) { have.imgs.forEach((b, i) => onPage && onPage(b, i, have.imgs.length)); return have.imgs; }
   const src = await iySource(a); if (!src) return null;
-  const doc = await iyDoc(src.key, src.open), to = Math.min(src.to, doc.numPages), imgs = [];
-  for (let p = src.from; p <= to; p++) {
+  const doc = await iyDoc(src.key, src.open), list = src.pages.filter(p => p <= doc.numPages), imgs = [];
+  for (const p of list) {
     const page = await doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: IY_W / vp0.width });
     const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
     const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
     await page.render({ canvasContext: cx, viewport: vp }).promise; page.cleanup();
     const b = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.82)); cv.width = cv.height = 0;
-    imgs.push(b); onPage && onPage(b, imgs.length - 1, to - src.from + 1);
+    imgs.push(b); onPage && onPage(b, imgs.length - 1, list.length);
   }
-  await iyTx("pages", "readwrite", s => s.put({ imgs, at: Date.now() }, k)).catch(() => {});
+  await iyTx("pages", "readwrite", s => s.put({ imgs, at: Date.now(), v: IY_VER }, k)).catch(() => {});
   iyPrune();
   return imgs;
 }
