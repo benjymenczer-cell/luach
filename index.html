@@ -185,6 +185,38 @@ tbody tr{cursor:pointer}
 .done{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;margin-top:18px;cursor:pointer}
 .cred{font-size:13px;color:var(--mute);margin-top:14px}
 </style>
+<style>
+.seg2{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.seg2 button{flex:1;min-height:44px;border:0;background:var(--bg);font-weight:600;cursor:pointer;color:var(--mute)}
+.seg2 button.on{background:var(--acc);color:var(--bg)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.tb{min-height:64px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tb b{font-weight:600;font-size:15px}.tb span{color:var(--mute);font-size:14px}
+.tb:hover{border-color:var(--acc)}
+.toc summary{cursor:pointer;font-weight:600;min-height:32px}
+.toc ul{list-style:none;padding-inline-start:14px;margin:4px 0}
+.toc li{margin:2px 0}.toc small{color:var(--mute)}
+.toc .lk{border:0;background:none;color:var(--acc);text-align:left;padding:6px 0;cursor:pointer;font:inherit}
+.toc details summary{padding:4px 0}
+.sidb{direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","Frank Ruhl Libre",serif;line-height:1.85}
+.sidb p{margin:0 0 .55em}
+.sidb .sh{font:700 1.05em/1.4 "Frank Ruhl Libre",serif;color:var(--acc);margin:1.1em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sidb small{font-size:.62em;color:var(--mute);font-family:Inter,sans-serif}
+.sidb .lab{color:var(--acc);font-weight:600}
+.sidb .ins{border-right:3px solid var(--acc);padding-right:10px;margin:0 0 .55em}
+.sidb details.off{margin:.3em 0 .6em;font-size:.75em}
+.sidb details.off>summary{direction:ltr;text-align:left;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;background:var(--soft);border-radius:8px;padding:6px 10px;list-style:none}
+.sidb details.off[open]{opacity:.65}
+.sidb .offi{display:none}
+.sidb .note2{font-size:.7em;color:var(--mute)}
+.sidb .today-line{background:var(--yt);border-radius:8px;padding:4px 8px}
+.sidb .dim{opacity:.45;font-size:.8em}
+.sidb .vn{font:600 .55em Inter,sans-serif;color:var(--acc);vertical-align:super;margin-inline:2px 4px}
+.sidb .evs span{font:500 13px Inter,sans-serif}
+.kap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
+</style>
+<section id="vSid" hidden><div id="sidHome"></div><div id="sidRead" hidden></div></section>
+
 <section id="vSM" hidden>
   <div id="smList"></div>
   <div id="smRead" hidden></div>
@@ -193,8 +225,8 @@ tbody tr{cursor:pointer}
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tabs button{border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;padding:0;font-weight:600;color:var(--mute);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--acc)}
 </style>
@@ -202,6 +234,7 @@ tbody tr{cursor:pointer}
   <button data-v="today"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v2M5 10l1.5 1M19 10l-1.5 1M7 21h10"/></svg>Today</button>
   <button data-v="month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Month</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>List</button>
+  <button data-v="sid"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2V3z"/><path d="M6 17a2 2 0 0 1 2-2h11M12 7v5M10 9h4"/></svg>Siddur</button>
   <button data-v="sm"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Mikra</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
 </div></nav>
@@ -571,9 +604,289 @@ $("vSM").addEventListener("click", e => {
 });
 $("vSM").addEventListener("change", e => { const k = { smTa: "taamim", smTwice: "twice", smRashi: "rashi" }[e.target.id]; if (k) { S[k] = e.target.checked; save(); drawSM(); } });
 
+// ---- Siddur and Tehillim ----
+const SID = { a: null, s: null }, sidFiles = {};
+let sidOpen = null;          // {nus, path:[enTitles], svc, label}
+let sidShowAll = {};         // ids of hidden blocks the user opened
+const nusach = () => S.nusach === "s" ? "s" : "a";
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const sidIndex = n => SID[n] || (SID[n] = getJSON("sid/" + n + "/index.json"));
+const sidFile = (n, f) => sidFiles[n + f] || (sidFiles[n + f] = getJSON("sid/" + n + "/" + f + ".json"));
+const norm = s => s.trim().replace(/[”“״]/g, '"').replace(/[’׳]/g, "'");
+
+// Find a node by a path of English titles; returns the full node (with text).
+async function sidNode(n, path) {
+  let list = await sidIndex(n), node = null, i = 0;
+  for (; i < path.length; i++) {
+    node = (list || []).find(x => norm(x.e) === norm(path[i]));
+    if (!node) return null;
+    if (node.f != null) { node = await sidFile(n, node.f); i++; break; }
+    list = node.c;
+  }
+  for (; i < path.length; i++) { node = (node.c || []).find(x => norm(x.e) === norm(path[i])); if (!node) return null; }
+  return node;
+}
+
+// ---- the day's facts for the siddur ----
+function sidCtx(svc) {
+  const now = Date.now(), z = Z(todayRd);
+  let rd = todayRd;
+  if (svc === "night" && !(now < z.netz)) rd = todayRd + 1;           // Maariv belongs to the coming day
+  if (svc !== "night" && now < z.netz - 6 * 3600e3) rd = todayRd;     // small hours: still today
+  const h = heb(rd), w = dow(rd), ev = events(rd), am = lastM(h.y);
+  const m = h.m, d = h.d;
+  const rc = d === 30 || (d === 1 && m !== 7);
+  const yt = isYT(rd) || (m === 7 && d === 10);
+  const ch = isCH(h);
+  const ck = rd - fx(h.y, 9, 25), chanukah = ck >= 0 && ck < 8;
+  const purim = m === am && (d === 14 || d === 15);
+  const fast = ev.kind === "fast";
+  const tishabav = ev.ev.some(e => e.startsWith("Tishah"));
+  const aseres = m === 7 && d >= 1 && d <= 10;
+  const winter = (m === 7 && (d > 22 || (d === 22 && svc !== "shacharis"))) || (m >= 8) || (m === 1 && (d < 15 || (d === 15 && svc === "shacharis")));
+  const Y = gDate(ny(h.y)).y, leapNext = (Y + 1) % 4 === 0;
+  const tal = rd >= rdOf(Y, 11, leapNext ? 6 : 5) && rd < fx(h.y, 1, 15);
+  const motzei = svc === "night" && (dow(rd - 1) === 6 || isYT(rd - 1));
+  const omer = rd - fx(h.y, 1, 15) + (svc === "night" ? 0 : 0);   // Nisan 16 = day 1
+  const om = m <= 3 && omer >= 1 && omer <= 49 ? omer : 0;
+  const elul = (m === 6) || (m === 7 && d <= 21);
+  const noTach = w === 6 || yt || rc || ch || chanukah || m === 1 || (m === 2 && (d === 14 || d === 18)) || (m === 3 && d <= 12) ||
+    (m === 5 && (d === 9 || d === 15)) || (m === 7 && d >= 9) || (m === 6 && d === 29) || (m === 11 && d === 15) || (m === am && (d === 14 || d === 15)) ||
+    (leapNext && false) || (svc === "mincha" && (holy(rd + 1) || isYT(rd + 1)));
+  const monThu = w === 1 || w === 4;
+  const avinu = (aseres && w !== 6 && !(d === 9 && svc === "mincha") && !(d <= 2)) || (fast && !tishabav);
+  const lamnatz = !(rc || chanukah || purim || ch || yt || tishabav || (m === 1 && d === 14) || (m === 7 && d === 9) || w === 6);
+  const torahDay = monThu || rc || ch || chanukah || purim || fast;
+  return { rd, h, w, ev, rc, yt, ch, chanukah, purim, fast, tishabav, aseres, winter, tal, motzei, om, elul, noTach, monThu, avinu, lamnatz, torahDay, svc,
+    rosh: m === 7 && d <= 2, sukkos: m === 7 && d >= 15 && d <= 23, pesach: m === 1 && d >= 15 && d <= 22, shavuos: m === 3 && (d === 6 || d === 7), shabbos: w === 6 };
+}
+function ctxNotes(c) {
+  const n = [];
+  n.push(c.winter ? "Mashiv haruach" : "Morid hatal");
+  if (c.svc !== "none") n.push(c.tal ? "Vesein tal umatar" : "Vesein brachah");
+  if (c.aseres) n.push("Aseres Yemei Teshuvah additions");
+  if (c.rc || c.ch) n.push("Yaaleh veyavo");
+  if (c.chanukah || c.purim) n.push("Al hanissim");
+  if (c.fast) n.push("Aneinu" + (c.svc === "mincha" ? "" : " (Mincha)"));
+  if (c.avinu && c.svc !== "night") n.push("Avinu Malkeinu");
+  if (c.svc !== "night") n.push(c.noTach ? "No Tachanun" : "Tachanun");
+  if (c.motzei) n.push("Atah chonantanu");
+  if (c.om) n.push("Omer tonight: day " + c.om);
+  if (c.elul) n.push("LeDavid Hashem ori");
+  return n;
+}
+
+// ---- conditions on labels within the text ----
+const DOWL = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"];
+function labelCond(lab, c) {
+  const L = norm(lab).replace(/[:\s]+$/, "");
+  if (/^(בעשי"ת|בעשרת ימי תשובה|בעשי'ת)/.test(L)) return { ok: c.aseres, why: "Aseres Yemei Teshuvah", replace: /מסיים|יסיים/.test(L) };
+  if (/^בקיץ/.test(L)) return { ok: !c.winter, why: "summer" };
+  if (/^בחורף/.test(L)) return { ok: c.winter, why: "winter" };
+  if (/^בימות החמה/.test(L)) return { ok: !c.tal, why: "summer" };
+  if (/^בימות הגשמים/.test(L)) return { ok: c.tal, why: "winter" };
+  if (/^(בראש חו?דש ובחול המועד|בר"ח ובחוה"מ|בראש חודש וחול המועד)/.test(L)) return { ok: c.rc || c.ch || c.yt, why: "Rosh Chodesh / Chol HaMoed" };
+  if (/^(בראש חו?דש|בר"ח|לר"ח)$/.test(L) || /^בראש חו?דש:?$/.test(L)) return { ok: c.rc, why: "Rosh Chodesh" };
+  if (/^(ביו"ט|ביום טוב)/.test(L)) return { ok: c.yt, why: "Yom Tov" };
+  if (/^(בחול המועד|בחוה"מ)/.test(L)) return { ok: c.ch, why: "Chol HaMoed" };
+  if (/^בחנוכה ו(ב)?פורים|על הניסים/.test(L)) return { ok: c.chanukah || c.purim, why: "Chanukah / Purim" };
+  if (/^בחנוכה/.test(L)) return { ok: c.chanukah, why: "Chanukah" };
+  if (/^בפורים/.test(L)) return { ok: c.purim, why: "Purim" };
+  if (/^במנחת תשעה באב/.test(L)) return { ok: c.tishabav, why: "Tishah BeAv" };
+  if (/^בתענית צבור|^בתענית ציבור|^בתענית/.test(L)) return { ok: c.fast, why: "fast days" };
+  if (/^(במוצאי שבת|במוצ"ש|במוצאי שבת ויו"ט|למוצאי שבת)/.test(L)) return { ok: c.motzei, why: "Motzei Shabbos" };
+  if (/^בשבת( אומר| אומרים)?$/.test(L)) return { ok: c.shabbos, why: "Shabbos" };
+  if (/^בראש השנה/.test(L)) return { ok: c.rosh, why: "Rosh Hashanah" };
+  if (/^בסוכות|^לסכות|^לסוכות/.test(L)) return { ok: c.sukkos, why: "Sukkos", inline: true };
+  if (/^בפסח|^לפסח/.test(L)) return { ok: c.pesach, why: "Pesach", inline: true };
+  if (/^בשבועות|^לשבועות/.test(L)) return { ok: c.shavuos, why: "Shavuos", inline: true };
+  const dw = L.match(/^(?:ב|ביום )(ראשון|שני|שלישי|רביעי|חמישי|שישי) בשבת/);
+  if (dw) return { ok: DOWL.indexOf(dw[1]) === c.w, why: "another day", family: "dow" };
+  if (/^(בשבת|ביום השבת)$/.test(L)) return { ok: c.shabbos, why: "Shabbos", family: "dow" };
+  return null;
+}
+// Section-level rules, by English title (and its ancestors).
+function nodeCond(e, path, c, nus) {
+  const t = norm(e), inWeek = /Weekday/.test(path.join("/")) || (nus === "s" && /Weekday|Rosh Chodesh/.test(path[0] || ""));
+  if (/^Tachanun$|^Vidui/.test(t)) return { ok: !c.noTach, why: "no Tachanun today" };
+  if (/Monday (and|&) Thursday/.test(t)) return { ok: c.monThu && !c.noTach, why: "only Monday and Thursday" };
+  if (/^Avinu Malk/.test(t)) return { ok: c.avinu, why: "only on fasts and the Ten Days" };
+  if (/^Lamenatze|^Lamnatz/.test(t)) return { ok: c.lamnatz, why: "not said today" };
+  if (/^Barchi Nafshi/.test(t) && inWeek) return { ok: c.rc, why: "only on Rosh Chodesh" };
+  if (/^(LeDavid|L'David Hashem)$/.test(t)) return { ok: c.elul, why: "only from Elul to Hoshana Rabbah" };
+  if (/^Torah Reading( for Fast Day)?$/.test(t) && inWeek) return { ok: /Fast/.test(t) ? c.fast : c.torahDay, why: "no Torah reading today" };
+  if (/^(Additions for Motza|Motzaei Shabbat)/.test(t) && inWeek) return { ok: c.motzei, why: "only on Motzei Shabbos" };
+  if (/^Sefirat HaOmer/.test(t)) return { ok: !!c.om, why: "only during the Omer" };
+  if (/\(Israel\)|State of Israel|Israeli Soldiers/.test(t)) return { ok: false, why: "not said by many communities" };
+  return null;
+}
+
+// ---- rendering ----
+let blk = 0;
+const hideBox = (why, inner) => { const id = "h" + (blk++); return `<details class="off"><summary>Not said today · ${esc(why)}</summary>${inner}</details>`; };
+const isNote = s => /^<small>[^]*<\/small>$/.test(s) && s.replace(/<[^>]+>/g, "").length > 70;
+function segHTML(seg, c) {
+  // inline festival options: keep only today's
+  seg = seg.replace(/<small>([^<]{1,16})<\/small>\s*([^:<]*:)/g, (all, lab, txt) => { const k = labelCond(lab, c); if (!k || !k.inline) return all; return k.ok ? `<small>${lab}</small> ${txt}` : `<span class="offi">${all}</span>`; });
+  return seg.replace(/<br\s*\/?>/g, "<br>");
+}
+function renderSegs(segs, c) {
+  const out = []; let i = 0;
+  while (i < segs.length) {
+    const s = segs[i], m = s.match(/^<small>([^<]{1,45})<\/small>\s*(.*)$/s);
+    const k = m ? labelCond(m[1], c) : null;
+    if (k && !k.inline) {
+      const lab = `<small class="lab">${m[1]}</small> `;
+      let body = [];
+      if (m[2]) body.push(m[2]);
+      if (!m[2] || k.family === "dow") {
+        let j = i + 1;
+        if (k.family === "dow") { while (j < segs.length) { const n = segs[j].match(/^<small>([^<]{1,45})<\/small>/); const kk = n && labelCond(n[1], c); if (kk && kk.family === "dow") break; body.push(segs[j]); j++; } }
+        else if (j < segs.length) { body.push(segs[j]); j++; }
+        i = j;
+      } else i++;
+      const html = body.filter(b => !isNote(b) || S.notes).map(b => `<p>${segHTML(b, c)}</p>`).join("");
+      if (k.ok) { if (k.replace && out.length) out[out.length - 1] = hideBox("replaced today", out[out.length - 1]); out.push(`<div class="ins">${lab}${html}</div>`); }
+      else out.push(hideBox(k.why, lab + html));
+      continue;
+    }
+    // omer count lines: "<small>date</small><br>N. ..."
+    const om = s.match(/^<small>[^<]*<\/small>\s*<br>\s*(\d{1,2})\./);
+    if (om) { const n = +om[1]; if (n === c.om) out.push(`<p class="today-line">${segHTML(s, c)}</p>`); else if (S.notes) out.push(`<p class="dim">${segHTML(s, c)}</p>`); i++; continue; }
+    if (isNote(s)) { if (S.notes) out.push(`<p class="note2">${segHTML(s, c)}</p>`); i++; continue; }
+    out.push(`<p>${segHTML(s, c)}</p>`); i++;
+  }
+  return out.join("");
+}
+function renderNode(n, c, path, depth, nus) {
+  const k = depth > 0 ? nodeCond(n.e, path, c, nus) : null;
+  const head = depth > 0 ? `<h${Math.min(depth + 2, 5)} class="sh">${esc(n.t)}</h${Math.min(depth + 2, 5)}>` : "";
+  const body = n.s ? renderSegs(n.s, c) : (n.c || []).map(x => renderNode(x, c, [...path, n.e], depth + 1, nus)).join("");
+  return k && !k.ok ? hideBox(k.why, head + body) : head + body;
+}
+
+// ---- Tehillim ----
+const TDAY = [[1,9],[10,17],[18,22],[23,28],[29,34],[35,38],[39,43],[44,48],[49,54],[55,59],[60,65],[66,68],[69,71],[72,76],[77,78],[79,82],[83,87],[88,89],[90,96],[97,103],[104,105],[106,107],[108,112],[113,118],[119,119],[119,119],[120,134],[135,139],[140,144],[145,150]];
+const TWEEK = [[1,29],[30,50],[51,72],[73,89],[90,106],[107,119],[120,150]];
+let TEH = null;
+const teh = () => TEH || (TEH = getJSON("sid/tehillim.json"));
+
+// ---- screens ----
+function todayList() {
+  const nus = nusach(), w = dow(todayRd), c = sidCtx("shacharis"), cn = sidCtx("night");
+  const A = nus === "a", L = [];
+  const add = (label, path, svc, he) => L.push({ label, path, svc, he });
+  if (w === 6) {
+    add("Shacharis", A ? ["Shabbat", "Shacharit"] : ["Shabbat Morning Services"], "shacharis", "שחרית");
+    add("Musaf", A ? ["Shabbat", "Musaf LeShabbat"] : ["Musaf"], "shacharis", "מוסף");
+    add("Mincha", A ? ["Shabbat", "Minchah"] : ["Shabbat Mincha"], "mincha", "מנחה");
+    add("Seudah shlishis", A ? ["Shabbat", "Third Meal"] : ["Third Meal"], "mincha", "סעודה שלישית");
+    add("Maariv (Motzei Shabbos)", A ? ["Weekday", "Maariv"] : ["Weekday Maariv"], "night", "מעריב");
+    add("Havdalah", A ? ["Shabbat", "Havdalah"] : ["Motzaei Shabbat ", "Havdala"], "night", "הבדלה");
+  } else {
+    add("Shacharis", A ? ["Weekday", "Shacharit"] : ["Weekday Shacharit"], "shacharis", "שחרית");
+    if (c.rc || c.chanukah || c.ch) add("Hallel", A ? ["Festivals", "Rosh Chodesh", "Hallel"] : ["Rosh Chodesh", "Hallel"], "shacharis", "הלל");
+    if (c.rc) add("Musaf Rosh Chodesh", A ? ["Festivals", "Rosh Chodesh", "Musaf Amidah for Rosh Chodesh"] : ["Rosh Chodesh", "Mussaf"], "shacharis", "מוסף לראש חודש");
+    if (c.yt || c.ch) add("Yom Tov tefillos", A ? ["Festivals", "Shalosh Regalim"] : ["Holidays"], "shacharis", "תפילות יום טוב");
+    add("Mincha", A ? ["Weekday", "Minchah"] : (w === 5 ? ["Shabbat Eve Mincha"] : ["Weekday Mincha"]), "mincha", "מנחה");
+    if (w === 5) {
+      add("Kabbolas Shabbos", A ? ["Shabbat", "Kabbalat Shabbat"] : ["Kabbalat Shabbat"], "night", "קבלת שבת");
+      add("Maariv for Shabbos", A ? ["Shabbat", "Maariv"] : ["Shabbat Eve Maariv"], "night", "מעריב לשבת");
+      add("Friday night Kiddush and zemiros", A ? ["Shabbat", "Shabbat Evening"] : ["Shabbat Evening Meal"], "night", "ליל שבת");
+    } else add("Maariv", A ? ["Weekday", "Maariv"] : ["Weekday Maariv"], "night", "מעריב");
+    if (cn.chanukah) add("Chanukah candles", A ? ["Festivals", "Chanukah"] : ["Chanukah", "Menorah Lighting"], "night", "הדלקת נר חנוכה");
+  }
+  return L;
+}
+const EVERY = nus => nus === "a" ? [
+  ["Bentching", ["Berachot", "Birkat HaMazon"], "ברכת המזון"], ["Brachos", ["Berachot", "Birkat Hanehenin"], "ברכות הנהנין"], ["Asher Yatzar", ["Weekday", "Shacharit", "Preparatory Prayers", "Asher Yatzar"], "אשר יצר"],
+  ["Tefillas haderech", ["Berachot", "Tefillat HaDerech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
+] : [
+  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"],
+  ["Kiddush Levanah", ["Kiddush Levanah"], "קידוש לבנה"], ["Other tefillos and segulos", ["Various Prayers & Segulot"], "תפילות וסגולות"]
+];
+
+async function drawSiddur() {
+  const host = $("sidHome"), rd = $("sidRead");
+  if (sidOpen) return drawSidRead();
+  host.hidden = false; rd.hidden = true;
+  const nus = nusach(), c = sidCtx("shacharis"), h = c.h, dom = h.d, tw = TWEEK[dow(todayRd)];
+  const td = TDAY[dom - 1], td2 = dom === 29 && mlen(h.m, h.y) === 29 ? TDAY[29] : null;
+  const tRange = r => r[0] === 119 ? (dom === 25 ? "119:1–96" : "119:97–176") : r[0] + "–" + r[1];
+  const list = todayList();
+  host.innerHTML = `
+    <div class="seg2" role="group" aria-label="Nusach"><button data-n="a" class="${nus === "a" ? "on" : ""}">Ashkenaz</button><button data-n="s" class="${nus === "s" ? "on" : ""}">Sefard</button></div>
+    <div class="card"><div class="sec" style="margin-top:0">Today · ${esc(engHeb(h))}${c.ev.ev.length ? " · " + esc(c.ev.ev[0]) : ""}</div>
+      <div class="evs">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <div class="tl">${list.map((x, i) => `<button class="tb" data-i="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span></button>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Tehillim</div>
+      <div class="tl"><button class="tb" data-t="m"><b>Today's Tehillim · day ${dom}</b><span>${tRange(td)}${td2 ? ", " + tRange(td2) : ""}</span></button>
+      <button class="tb" data-t="w"><b>Weekly · ${WD[dow(todayRd)]}</b><span>${tw[0]}–${tw[1]}</span></button>
+      <button class="tb" data-t="all"><b>All 150 kapitlach</b><span>Choose a kapitel</span></button></div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Every day</div>
+      <div class="tl">${EVERY(nus).map((x, i) => `<button class="tb" data-e="${i}"><b>${esc(x[0])}</b><span class="he">${x[2]}</span></button>`).join("")}</div></div>
+    <details class="card toc" style="margin-top:14px"><summary>Full contents of the siddur</summary><div id="toc">Loading…</div></details>
+    <p class="cred">Siddur text: Torat Emet and the Metsudah siddur (1981), via Sefaria. Tehillim: tanach.us (public domain). The day's changes are worked out by the app; check with your Rav on any doubt.</p>`;
+  host.querySelector(".toc").addEventListener("toggle", async e => {
+    if (!e.target.open) return;
+    try { const idx = await sidIndex(nus); const tree = (l, p) => `<ul>${l.map(x => `<li>${x.c ? `<details><summary>${esc(x.t)} <small>${esc(x.e)}</small></summary>${tree(x.c, [...p, x.e])}</details>` : `<button class="lk" data-p='${esc(JSON.stringify([...p, x.e]))}'>${esc(x.t)} <small>${esc(x.e)}</small></button>`}</li>`).join("")}</ul>`;
+      $("toc").innerHTML = tree(idx, []); } catch (err) { $("toc").textContent = "Could not load. Open once with a connection."; }
+  }, { once: true });
+}
+
+function svcFor(path) { const p = path.join(" ").toLowerCase(); return /maariv|kabbalat|evening|havdal|chanukah|bedtime|shema al|levan|motzaei/.test(p) ? "night" : /mincha|third meal/.test(p) ? "mincha" : "shacharis"; }
+async function drawSidRead() {
+  const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
+  const o = sidOpen;
+  host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><label><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Instructions</label><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div>`;
+  try {
+    if (o.teh) {
+      const ps = await teh(), [a, b] = o.range, out = [];
+      for (let k = a; k <= b; k++) {
+        let vs = ps[k - 1], from = 1;
+        if (k === 119 && o.half) { from = o.half === 1 ? 1 : 97; vs = vs.slice(from - 1, o.half === 1 ? 96 : 176); }
+        out.push(`<h3 class="sh">${gem(k).replace(/[׳״]/g, "")} · תהלים ${gem(k)}</h3><p>${vs.map((v, i) => `<span class="vn">${gem(from + i).replace(/[׳״]/g, "")}</span>${esc(tamim(v))}`).join(" ")}</p>`);
+      }
+      $("sidBody").innerHTML = `<p class="hd he">${esc(o.label)}</p>` + out.join("") + (o.pick ? "" : "");
+      return;
+    }
+    const n = await sidNode(o.nus, o.path);
+    if (!n) { $("sidBody").textContent = "This section isn't in this nusach's text."; return; }
+    const c = sidCtx(o.svc); blk = 0;
+    $("sidBody").innerHTML = `<p class="hd he">${esc(n.t)}</p>${o.notes || /Shacharit|Minch|Maariv|Musaf|Mussaf/.test(o.path.join(" ")) ? `<div class="evs" style="direction:ltr">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}` + renderNode(n, c, o.path.slice(0, -1), 0, o.nus);
+  } catch (e) { $("sidBody").textContent = "Could not load the text. Open it once with a connection; after that it works offline."; }
+}
+function tehPicker() {
+  const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
+  host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button></div><p class="hd he">תהלים</p><div class="kap">${Array.from({ length: 150 }, (_, i) => `<button class="chip" data-k="${i + 1}">${i + 1}</button>`).join("")}</div>`;
+}
+
+$("vSid").addEventListener("click", e => {
+  const t = e.target.closest("button,summary"); if (!t || t.tagName === "SUMMARY") return;
+  const nus = nusach();
+  if (t.dataset.n) { S.nusach = t.dataset.n; save(); drawSiddur(); return; }
+  if (t.dataset.i != null) { const x = todayList()[+t.dataset.i]; sidOpen = { nus, path: x.path, svc: x.svc, label: x.label, notes: 1 }; }
+  else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
+  else if (t.dataset.p) { const p = JSON.parse(t.dataset.p); sidOpen = { nus, path: p, svc: svcFor(p), label: p[p.length - 1] }; }
+  else if (t.dataset.t) {
+    const h = heb(todayRd), dom = h.d;
+    if (t.dataset.t === "all") { tehPicker(); return; }
+    if (t.dataset.t === "w") { const r = TWEEK[dow(todayRd)]; sidOpen = { teh: 1, range: r, label: "תהלים ליום " + ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"][dow(todayRd)] }; }
+    else { const r = TDAY[dom - 1]; sidOpen = { teh: 1, range: [r[0], r[1]], half: r[0] === 119 ? (dom === 25 ? 1 : 2) : 0, label: "תהלים ליום " + gem(dom) + " לחודש" };
+      if (dom === 29 && mlen(h.m, h.y) === 29) sidOpen.range = [140, 150]; }
+  }
+  else if (t.dataset.k) { const k = +t.dataset.k; sidOpen = { teh: 1, range: [k, k], label: "תהלים " + gem(k) }; }
+  else if (t.id === "sidBack") { sidOpen = null; drawSiddur(); scrollTo(0, 0); return; }
+  else if (t.id === "fsP" || t.id === "fsM") { S.fs = Math.max(16, Math.min(34, (S.fs || 22) + (t.id === "fsP" ? 2 : -2))); save(); $("sidBody").style.fontSize = S.fs + "px"; return; }
+  else return;
+  drawSidRead(); scrollTo(0, 0);
+});
+$("vSid").addEventListener("change", e => { if (e.target.id === "sidNotes") { S.notes = e.target.checked; save(); drawSidRead(); } });
+
 function setTitle() {
   const t = $("title");
   if (S.view === "set") { t.innerHTML = "<b>Settings</b><span>" + esc(L()[0]) + "</span>"; return; }
+  if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = "<b>Shnayim Mikra</b><span>" + esc(parsha(smShabbos(smWeek))) + "</span>"; return; }
   if (S.view === "today") { const g = gDate(sel); t.innerHTML = `<b>${sel === todayRd ? "Today" : WD[dow(sel)]}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
   const first = rdOf(cy, cm, 1), last = rdOf(cy, cm + 1, 1) - 1, a = heb(first), b = heb(last);
@@ -605,10 +918,10 @@ function drawList() {
 }
 
 function render() {
-  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["sm", "vSM"], ["set", "vSet"]]) $(id).hidden = S.view !== v;
+  for (const [v, id] of [["today", "vToday"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["set", "vSet"]]) $(id).hidden = S.view !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
   document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("prev").disabled = $("next").disabled = S.view === "set";
+  $("prev").disabled = $("next").disabled = S.view === "set" || S.view === "sid";
   $("prev").setAttribute("aria-label", S.view === "today" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
   $("next").setAttribute("aria-label", S.view === "today" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
@@ -617,6 +930,7 @@ function render() {
   if (S.view === "month") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "list") drawList();
   if (S.view === "sm") drawSM();
+  if (S.view === "sid") drawSiddur();
 }
 const setMonthFrom = rd => { const g = gDate(rd); cy = g.y; cm = g.m; };
 function move(k) {
@@ -638,6 +952,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   if (b.dataset.v === "today" && S.view === "today") sel = todayRd;
   if (b.dataset.v === "today") setMonthFrom(sel);
   if (b.dataset.v === "sm" && S.view === "sm") { smWeek = 0; smOpen = null; }
+  if (b.dataset.v === "sid" && S.view === "sid") sidOpen = null;
   S.view = b.dataset.v; save(); render(); scrollTo(0, 0);
 });
 $("grid").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); $("dayCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
