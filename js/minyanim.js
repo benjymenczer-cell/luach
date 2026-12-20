@@ -199,7 +199,11 @@ async function fillDav(rd) {
   try { const before = davCached()?.at; await davLoad(); if ($("davTimes") && davCached()?.at !== before) $("davTimes").innerHTML = davHTML(rd); }
   catch (e) { if (!davCached() && $("davTimes")) $("davTimes").innerHTML = `<div class="sec dvh">Minyanim · Golders Green</div><p class="gd">Couldn't get the minyan list just now.</p>`; }
 }
-setInterval(() => { const b = $("davTimes"); if (b && S.view === "min" && sel === todayRd && !document.hidden) b.innerHTML = davHTML(sel); }, 60000);
+// keep today's countdown current: redraw just after each minute turns, and straight away when the app comes back to the front
+const davTick = () => { const b = $("davTimes"); if (b && S.view === "min" && sel === todayRd && !document.hidden) b.innerHTML = davHTML(sel); };
+const davEveryMinute = () => setTimeout(() => { davTick(); davEveryMinute(); }, 60000 - Date.now() % 60000 + 250);
+davEveryMinute();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) davTick(); });
 function davWeek() {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
   IYCUR = { dav: 1 };
