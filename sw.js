@@ -1,10 +1,10 @@
 // Offline cache for the Luach app. Bump VERSION when files change.
-const VERSION = "luach-v19";
+const VERSION = "luach-v20";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== "luach-data").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   // network first for the page so updates arrive; cache first for everything else (icons, fonts)
   const page = e.request.mode === "navigate";
   e.respondWith(page
