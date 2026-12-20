@@ -227,21 +227,50 @@ a.tb{text-decoration:none;color:inherit}
 .toc li{margin:2px 0}.toc small{color:var(--mute)}
 .toc .lk{border:0;background:none;color:var(--acc);text-align:left;padding:6px 0;cursor:pointer;font:inherit}
 .toc details summary{padding:4px 0}
-.sidb{direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","Frank Ruhl Libre",serif;line-height:1.85}
-.sidb p{margin:0 0 .55em}
-.sidb .sh{font:700 1.05em/1.4 "Frank Ruhl Libre",serif;color:var(--acc);margin:1.1em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:4px}
-.sidb small{font-size:.62em;color:var(--mute);font-family:Inter,sans-serif}
-.sidb .lab{color:var(--acc);font-weight:600}
-.sidb .ins{border-right:3px solid var(--acc);padding-right:10px;margin:0 0 .55em}
-.sidb details.off{margin:.3em 0 .6em;font-size:.75em}
-.sidb details.off>summary{direction:ltr;text-align:left;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;background:var(--soft);border-radius:8px;padding:6px 10px;list-style:none}
+@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Frank Sofer";src:url(fonts/FrankSofer-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Hadassah";src:url(fonts/Hadassah-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Mekorot Rashi";src:url(fonts/MekorotRashi.ttf) format("truetype");font-display:swap}
+:root{--paper:light-dark(#fbf7ee,#1a1915);--pink:light-dark(#22201b,#ebe6da);--prule:light-dark(#b9ad93,#5d564a);--pacc:light-dark(#7a2e1f,#e0a48f)}
+.sidFrame{background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 0 0 1px var(--prule);position:relative}
+.sidFrame::before{content:"";position:absolute;inset:5px;border:1px solid var(--prule);border-radius:3px;pointer-events:none;opacity:.55;z-index:1}
+.sidFrame.pg{overflow:hidden;direction:rtl}
+.sidb{direction:rtl;text-align:justify;text-align-last:right;font-family:"Frank Sofer","Taamey Frank","Noto Serif Hebrew",serif;line-height:1.62;color:var(--pink);padding:22px 22px 26px;font-feature-settings:"kern" 1}
+.sidFrame.pg .sidb{padding:20px 22px;column-fill:auto;overflow:visible}
+.sidb p{margin:0 0 .45em;orphans:2;widows:2}
+.sidb p>b:first-child{font-weight:700;font-size:1.2em;line-height:1}
+.sidb b{font-weight:700}
+.sidb .hd{font:700 1.75em/1.2 "Hadassah","Frank Sofer",serif;text-align:center;text-align-last:center;color:var(--pink);margin:.2em 0 0}
+.sidb .orn{text-align:center;text-align-last:center;color:var(--pacc);font-size:.9em;margin:.05em 0 .5em;letter-spacing:.3em;break-after:avoid}
+.sidb .sh{display:flex;align-items:center;gap:.5em;font:700 1.06em/1.35 "Hadassah","Frank Sofer",serif;color:var(--pacc);margin:1em 0 .35em;text-align:center;text-align-last:center;border:0;padding:0;break-after:avoid;break-inside:avoid}
+.sidb .sh::before,.sidb .sh::after{content:"";flex:1;border-top:1px solid var(--prule)}
+.sidb h4.sh,.sidb h5.sh{font-size:.92em;color:var(--pink)}
+.sidb h4.sh::before,.sidb h4.sh::after,.sidb h5.sh::before,.sidb h5.sh::after{border-top-style:dotted}
+.sidb small{font-family:"Mekorot Rashi","Noto Rashi Hebrew",serif;font-size:.66em;color:light-dark(#6b5f4a,#b5aa95)}
+.sidb .lab{color:var(--pacc);font-weight:400}
+.sidb .ins{border-right:2px solid var(--pacc);padding-right:10px;margin:0 0 .5em}
+.sidb details.off{margin:.3em 0 .6em;font-size:.75em;break-inside:avoid}
+.sidb details.off>summary{direction:ltr;text-align:left;text-align-last:left;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;background:light-dark(#f1ebdd,#25231e);border-radius:8px;padding:6px 10px;list-style:none}
 .sidb details.off[open]{opacity:.65}
 .sidb .offi{display:none}
-.sidb .note2{font-size:.7em;color:var(--mute)}
-.sidb .today-line{background:var(--yt);border-radius:8px;padding:4px 8px}
+.sidb .note2{font-family:"Mekorot Rashi","Noto Rashi Hebrew",serif;font-size:.68em;color:light-dark(#6b5f4a,#b5aa95);text-align-last:right}
+.sidb .today-line{background:light-dark(#f3e6c4,#3a3322);border-radius:6px;padding:2px 8px}
 .sidb .dim{opacity:.45;font-size:.8em}
-.sidb .vn{font:600 .55em Inter,sans-serif;color:var(--acc);vertical-align:super;margin-inline:2px 4px}
-.sidb .evs span{font:500 13px Inter,sans-serif}
+.sidb .vn{font:700 .6em "Hadassah",serif;color:var(--pacc);vertical-align:super;margin-inline:2px 4px}
+.sidb .evs{justify-content:center;margin:0 0 .8em}
+.sidb .evs span{font:500 13px Inter,sans-serif;background:var(--bg)}
+.sidRun{position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:4;display:flex;justify-content:space-between;gap:10px;direction:rtl;background:var(--bg);padding:6px 4px;margin:-6px 0 6px;font:15px/1.3 "Hadassah","Frank Sofer",serif;color:var(--mute);border-bottom:1px solid var(--line)}
+.sidRun b{color:var(--pacc);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidRun span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidFoot{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:6px;font:500 13px Inter,sans-serif;color:var(--mute)}
+.sidFoot span{direction:rtl}
+.sidFoot .ib[disabled]{visibility:visible;opacity:.25}
+.sidTocBox{border:1px solid var(--line);border-radius:12px;padding:6px;margin:0 0 10px;max-height:55vh;overflow:auto;direction:rtl;background:var(--bg)}
+.sidTocBox .lk{display:block;width:100%;text-align:right;border:0;background:none;padding:9px 10px;font:700 18px "Hadassah","Frank Sofer",serif;color:var(--ink);border-radius:8px;cursor:pointer}
+.sidTocBox .lk.sub{font:400 17px "Frank Sofer",serif;padding-right:26px;color:var(--mute)}
+.sidTocBox .lk:hover{background:var(--soft)}
+.rtools.sr{flex-wrap:nowrap;gap:6px;margin-bottom:10px}.rtools.sr .tg2{display:flex;gap:6px;flex-wrap:nowrap}.rtools.sr .chip{min-height:36px;padding:0 10px;font-size:15px;white-space:nowrap}
+.sidNoteT{display:block;margin:4px 6px 8px;font:14px Inter,sans-serif;color:var(--mute);direction:ltr;text-align:left}
 .tb.now{border-color:var(--acc);background:var(--yt)}.tb .nowt{color:var(--acc);font-weight:600;font-size:13px}
 .tik{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;gap:0 14px;direction:rtl;width:100%}
 @font-face{font-family:"Stam Ashkenaz";src:url(fonts/StamAshkenazCLM.ttf) format("truetype");font-display:swap}
@@ -913,8 +942,15 @@ async function drawSiddur() {
 function svcFor(path) { const p = path.join(" ").toLowerCase(); return /maariv|kabbalat|evening|havdal|chanukah|bedtime|shema al|levan|motzaei/.test(p) ? "night" : /mincha|third meal/.test(p) ? "mincha" : "shacharis"; }
 async function drawSidRead() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
+  const pages = S.sidPages !== false;
+  host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ תוכן</button><button class="chip" id="sidMode">${pages ? "Scroll" : "Pages"}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
+    <div class="sidRun" id="sidRun"></div><div id="sidTocWrap" class="sidTocBox" hidden><label class="sidNoteT"><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Show instructions</label><div id="sidTocBox"></div></div>
+    <div id="sidFrame" class="sidFrame${pages ? " pg" : ""}"><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div></div>
+    <div class="sidFoot" id="sidFoot"${pages ? "" : " hidden"}><button class="ib" id="pgNext" aria-label="Next page">‹</button><span id="pgNum"></span><button class="ib" id="pgPrev" aria-label="Previous page">›</button></div>`;
+  await sidFill(); sidLayout();
+}
+async function sidFill() {
   const o = sidOpen;
-  host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><label><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Instructions</label><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div>`;
   try {
     if (o.book) {
       const bk = await getJSON(o.book);
@@ -931,7 +967,7 @@ async function drawSidRead() {
       for (let k = a; k <= b; k++) {
         let vs = ps[k - 1], from = 1;
         if (k === 119 && o.half) { from = o.half === 1 ? 1 : 97; vs = vs.slice(from - 1, o.half === 1 ? 96 : 176); }
-        out.push(`<h3 class="sh">${gem(k).replace(/[׳״]/g, "")} · תהלים ${gem(k)}</h3><p>${vs.map((v, i) => `<span class="vn">${gem(from + i).replace(/[׳״]/g, "")}</span>${esc(tamim(v))}`).join(" ")}</p>`);
+        out.push(`<h3 class="sh">מזמור ${gem(k)}</h3><p>${vs.map((v, i) => `<span class="vn">${gem(from + i).replace(/[׳״]/g, "")}</span>${esc(tamim(v))}`).join(" ")}</p>`);
       }
       $("sidBody").innerHTML = `<p class="hd he">${esc(o.label)}</p>` + out.join("") + (o.pick ? "" : "");
       return;
@@ -942,6 +978,60 @@ async function drawSidRead() {
     $("sidBody").innerHTML = `<p class="hd he">${esc(n.t)}</p>${o.notes || /Amid/.test(o.path.join(" ")) ? `<div class="evs" style="direction:ltr">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}` + renderNode(n, c, o.path.slice(0, -1), 0, o.nus);
   } catch (e) { $("sidBody").textContent = "Could not load the text. Open it once with a connection; after that it works offline."; }
 }
+
+// ---- printed-siddur reader: pages turned like a sefer (right to left), running head, contents ----
+let PG = { k: 0, n: 1, w: 0 };
+function sidHeads() { return [...$("sidBody").querySelectorAll("h3.sh,h4.sh")]; }
+function sidLayout() {
+  const fr = $("sidFrame"), b = $("sidBody"); if (!fr || !b) return;
+  // a fleuron after each section's title line, the first word of each paragraph set large
+  b.querySelectorAll("p.hd").forEach(h => { if (!h.nextElementSibling?.classList.contains("orn")) h.insertAdjacentHTML("afterend", '<div class="orn" aria-hidden="true">❦</div>'); });
+  if (fr.classList.contains("pg")) {
+    const tabs = document.querySelector(".tabs")?.offsetHeight || 64, foot = $("sidFoot").offsetHeight || 44;
+    scrollTo(0, 0); const top = fr.getBoundingClientRect().top;
+    const h = Math.max(300, innerHeight - top - tabs - foot - 14);
+    fr.style.height = h + "px"; const w = fr.clientWidth; PG.w = w;
+    b.style.columnWidth = (w - 44) + "px"; b.style.columnGap = "44px"; b.style.height = h + "px";
+    requestAnimationFrame(() => { PG.n = Math.max(1, Math.round(b.scrollWidth / w)); PG.k = Math.min(PG.k, PG.n - 1); sidGo(PG.k, true); });
+  } else { fr.style.height = ""; b.style.columnWidth = b.style.columnGap = b.style.height = ""; sidRunHead(); }
+}
+function sidGo(k, now) {
+  const fr = $("sidFrame"); if (!fr) return; PG.k = Math.max(0, Math.min(PG.n - 1, k));
+  fr.scrollTo({ left: -PG.k * PG.w, behavior: now ? "auto" : "smooth" });
+  $("pgNum").textContent = `עמוד ${gem(PG.k + 1).replace(/[׳״]/g, "")} · ${PG.k + 1} / ${PG.n}`;
+  $("pgNext").disabled = PG.k >= PG.n - 1; $("pgPrev").disabled = PG.k <= 0;
+  setTimeout(sidRunHead, now ? 0 : 350);
+}
+function sidRunHead() { // the section the reader is in, as a printed running head
+  const fr = $("sidFrame"), run = $("sidRun"); if (!fr || !run) return;
+  const pg = fr.classList.contains("pg"), r = fr.getBoundingClientRect(), hs = sidHeads(); let cur = null;
+  for (const h of hs) { const q = h.getBoundingClientRect(); const seen = pg ? q.left > r.left - 2 && q.left < r.right : q.top < 140; if (pg ? (seen || q.left >= r.right) : seen) cur = h; if (pg && seen) break; }
+  const title = $("sidBody").querySelector("p.hd")?.textContent || "";
+  run.innerHTML = `<span>${esc(title)}</span>${cur ? `<b>${esc(cur.textContent)}</b>` : ""}`;
+}
+function sidPageOf(el) { const fr = $("sidFrame"), r = fr.getBoundingClientRect(), q = el.getBoundingClientRect(); return Math.max(0, Math.floor((r.right - q.right + PG.k * PG.w + 4) / PG.w)); }
+function sidToc() {
+  const wrap = $("sidTocWrap"), box = $("sidTocBox"); if (!wrap.hidden) { wrap.hidden = true; return; }
+  const hs = sidHeads();
+  box.innerHTML = hs.length ? hs.map((h, i) => `<button class="lk ${h.tagName === "H4" ? "sub" : ""}" data-h="${i}">${esc(h.textContent)}</button>`).join("") : `<p class="gd">One section only.</p>`;
+  wrap.hidden = false;
+}
+document.addEventListener("click", e => {
+  if (!$("sidFrame")) return;
+  const t = e.target.closest("button");
+  if (t?.id === "sidMode") { S.sidPages = !(S.sidPages !== false); save(); PG.k = 0; drawSidRead(); return; }
+  if (t?.id === "sidToc") { sidToc(); return; }
+  if (t?.dataset.h != null) { const h = sidHeads()[+t.dataset.h]; $("sidTocWrap").hidden = true; if ($("sidFrame").classList.contains("pg")) sidGo(sidPageOf(h), true); else { h.scrollIntoView({ block: "start" }); scrollBy(0, -130); } return; }
+  if (t?.id === "pgNext") return sidGo(PG.k + 1); if (t?.id === "pgPrev") return sidGo(PG.k - 1);
+  const fr = e.target.closest("#sidFrame.pg"); if (!fr || e.target.closest("summary,button,a,input,details[open]>*:not(summary)")) return;
+  const r = fr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+  if (x < 0.3) sidGo(PG.k + 1); else if (x > 0.7) sidGo(PG.k - 1); // left side turns forward, as in a sefer
+});
+document.addEventListener("touchstart", e => { const fr = e.target.closest?.("#sidFrame.pg"); if (fr && e.touches.length === 1) fr._t = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+document.addEventListener("touchend", e => { const fr = e.target.closest?.("#sidFrame.pg"); if (!fr || !fr._t) return; const dx = e.changedTouches[0].clientX - fr._t[0], dy = e.changedTouches[0].clientY - fr._t[1]; fr._t = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) sidGo(PG.k + (dx > 0 ? 1 : -1)); }, { passive: true });
+document.addEventListener("keydown", e => { if (!$("sidFrame")?.classList.contains("pg") || $("sidRead")?.hidden) return; if (e.key === "ArrowLeft" || e.key === " ") { e.preventDefault(); sidGo(PG.k + 1); } else if (e.key === "ArrowRight") sidGo(PG.k - 1); });
+addEventListener("scroll", () => { if ($("sidFrame") && !$("sidFrame").classList.contains("pg")) sidRunHead(); }, { passive: true });
+let sidRz; addEventListener("resize", () => { clearTimeout(sidRz); sidRz = setTimeout(() => { if ($("sidFrame") && !$("sidRead").hidden) sidLayout(); }, 200); });
 function tehPicker() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
   host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button></div><p class="hd he">תהלים</p><div class="kap">${Array.from({ length: 150 }, (_, i) => `<button class="chip" data-k="${i + 1}">${i + 1}</button>`).join("")}</div>`;
@@ -963,10 +1053,10 @@ $("vSid").addEventListener("click", e => {
       if (dom === 29 && mlen(h.m, h.y) === 29) sidOpen.range = [140, 150]; }
   }
   else if (t.dataset.k) { const k = +t.dataset.k; sidOpen = { teh: 1, range: [k, k], label: "תהלים " + gem(k) }; }
-  else if (t.id === "sidBack") { sidOpen = null; drawSiddur(); scrollTo(0, 0); return; }
-  else if (t.id === "fsP" || t.id === "fsM") { S.fs = Math.max(16, Math.min(34, (S.fs || 22) + (t.id === "fsP" ? 2 : -2))); save(); $("sidBody").style.fontSize = S.fs + "px"; return; }
+  else if (t.id === "sidBack") { sidOpen = null; PG.k = 0; drawSiddur(); scrollTo(0, 0); return; }
+  else if (t.id === "fsP" || t.id === "fsM") { S.fs = Math.max(16, Math.min(34, (S.fs || 22) + (t.id === "fsP" ? 2 : -2))); save(); $("sidBody").style.fontSize = S.fs + "px"; sidLayout(); return; }
   else return;
-  drawSidRead(); scrollTo(0, 0);
+  PG.k = 0; scrollTo(0, 0); drawSidRead();
 });
 $("vSid").addEventListener("change", e => { if (e.target.id === "sidNotes") { S.notes = e.target.checked; save(); drawSidRead(); } });
 
