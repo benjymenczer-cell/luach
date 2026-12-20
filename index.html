@@ -235,9 +235,9 @@ a.tb{text-decoration:none;color:inherit}
 :root{--paper:light-dark(#fbf7ee,#1a1915);--pink:light-dark(#22201b,#ebe6da);--prule:light-dark(#b9ad93,#5d564a);--pacc:light-dark(#7a2e1f,#e0a48f)}
 .sidFrame{background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 0 0 1px var(--prule);position:relative}
 .sidFrame::before{content:"";position:absolute;inset:5px;border:1px solid var(--prule);border-radius:3px;pointer-events:none;opacity:.55;z-index:1}
-.sidFrame.pg{overflow:hidden;direction:rtl}
+.sidFrame.pg{overflow:hidden;direction:ltr}
 .sidb{direction:rtl;text-align:justify;text-align-last:right;font-family:"Frank Sofer","Taamey Frank","Noto Serif Hebrew",serif;line-height:1.62;color:var(--pink);padding:22px 22px 26px;font-feature-settings:"kern" 1}
-.sidFrame.pg .sidb{padding:20px 22px;column-fill:auto;overflow:visible}
+.sidFrame.pg .sidb{padding:20px 22px;column-fill:auto;overflow:visible;direction:ltr;will-change:transform}.sidFrame.pg .sidb>*{direction:rtl}
 .sidb p{margin:0 0 .45em;orphans:2;widows:2}
 .sidb p>b:first-child{font-weight:700;font-size:1.2em;line-height:1}
 .sidb b{font-weight:700}
@@ -1036,12 +1036,18 @@ function sidLayout() {
     const h = Math.max(300, innerHeight - top - tabs - foot - 14);
     fr.style.height = h + "px"; const w = fr.clientWidth; PG.w = w;
     b.style.columnWidth = (w - 44) + "px"; b.style.columnGap = "44px"; b.style.height = h + "px";
-    requestAnimationFrame(() => { PG.n = Math.max(1, Math.round(b.scrollWidth / w)); PG.k = Math.min(PG.k, PG.n - 1); sidGo(PG.k, true); });
-  } else { fr.style.height = ""; b.style.columnWidth = b.style.columnGap = b.style.height = ""; sidRunHead(); }
+    if (!$("sidEnd")) b.insertAdjacentHTML("beforeend", '<i id="sidEnd" aria-hidden="true" style="display:block;height:1px"></i>');
+    b.style.transition = "none"; b.style.transform = "none";
+    requestAnimationFrame(() => { // pages = the column the last line falls in (works the same in Safari and Chrome)
+      PG.n = Math.max(1, Math.floor(($("sidEnd").getBoundingClientRect().left - b.getBoundingClientRect().left) / w) + 1);
+      PG.k = Math.min(PG.k, PG.n - 1); sidGo(PG.k, true);
+    });
+  } else { fr.style.height = ""; b.style.columnWidth = b.style.columnGap = b.style.height = b.style.transform = b.style.transition = ""; sidRunHead(); }
 }
 function sidGo(k, now) {
   const fr = $("sidFrame"); if (!fr) return; PG.k = Math.max(0, Math.min(PG.n - 1, k));
-  fr.scrollTo({ left: -PG.k * PG.w, behavior: now ? "auto" : "smooth" });
+  const b = $("sidBody"); // the columns run left to right inside the frame; turning a page slides them along
+  b.style.transition = now ? "none" : "transform .3s ease"; b.style.transform = `translateX(${-PG.k * PG.w}px)`;
   $("pgNum").textContent = `עמוד ${gem(PG.k + 1).replace(/[׳״]/g, "")} · ${PG.k + 1} / ${PG.n}`;
   $("pgNext").disabled = PG.k >= PG.n - 1; $("pgPrev").disabled = PG.k <= 0;
   setTimeout(sidRunHead, now ? 0 : 350);
@@ -1049,11 +1055,11 @@ function sidGo(k, now) {
 function sidRunHead() { // the section the reader is in, as a printed running head
   const fr = $("sidFrame"), run = $("sidRun"); if (!fr || !run) return;
   const pg = fr.classList.contains("pg"), r = fr.getBoundingClientRect(), hs = sidHeads(); let cur = null;
-  for (const h of hs) { const q = h.getBoundingClientRect(); const seen = pg ? q.left > r.left - 2 && q.left < r.right : q.top < 140; if (pg ? (seen || q.left >= r.right) : seen) cur = h; if (pg && seen) break; }
+  for (const h of hs) { const q = h.getBoundingClientRect(); if (pg ? q.left < r.right - 2 : q.top < 140) cur = h; else if (pg) break; }
   const title = $("sidBody").querySelector("p.hd")?.textContent || "";
   run.innerHTML = `<span>${esc(title)}</span>${cur ? `<b>${esc(cur.textContent)}</b>` : ""}`;
 }
-function sidPageOf(el) { const fr = $("sidFrame"), r = fr.getBoundingClientRect(), q = el.getBoundingClientRect(); return Math.max(0, Math.floor((r.right - q.right + PG.k * PG.w + 4) / PG.w)); }
+function sidPageOf(el) { const fr = $("sidFrame"), r = fr.getBoundingClientRect(), q = el.getBoundingClientRect(); return Math.max(0, Math.floor((q.left - r.left + PG.k * PG.w + 4) / PG.w)); }
 function sidToc() {
   const wrap = $("sidTocWrap"), box = $("sidTocBox"); if (!wrap.hidden) { wrap.hidden = true; return; }
   const hs = sidHeads();
