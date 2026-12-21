@@ -40,3 +40,26 @@ test("no zman matches the luach to the minute less often than before", () => {
     assert.ok(n >= EXACT[k], `${K.keys[k]}: ${n} of ${of} exact, was ${EXACT[k]}`);
   }
 });
+
+// The luach's year table of Shabbos and Yom Tov times, 5787 (tests/fixtures/kedassia-shabbos.json): 66 days from Rosh Hashanah to Rosh Hashanah
+const KS = require("./fixtures/kedassia-shabbos.json");
+const yearRows = [];
+for (const [d, v] of Object.entries(KS.days)) {
+  const [y, m, dd] = d.split("-").map(Number), r = app.rdOf(y, m - 1, dd), z = app.zmanimKed(r), erev = app.zmanimKed(r - 1);
+  const f = { sm: [z.shmaM, "f"], sg: [z.shmaG, "f"], smE: [z.shmaMm, "f"], tg: [z.tefG, "f"], ch: [z.chatzos, "r"], sk: [z.shkia, "f"], plagErev: [erev.plag, "r"] };
+  for (const k in f) if (v[k]) yearRows.push({ d, name: v.name, k, printed: v[k], app: hm(RND(...f[k])) });
+}
+const YNAME = { sm: "shema MGA", sg: "shema GRA", smE: "shema MGA (early)", tg: "tefillah GRA", ch: "chatzos", sk: "shkia", plagErev: "plag on erev Shabbos / Yom Tov" };
+
+test("a whole year of Shabbos and Yom Tov times is within 1 minute of the luach", () => {
+  const off = yearRows.filter(r => Math.abs(diff(r.app, r.printed)) > 1);
+  assert.deepStrictEqual(off.map(r => `${r.d} ${r.name} ${YNAME[r.k]}: luach ${r.printed}, app ${r.app}`), []);
+});
+
+const YEXACT = { sm: 52, sg: 52, smE: 52, tg: 58, ch: 61, sk: 56, plagErev: 53 };
+test("the year table matches to the minute no less often than before", () => {
+  for (const k in YEXACT) {
+    const n = yearRows.filter(r => r.k === k && r.app === r.printed).length, of = yearRows.filter(r => r.k === k).length;
+    assert.ok(n >= YEXACT[k], `${YNAME[k]}: ${n} of ${of} exact, was ${YEXACT[k]}`);
+  }
+});
