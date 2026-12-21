@@ -20,13 +20,13 @@ function learnHTML() {
   return `
   <div class="card"><div class="sec" style="margin-top:0">Daily learning · ${esc(engHeb(th))}</div>
     <div class="tl">
-      <a class="tb" href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener"><b>Daf Yomi</b><span>${esc(df.e)} ${df.daf} · <span class="he">${df.he} ${gem(df.daf)}</span></span></a>
-      <a class="tb" href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener"><b>Amud HaYomi</b><span>${esc(am.e)} ${am.daf}${am.side} · <span class="he">${am.he} ${gem(am.daf)}${am.side === "a" ? "." : ":"}</span></span></a>
+      <button class="tb" data-gem="daf"><b>Daf Yomi</b><span>${esc(df.e)} ${df.daf} · <span class="he">${df.he} ${gem(df.daf)}</span></span></button>
+      <button class="tb" data-gem="amud"><b>Amud HaYomi</b><span>${esc(am.e)} ${am.daf}${am.side} · <span class="he">${am.he} ${gem(am.daf)}${am.side === "a" ? "." : ":"}</span></span></button>
       <button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>Opens at ${am.daf}${am.side}</span></button>
       <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
       <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
       <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
-    </div><div id="myText"></div><p class="cred">Daf Yomi and Amud HaYomi open on Sefaria. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>`;
+    </div><div id="myText"></div><p class="cred">Daf Yomi and Amud HaYomi open in tzuras hadaf (the Vilna Shas, from HebrewBooks.org via Shas.org); swipe for the next amud, ⌕ for any daf. The text with translation: <a href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener">Daf Yomi on Sefaria</a>, <a href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener">Amud HaYomi on Sefaria</a>. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>`;
 }
 async function fillLearn() { try { const my = await mishnahYomis(todayRd); if ($("myLbl")) $("myLbl").innerHTML = my.length ? `${esc(my[0].e)} ${my[0].c}:${my[0].m}${my[1] ? "–" + (my[1].c !== my[0].c ? my[1].c + ":" : "") + my[1].m : ""}` : ""; } catch (e) { if ($("myLbl")) $("myLbl").textContent = "Needs a connection once"; } }
 function moreHTML() {

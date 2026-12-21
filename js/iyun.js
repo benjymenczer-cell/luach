@@ -37,12 +37,16 @@ function iyCat(a) {
 function iyunUrl(a) { const c = iyCat(a); return c ? c.u : "https://amudhayomi.com/"; }
 function iyunLink(a) { const c = iyCat(a); return c ? c.u + "#page=" + c.page : "https://amudhayomi.com/"; }
 const iyKey = a => a.tr + " " + a.daf + a.side;
+// the Gemara itself in tzuras hadaf: one amud of the Vilna Shas a PDF, from HebrewBooks.org via Shas.org's free service
+const GEM_API = "https://www.shas.org/daf-pdf/api/";
+const gemUrl = a => `${GEM_API}?masechta=${a.tr === "Kerisos" ? "kereisos" : a.tr.toLowerCase().replace(/ /g, "-")}&daf=${a.daf}&amud=${a.side}`;
+const pgKey = a => (a.g ? "g:" : "") + iyKey(a);
 function iyStep(a, dir) {
   const i = AMUDS.findIndex(x => x[0] === a.tr); if (i < 0) return null;
   let n = (a.daf - 2) * 2 + (a.side === "b" ? 1 : 0) + dir, k = i;
   if (n < 0) { k = (i + AMUDS.length - 1) % AMUDS.length; n = AMUDS[k][2] - 1; }
   else if (n >= AMUDS[i][2]) { k = (i + 1) % AMUDS.length; n = 0; }
-  return { tr: AMUDS[k][0], e: AMUDS[k][0], he: AMUDS[k][1], daf: 2 + (n >> 1), side: n & 1 ? "b" : "a" };
+  return { tr: AMUDS[k][0], e: AMUDS[k][0], he: AMUDS[k][1], daf: 2 + (n >> 1), side: n & 1 ? "b" : "a", g: a.g };
 }
 
 let PDFJS = null;
@@ -63,6 +67,7 @@ async function iyDoc(key, make) {
   try { return await IYDOCS.get(key); } catch (e) { IYDOCS.delete(key); throw e; }
 }
 async function iySource(a) {
+  if (a.g) return { key: "g:" + iyKey(a), pages: [1], open: async () => (await pdfjs()).getDocument({ url: gemUrl(a) }).promise };
   const k = iyKey(a);
   for (const v of await iyVols().catch(() => [])) {
     const i = v.entries.findIndex(x => x[0] + " " + x[1] + x[2] === k);
@@ -76,12 +81,12 @@ async function iySource(a) {
 // draw an amud's pages to JPEG pictures and keep them (about 0.3 MB a page)
 const IY_W = 1170, IY_VER = 2;
 async function iyPages(a, onPage) {
-  const k = iyKey(a), have = await iyTx("pages", "readonly", s => s.get(k)).catch(() => null);
+  const k = pgKey(a), have = await iyTx("pages", "readonly", s => s.get(k)).catch(() => null);
   if (have && have.imgs?.length && have.v === IY_VER) { have.imgs.forEach((b, i) => onPage && onPage(b, i, have.imgs.length)); return have.imgs; }
   const src = await iySource(a); if (!src) return null;
   const doc = await iyDoc(src.key, src.open), list = src.pages.filter(p => p <= doc.numPages), imgs = [];
   for (const p of list) {
-    const page = await doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: IY_W / vp0.width });
+    const page = await doc.getPage(p), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: (a.g ? 1600 : IY_W) / vp0.width }); // the daf is dense: sharper, for zooming in
     const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
     const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
     await page.render({ canvasContext: cx, viewport: vp }).promise; page.cleanup();
@@ -92,9 +97,9 @@ async function iyPages(a, onPage) {
   iyPrune();
   return imgs;
 }
-async function iyPrune() { // keep the 40 most recent amudim
+async function iyPrune() { // keep the 60 most recent amudim (Gemara and Iyun HaAmud together)
   try { const db = await iyDB(); const all = []; await new Promise(ok => { const t = db.transaction("pages", "readonly"); t.objectStore("pages").openCursor().onsuccess = e => { const c = e.target.result; if (c) { all.push([c.key, c.value.at || 0]); c.continue(); } else ok(); }; });
-    all.sort((x, y) => y[1] - x[1]); for (const [k] of all.slice(40)) await iyTx("pages", "readwrite", s => s.delete(k)); } catch (e) {}
+    all.sort((x, y) => y[1] - x[1]); for (const [k] of all.slice(60)) await iyTx("pages", "readwrite", s => s.delete(k)); } catch (e) {}
 }
 
 // ---- reader ----
@@ -103,7 +108,7 @@ async function iyGo(a) {
   IYCUR = a; const me = a;
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
   const he = a.he || (DAFS.find(d => d[0] === a.tr) || [])[1] || "";
-  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>${esc(a.tr)} ${a.daf}${a.side}</b><span class="he">${he} ${gem(a.daf)}${a.side === "a" ? "." : ":"}</span></div>
+  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>${a.g ? "" : "Iyun · "}${esc(a.tr)} ${a.daf}${a.side}</b><span class="he">${he} ${gem(a.daf)}${a.side === "a" ? "." : ":"}</span></div>
     <button class="ib" data-iy="g" aria-label="Go to another amud">⌕</button><button class="ib" data-iy="p" aria-label="Previous amud">‹</button><button class="ib" data-iy="n" aria-label="Next amud">›</button></div>
     <div class="iyGo" hidden>${iyPickHTML(a)}<div class="iyMore"></div></div><div class="iyPages"><p class="iyLoad">Loading ${esc(a.tr)} ${a.daf}${a.side}…</p></div>`;
   const box = ov.querySelector(".iyPages"); let shown = 0;
@@ -113,22 +118,25 @@ async function iyGo(a) {
       const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `${a.tr} ${a.daf}${a.side}, page ${i + 1} of ${n}`; im.onload = () => URL.revokeObjectURL(im.src); box.appendChild(im);
     });
     if (IYCUR !== me) return;
+    if (imgs && a.g && !box.querySelector(".gemCred")) box.insertAdjacentHTML("beforeend", GEM_CRED);
     if (!imgs) box.innerHTML = `<div class="iyMsg"><p>Dirshu hasn't published the Iyun HaAmud for <b>${esc(a.tr)} ${a.daf}${a.side}</b> yet.</p><p><button class="tb" data-iy="find"><b>Check Dirshu's newest kuntres</b><span>Looks for a volume published since this update</span></button></p></div>`;
     else { const nx = iyStep(a, 1); if (nx) iyPages(nx).catch(() => {}); } // next amud ready for turning
   } catch (e) {
     if (IYCUR === me) box.innerHTML = `<div class="iyMsg"><p>Couldn't load ${esc(a.tr)} ${a.daf}${a.side}${navigator.onLine ? "" : " (no connection, and it isn't saved on this phone yet)"}.</p><p><button class="tb" data-iy="r"><b>Try again</b></button></p></div>`;
   }
 }
+const GEM_CRED = `<p class="gemCred">Vilna Shas page from <a href="https://hebrewbooks.org/shas" target="_blank" rel="noopener">HebrewBooks.org</a> (Moznaim / הוצאת ח. וגשל), via <a href="https://www.shas.org/daf-pdf/api/api-documentation.html" target="_blank" rel="noopener">Shas.org</a>. Free for non-commercial use under HebrewBooks.org's licence terms.</p>`;
 function iyClose() { $("iyOv")?.remove(); IYCUR = null; }
 addEventListener("popstate", () => { if ($("iyOv")) iyClose(); });
 function iyPickHTML(a) {
-  const mas = AMUDS.map(x => x[0]).filter(m => IYUN_CAT.some(v => v[1] === m) || ldGet("luach-iycat", []).some(v => v[1] === m));
+  const mas = a.g ? AMUDS.map(x => x[0]) : AMUDS.map(x => x[0]).filter(m => IYUN_CAT.some(v => v[1] === m) || ldGet("luach-iycat", []).some(v => v[1] === m));
   if (!mas.includes(a.tr)) mas.push(a.tr);
-  return `<div class="iyPick"><select class="iyM" aria-label="Masechta">${mas.map(m => `<option ${m === a.tr ? "selected" : ""}>${esc(m)}</option>`).join("")}</select><input class="iyD" type="number" inputmode="numeric" min="2" max="176" value="${a.daf}" aria-label="Daf"><select class="iyS" aria-label="Amud"><option value="a" ${a.side === "a" ? "selected" : ""}>a .</option><option value="b" ${a.side === "b" ? "selected" : ""}>b :</option></select><button class="ib iyGoB" data-iygo="1">Open</button></div>`;
+  return `<div class="iyPick"${a.g ? ' data-g="1"' : ""}><select class="iyM" aria-label="Masechta">${mas.map(m => `<option ${m === a.tr ? "selected" : ""}>${esc(m)}</option>`).join("")}</select><input class="iyD" type="number" inputmode="numeric" min="2" max="176" value="${a.daf}" aria-label="Daf"><select class="iyS" aria-label="Amud"><option value="a" ${a.side === "a" ? "selected" : ""}>a .</option><option value="b" ${a.side === "b" ? "selected" : ""}>b :</option></select><button class="ib iyGoB" data-iygo="1">Open</button></div>`;
 }
-function iyPicked(box) { const q = c => box.querySelector(c).value, tr = q(".iyM"), d = DAFS.find(x => x[0] === tr); return { tr, e: tr, he: d ? d[1] : "", daf: Math.max(2, +q(".iyD") || 2), side: q(".iyS") }; }
+function iyPicked(box) { const q = c => box.querySelector(c).value, tr = q(".iyM"), d = DAFS.find(x => x[0] === tr); return { tr, e: tr, he: d ? d[1] : "", daf: Math.max(2, Math.min(+q(".iyD") || 2, d ? d[2] : 176)), side: q(".iyS"), g: !!box.dataset.g }; }
 async function iyMore(a) { // saved-for-offline volumes, shown under the picker
   const el = document.querySelector("#iyOv .iyMore"); if (!el) return;
+  if (a.g) { el.innerHTML = `<p class="gd iyNote">Any amud of Shas. Pages you open stay on the phone for offline use; today's Daf Yomi is fetched ahead.</p>`; return; }
   const vols = await iyVols().catch(() => []), src = await iySource(a), saved = src && src.key.startsWith("v:");
   el.innerHTML = `${src && !saved ? `<button class="tb iySave" data-iy="save"><b>Save ${esc(src.name)} on this phone</b><span>Whole volume for offline use · about ${src.f.includes("Vol-9") ? 20 : 40}–60 MB</span></button>` : ""}
     ${vols.map(v => `<div class="dr"><div><b>${esc(v.name)}</b><small>Saved on this phone</small></div><button class="ib x" data-iydel="${esc(v.id)}" aria-label="Remove ${esc(v.name)}">×</button></div>`).join("")}<p class="gd iyNote">Recent amudim stay on the phone automatically. Pages from Dirshu's free kuntres at amudhayomi.com.</p>`;
@@ -179,11 +187,16 @@ async function iyFindNew(a, say) {
   return false;
 }
 const iyunTap = () => iyGo(amudYomi(todayRd));
+// today's Daf Yomi (both amudim) or Amud HaYomi in tzuras hadaf
+const gemDaf = rd => { const d = dafYomi(rd); return { tr: d.tr, e: d.e, he: d.he, daf: d.daf, side: "a", g: 1 }; };
+const gemTap = k => iyGo(k === "amud" ? { ...amudYomi(todayRd), g: 1 } : gemDaf(todayRd));
 // fetch today's and tomorrow's amud quietly once the app has settled
-setTimeout(() => { if (navigator.onLine) { const a = amudYomi(todayRd); iyPages(a).then(() => iyPages(amudYomi(todayRd + 1))).catch(() => {}); } }, 4000);
+setTimeout(() => { if (navigator.onLine) { const a = amudYomi(todayRd), g = gemDaf(todayRd);
+  iyPages(a).then(() => iyPages(amudYomi(todayRd + 1))).then(() => iyPages(g)).then(() => iyPages({ ...g, side: "b" })).catch(() => {}); } }, 4000);
 document.addEventListener("click", async e => {
   const t = e.target;
   if (t.closest("[data-iyun]")) { e.preventDefault(); return iyunTap(); }
+  const gm = t.closest("[data-gem]"); if (gm) { e.preventDefault(); return gemTap(gm.dataset.gem); }
   const g = t.closest("[data-iygo]"); if (g) { e.preventDefault(); return iyGo(iyPicked(g.closest(".iyPick"))); }
   const d = t.closest("[data-iydel]"); if (d) { await iyDel(d.dataset.iydel); return IYCUR && iyMore(IYCUR); }
   const b = t.closest("#iyOv [data-iy]"); if (!b || !IYCUR) return; const k = b.dataset.iy;

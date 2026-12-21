@@ -195,6 +195,34 @@ function todayList() {
   }
   return L;
 }
+// more tefillos and brachos (from the Sefard siddur and other Sefaria texts, the same in every nusach unless a path is given per nusach)
+function EXTRA(nus, c) {
+  const h = c.h, m = h.m, d = h.d, w = c.w, A = nus === "a", tmr = events(c.rd + 1), ytTmr = tmr.kind === "yt" && events(c.rd).kind !== "yt";
+  const S = (label, he, path, now) => ({ label, he, path, nus: "s", now: !!now });
+  return [
+    S("Shabbos candle lighting", "הדלקת נרות שבת", ["Shabbat Candle Lighting"], w === 5),
+    S("Eruv Tavshilin", "עירוב תבשילין", ["Eruv Tavshilin"], ytTmr),
+    { label: "Sefiras HaOmer", he: "ספירת העומר", path: ["Weekday", "Maariv", "Sefirat HaOmer"], nus: "a", now: c.om >= 1 && c.om <= 49 },
+    S("Bedikas chametz", "בדיקת חמץ", ["Nissan", "Search for Hametz"], m === 1 && (d === 13 || d === 14)),
+    S("Biur chametz", "ביעור חמץ", ["Nissan", "Burning Hametz"], m === 1 && d === 14),
+    S("Birkas HaIlanos", "ברכת האילנות", ["Blessings", "Blossoming Fruit Tree"], m === 1),
+    S("Parshas HaMan", "פרשת המן", ["Various Prayers & Segulot", "Parashat Haman Reading for Tuesday Beshalach"], w === 2 && parsha(c.rd + 4) === "Beshalach"),
+    S("Tefillas HaShlah", "תפילת השל״ה", ["Various Prayers & Segulot", "Prayer of the Shelah"], m === 2 && d >= 28),
+    S("Tefillah for parnassah", "תפילה על הפרנסה", ["Various Prayers & Segulot", "Prayer for Livelihood"]),
+    S("Igeres HaRamban", "אגרת הרמב״ן", ["Various Prayers & Segulot", "Letter of Ramban"]),
+    S("Shesh Zechiros and Ani Maamin", "שש זכירות · י״ג עיקרים", ["Additional Prayers "]),
+    { label: "Pirkei Avos", he: "פרקי אבות", book: "x/avos.json", para: 1, now: w === 6 && ((m === 1 && d >= 22) || (m >= 2 && m <= 6)) },
+    { label: "Shir HaShirim", he: "שיר השירים", book: "x/shir.json", now: w === 5 || (m === 1 && d >= 15 && d <= 22) },
+    { label: "Perek Shirah", he: "פרק שירה", book: "x/perek.json", para: 1 },
+    S("Kiddush for Shabbos day", "קידושא רבא", ["Shabbat Day Meal", "Shabbat Day Kiddush"], w === 6),
+    S("Mezuzah", "ברכת המזוזה", ["Blessings", "Mezuzah"]),
+    S("Tevilas keilim", "טבילת כלים", ["Blessings", "Immersing Utensils"]),
+    S("Hafrashas challah", "הפרשת חלה", ["Blessings", "Separating Challah"]),
+    S("Bris milah", "ברית מילה", ["Various Blessings", "Circumcision"]),
+    S("Pidyon haben", "פדיון הבן", ["Various Blessings", "Redeeming Firstborn"]),
+    S("Sheva brachos", "שבע ברכות", ["Various Blessings", "Sheva Berachot"])
+  ].sort((x, y) => y.now - x.now); // what's in season first
+}
 const EVERY = nus => nus === "a" ? [
   ["Bentching", ["Berachot", "Birkat HaMazon"], "ברכת המזון"], ["Brachos", ["Berachot", "Birkat Hanehenin"], "ברכות הנהנין"], ["Asher Yatzar", ["Weekday", "Shacharit", "Preparatory Prayers", "Asher Yatzar"], "אשר יצר"],
   ["Tefillas haderech", ["Berachot", "Tefillat HaDerech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
@@ -240,6 +268,8 @@ async function drawSiddur() {
       <div class="tl">${SEASONAL(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-x="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span>${x.now ? '<span class="nowt">In season</span>' : ""}</button>`).join("")}</div></div>
     <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Every day</div>
       <div class="tl">${EVERY(nus).map((x, i) => `<button class="tb" data-e="${i}"><b>${esc(x[0])}</b><span class="he">${x[2]}</span></button>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">More tefillos and brachos</div>
+      <div class="tl">${EXTRA(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-m="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span>${x.now ? '<span class="nowt">Today</span>' : ""}</button>`).join("")}</div></div>
     <details class="card toc" style="margin-top:14px"><summary>Full contents of the siddur</summary><div id="toc">Loading…</div></details>
     <p class="cred">Siddur text: Torat Emet and the Metsudah siddur (1981), via Sefaria. Tehillim: tanach.us (public domain). The day's changes are worked out by the app; check with your Rav on any doubt.</p>`;
   host.querySelector(".toc").addEventListener("toggle", async e => {
@@ -264,7 +294,8 @@ async function sidFill() {
   try {
     if (o.book) {
       const bk = await getJSON(o.book);
-      $("sidBody").innerHTML = `<p class="hd he">${esc(o.label)}</p>` + bk.map((ch, i) => `<h3 class="sh">פרק ${gem(i + 1)}</h3><p>${ch.map((v, j) => `<span class="vn">${gem(j + 1).replace(/[׳״]/g, "")}</span>${esc(tamim(v))}`).join(" ")}</p>`).join("");
+      const vn = j => `<span class="vn">${gem(j + 1).replace(/[׳״]/g, "")}</span>`; // a book of verses runs on; mishnayos and Perek Shirah get a line each
+      $("sidBody").innerHTML = `<p class="hd he">${esc(o.label)}</p>` + bk.map((ch, i) => `<h3 class="sh">פרק ${gem(i + 1)}</h3>` + (o.para ? ch.map((v, j) => `<p>${vn(j)}${esc(tamim(v))}</p>`).join("") : `<p>${ch.map((v, j) => vn(j) + esc(tamim(v))).join(" ")}</p>`)).join("");
       return;
     }
     if (o.file) {
@@ -370,6 +401,7 @@ $("vSid").addEventListener("click", e => {
   if (t.dataset.n) { S.nusach = t.dataset.n; save(); drawSiddur(); return; }
   if (t.dataset.i != null) { const x = todayList()[+t.dataset.i]; sidOpen = { nus, path: x.path, svc: x.svc, label: x.label, notes: 1 }; }
   else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
+  else if (t.dataset.m != null) { const x = EXTRA(nus, sidCtx("shacharis"))[+t.dataset.m]; sidOpen = x.path ? { nus: x.nus || nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, para: x.para, label: x.he, svc: "night" }; }
   else if (t.dataset.x != null) { const x = SEASONAL(nus, sidCtx("shacharis"))[+t.dataset.x]; sidOpen = x.path ? { nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, file: x.file, label: x.he, svc: "night" }; }
   else if (t.dataset.p) { const p = JSON.parse(t.dataset.p); sidOpen = { nus, path: p, svc: svcFor(p), label: p[p.length - 1] }; }
   else if (t.dataset.t) {
