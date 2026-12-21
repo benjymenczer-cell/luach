@@ -303,6 +303,19 @@ async function sidFill() {
       $("sidBody").innerHTML = renderNode(n, c, [], 0, o.nus).replace(/^/, `<p class="hd he">${esc(n.t)}</p>`);
       return;
     }
+    if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha
+      const [s1, f1] = dhRef(o.hal.b), [s2, f2] = o.hal.e ? dhRef(o.hal.e, 1) : [s1, f1 || Infinity], out = [`<p class="hd he">${esc(o.label)}</p>`];
+      for (let si = s1; si <= s2; si++) {
+        const d = await getJSON(`h/${si}.json`), from = si === s1 ? Math.max(f1, 1) : 1, to = si === s2 ? Math.min(f2, d.s.length) : d.s.length;
+        out.push(`<h3 class="sh">סימן ${gem(si)}</h3>`);
+        for (let k = from; k <= to; k++) {
+          out.push(`<h4 class="sh2">סעיף ${gem(k)}</h4><p class="sa">${d.s[k - 1]}</p>`);
+          if (d.m[k - 1]?.length) out.push(`<div class="mbr"><div class="mbt">משנה ברורה</div>${d.m[k - 1].map(c => `<p>${c}</p>`).join("")}</div>`);
+          if (d.b[k - 1]?.length) out.push(`<details class="bhl"><summary>ביאור הלכה</summary>${d.b[k - 1].map(c => `<p>${c}</p>`).join("")}</details>`);
+        }
+      }
+      $("sidBody").innerHTML = out.join(""); return;
+    }
     if (o.teh) {
       const ps = await teh(), [a, b] = o.range, out = [];
       for (let k = a; k <= b; k++) {

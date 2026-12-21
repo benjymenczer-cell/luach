@@ -236,3 +236,6 @@ a.tb{text-decoration:none;color:inherit}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--acc)}
 .gemCred{font-size:11px;color:var(--mute);text-align:center;padding:8px 14px 18px;margin:0}.gemCred a{color:inherit}
+.sidb .sa{margin:.2em 0 .4em}.sidb .sa small{font-family:"Mekorot Rashi","Frank Ruhl Libre",serif;font-size:.86em}.sidb h4.sh2{font:700 .8em "Frank Sofer",serif;margin:1em 0 .2em;color:var(--pacc,#8a5a2b)}
+.sidb .mbr{font-family:"Mekorot Rashi","Frank Ruhl Libre",serif;font-size:.8em;line-height:1.55;border-right:3px solid var(--prule,#d9c9b0);padding-right:.6em;margin:.3em 0 .8em}.sidb .mbr p{margin:.25em 0}.sidb .mbt{font:700 .85em "Frank Sofer",serif;color:var(--mute)}
+.sidb details.bhl{font-family:"Mekorot Rashi","Frank Ruhl Libre",serif;font-size:.78em;margin:-.4em 0 .8em}.sidb details.bhl summary{font:700 .9em "Frank Sofer",serif;color:var(--mute);cursor:pointer}

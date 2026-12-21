@@ -51,3 +51,20 @@ test("Daf Yomi matches Hebcal", () => {
 test("Amud HaYomi matches Dirshu's luach", () => {
   for (const [d, t] of DIR.amudYomi) { const x = app.amudYomi(rd(d)); assert.strictEqual(`${x.e} ${x.daf}${x.side}`, t, d); }
 });
+
+test("Dirshu Daf HaYomi B'Halacha matches Hebcal's own code (56 days across the cycle)", () => {
+  const T = require("../x/dirshu-halacha.json"), H = require("./fixtures/dirshu-halacha-hebcal.json");
+  for (const [d, want] of H) {
+    const got = app.dafHalacha(rd(d), T);
+    assert.deepStrictEqual(got && JSON.parse(JSON.stringify(got)), want && JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(want).filter(([, v]) => v !== undefined)))), d);
+  }
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(app.dafHalacha(rd("2026-12-21"), T))), { b: "451:23", e: "451:24", review: false, daf: 44, side: "a" });
+});
+
+test("every day of the Halacha Yomis schedule has its text", () => {
+  const fs = require("fs"), path = require("path"), T = require("../x/dirshu-halacha.json");
+  for (const r of T.readings) for (const part of r.split("-")) {
+    const [s, f] = part.split(":").map(Number), d = JSON.parse(fs.readFileSync(path.join(__dirname, "../h", s + ".json"), "utf8"));
+    assert.ok(!f || f <= d.s.length, `${r}: siman ${s} has ${d.s.length} se'ifim`);
+  }
+});

@@ -50,3 +50,33 @@ function amudYomi(rd) {
     n -= cnt;
   }
 }
+
+// ---- Dirshu Daf HaYomi B'Halacha: one amud of Mishnah Berurah each Sunday to Thursday, chazarah on Friday and Shabbos ----
+// The schedule is a table typed up from Dirshu's luach (by Hebcal, @hebcal/learning, BSD-2-Clause), not a formula: x/dirshu-halacha.json.
+// It runs out at the end of the typed-up luach (31 Aug 2027 for now); after that dafHalacha() gives null.
+let DH = null;
+const dhLoad = () => DH || (DH = getJSON("x/dirshu-halacha.json"));
+const DH_START = rdOf(2022, 1, 20); // Sunday 20 Feb 2022, the third cycle's first day
+function dafHalacha(rd, T) { // T: the loaded table
+  const wk0 = DH_START - dow(DH_START), ord = r => { const n = r - wk0, w = Math.floor(n / 7); return w * 5 + (n - w * 7); }, R = T.readings;
+  const split = s => { const i = s.indexOf("-"); return i < 0 ? [s, undefined] : [s.slice(0, i), s.slice(i + 1)]; };
+  if (rd < DH_START) return null;
+  const w = dow(rd);
+  if (w < 5) {
+    const i = ord(rd); if (i >= R.length) return null;
+    const [b, e] = split(R[i]); let am = {};
+    if (i >= T.amud.from) { let v0 = T.amud.volumes[0]; for (const v of T.amud.volumes) { if (v > i) break; v0 = v; }
+      let n = i - v0; for (const [at, c] of Object.entries(T.amud.extra)) if (+at >= v0 && +at < i) n += c; am = { daf: 2 + Math.floor(n / 2), side: n % 2 ? "b" : "a" }; }
+    return { b, e, review: false, ...am };
+  }
+  const f = ord(rd - w), l = f + 4; if (l >= R.length) return null;
+  const [b] = split(R[f]), [lb, le] = split(R[l]), e = le ?? lb;
+  return { b, e: e === b ? undefined : e, review: true };
+}
+// "451:23" -> [451, 23]; a whole siman ("393") -> [393, 0] at the start, [393, Infinity] at the end
+const dhRef = (s, end) => { const [a, b] = s.split(":"); return [+a, b ? +b : end ? Infinity : 0]; };
+const dhLabel = x => { const [s1, f1] = dhRef(x.b), [s2, f2] = x.e ? dhRef(x.e, 1) : [s1, f1]; const p = (s, f) => f && f !== Infinity ? `${s}:${f}` : `${s}`; return `${p(s1, f1)}${x.e ? "–" + (s2 === s1 && f2 !== Infinity ? f2 : p(s2, f2)) : ""}`; };
+// in Hebrew for the reader's heading: סימן תנ״א, סעיפים כ״ג–כ״ד
+const dhHe = x => { const [s1, f1] = dhRef(x.b), [s2, f2] = x.e ? dhRef(x.e, 1) : [s1, f1], sf = f => f && f !== Infinity ? gem(f) : "";
+  if (s1 === s2) return `סימן ${gem(s1)}${f1 ? (x.e && f2 !== f1 ? `, סעיפים ${sf(f1)}–${f2 === Infinity ? "סוף" : sf(f2)}` : `, סעיף ${sf(f1)}`) : ""}`;
+  return `סימן ${gem(s1)}${f1 ? " סעיף " + sf(f1) : ""} – סימן ${gem(s2)}${f2 && f2 !== Infinity ? " סעיף " + sf(f2) : ""}`; };
