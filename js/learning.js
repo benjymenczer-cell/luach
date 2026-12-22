@@ -122,6 +122,22 @@ function ccshRaw(kind, ref, book) {
   }
   return out;
 }
+// the whole sefer as sections to open: [{g: [en, he], items: [{t: [en, he], ref}]}]
+function ccshToc(kind, book) {
+  if (kind === "cc") {
+    const intro = ["Hakdamah", "Psichah", "Lavin", "Asin", "Arurin"].map(k => ({ t: CC_NAME[k], ref: `${k}|1|999` }));
+    const pr = (k, he) => Object.keys(book[CC_NODE[k][0]] || {}).map((x, i) => ({ t: [`Principle ${i + 1}`, `כלל ${gem(i + 1)}`], ref: `${k}|${i + 1}.0|${i + 1}.999` }));
+    return [{ g: ["Preface and introduction", "הקדמה ופתיחה"], items: intro }, { g: CC_NAME.HilchosLH, items: pr("HilchosLH") }, { g: CC_NAME.HilchosRechilus, items: pr("HilchosRechilus") },
+      { g: CC_NAME.Tziyurim, items: Object.keys(book.Illustrations || {}).map((x, i) => ({ t: [`Illustration ${i + 1}`, `ציור ${gem(i + 1)}`], ref: `Tziyurim|${i + 1}|${i + 1}` })) }];
+  }
+  const ch = (bk, k) => (book[bk === "1" ? "Book I" : "Book II"]?.[SH_NODE[k]] || []).map((x, i) => ({ t: [`Chapter ${i + 1}`, `פרק ${gem(i + 1)}`], ref: `${bk}|${k}|${i + 1}.1|${i + 1}.999` }));
+  return [{ g: ["Book I · Introduction", "חלק א · הקדמה"], items: [{ t: SH_NAME.Hakdamah, ref: "1|Hakdamah|1|999" }] },
+    ...["Shar Hazechira", "Shar Hatvuna", "Shar Hatorah", "Chasimas Hasefer"].map(k => ({ g: ["Book I · " + SH_NAME[k][0], "חלק א · " + SH_NAME[k][1]], items: ch("1", k) })),
+    { g: ["Book II", "חלק ב"], items: ch("2", "x") }, { g: ["Book II · " + SH_NAME["Chasimas Hasefer"][0], "חלק ב · " + SH_NAME["Chasimas Hasefer"][1]], items: ch("2", "Chasimas Hasefer") }];
+}
+// Orach Chaim by hilchos, for the Mishnah Berurah's whole-sefer contents: [start siman, name]
+const OC_HIL = [[1, "הנהגת אדם בבוקר"], [8, "ציצית"], [25, "תפילין"], [46, "ברכות השחר"], [51, "פסוקי דזמרה"], [58, "קריאת שמע"], [89, "תפילה"], [127, "נשיאת כפים"], [131, "נפילת אפים"], [135, "קריאת התורה"], [150, "בית הכנסת"], [155, "נטילת ידים"], [167, "בציעת הפת וסעודה"], [182, "ברכת המזון"], [202, "ברכות הפירות"], [217, "ברכות הריח, הראייה ושאר ברכות"], [232, "מנחה"], [235, "מעריב"], [239, "קריאת שמע שעל המטה"], [242, "שבת"], [417, "ראש חודש"], [429, "פסח"], [489, "ספירת העומר"], [495, "יום טוב"], [530, "חול המועד"], [549, "תשעה באב ושאר תעניות"], [581, "ראש השנה"], [604, "יום הכפורים"], [625, "סוכה"], [669, "שמיני עצרת ושמחת תורה"], [670, "חנוכה"], [686, "פורים"]];
+const ocToc = () => OC_HIL.map(([a, n], i) => ({ g: n, from: a, to: (OC_HIL[i + 1]?.[0] || 698) - 1 }));
 const ccshLabel = (kind, ref) => { const f = ref.split("|");
   if (kind === "cc") { const [k, b, e] = f; return `${CC_NAME[k][0]}${b ? " " + b : ""}${e && e !== b ? "–" + e.split(",").pop() : ""}`; }
   const [bk, k, b, e] = f; return `${bk === "2" ? "Book II, " : ""}${SH_NAME[k][0] || "chapter"} ${b}${e && e !== b ? "–" + e : ""}`; };

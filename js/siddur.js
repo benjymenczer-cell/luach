@@ -307,9 +307,11 @@ async function sidFill() {
     if (o.ccsh) { // Chofetz Chaim / Shmiras HaLashon of the day, in English (Silverstein) or Hebrew
       const he = !!S.ccHe, book = await getJSON(`x/${o.ccsh.kind}-${he ? "he" : "en"}.json`), alt = he ? null : await getJSON(`x/${o.ccsh.kind}-he.json`).catch(() => null), parts = ccshPieces(o.ccsh.kind, o.ccsh.ref, book, alt);
       const title = o.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : ["Shmiras HaLashon", "שמירת הלשון"];
-      $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw"><button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
+      const flat = ccshToc(o.ccsh.kind, book).flatMap(g => g.items), i = flat.findIndex(x => x.ref === o.ccsh.ref), other = o.ccsh.today && o.ccsh.today !== o.ccsh.ref;
+      const nav = i >= 0 ? `<p class="ccnav">${flat[i - 1] ? `<button class="chip" data-cct="${flat[i - 1].ref}">‹ ${esc(flat[i - 1].t[he ? 1 : 0])}</button>` : "<span></span>"}${flat[i + 1] ? `<button class="chip" data-cct="${flat[i + 1].ref}">${esc(flat[i + 1].t[he ? 1 : 0])} ›</button>` : ""}</p>` : "";
+      $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw">${other ? `<button class="lk" data-cct="${o.ccsh.today}">Today's piece</button> · ` : ""}<button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
         + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => t.alt ? `<p class="he" dir="rtl">${t.alt}</p>` : `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
-        + (he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
+        + nav + (he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
       return;
     }
     if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha
@@ -323,7 +325,9 @@ async function sidFill() {
           if (d.b[k - 1]?.length) out.push(`<details class="bhl"><summary>ביאור הלכה</summary>${d.b[k - 1].map(c => `<p>${c}</p>`).join("")}</details>`);
         }
       }
-      $("sidBody").innerHTML = out.join(""); return;
+      const one = o.hal.whole ? s1 : 0, nav = one ? `<p class="ccnav">${one > 1 ? `<button class="chip" data-halt="${one - 1}">‹ סימן ${gem(one - 1)}</button>` : "<span></span>"}${one < 697 ? `<button class="chip" data-halt="${one + 1}">סימן ${gem(one + 1)} ›</button>` : ""}</p>` : "";
+      if (o.hal.today) out.splice(1, 0, `<p class="ccsw"><button class="lk" data-halt="today">Today's Halacha Yomis</button></p>`);
+      $("sidBody").innerHTML = out.join("") + nav; return;
     }
     if (o.teh) {
       const ps = await teh(), [a, b] = o.range, out = [];
@@ -393,11 +397,21 @@ function sidToc() {
   const hs = sidHeads();
   box.innerHTML = hs.length ? hs.map((h, i) => `<button class="lk ${h.tagName === "H4" ? "sub" : ""}" data-h="${i}">${esc(h.textContent)}</button>`).join("") : `<p class="gd">One section only.</p>`;
   wrap.hidden = false;
+  const o = sidOpen;
+  if (o?.hal) { const cur = dhRef(o.hal.b)[0];
+    box.insertAdjacentHTML("beforeend", `<div class="cctoc"><div class="sidNoteT">משנה ברורה · כל הספר</div>${ocToc().map(g => `<details${cur >= g.from && cur <= g.to ? " open" : ""}><summary>${esc(g.g)} <small>${gem(g.from)}${g.to > g.from ? "–" + gem(g.to) : ""}</small></summary><div class="kap">${Array.from({ length: g.to - g.from + 1 }, (_, i) => g.from + i).map(n => `<button class="chip${n === cur ? " cur" : ""}" data-halt="${n}">${gem(n).replace(/[׳״]/g, "")}</button>`).join("")}</div></details>`).join("")}</div>`); return; }
+  if (!o?.ccsh) return;
+  getJSON(`x/${o.ccsh.kind}-${S.ccHe ? "he" : "en"}.json`).then(book => { const he = !!S.ccHe, today = o.ccsh.today || o.ccsh.ref;
+    box.insertAdjacentHTML("beforeend", `<div class="cctoc"><div class="sidNoteT">${he ? "כל הספר" : "The whole sefer"}</div>${ccshToc(o.ccsh.kind, book).map(g => `<details${g.items.some(x => x.ref === o.ccsh.ref) ? " open" : ""}><summary>${esc(g.g[he ? 1 : 0])}</summary>${g.items.map(x => `<button class="lk sub${x.ref === o.ccsh.ref ? " cur" : ""}" data-cct="${x.ref}">${esc(x.t[he ? 1 : 0])}</button>`).join("")}</details>`).join("")}</div>`); }).catch(() => {});
 }
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
   if (e.target.closest("#ccLang")) { S.ccHe = !S.ccHe; save(); sidFill(); return; }
+  const ht = e.target.closest("[data-halt]"); if (ht && sidOpen?.hal) { const o = sidOpen, today = o.hal.today || o.hal, lbl = o.todayLabel || o.label, n = ht.dataset.halt;
+    sidOpen = n === "today" ? { hal: today, label: lbl } : { hal: { b: n + ":1", e: n + ":999", whole: 1, today }, label: "משנה ברורה · סימן " + gem(+n), todayLabel: lbl };
+    $("sidTocWrap").hidden = true; PG.k = 0; sidFill().then(() => { sidLayout(); scrollTo(0, 0); }); return; }
+  const cct = e.target.closest("[data-cct]"); if (cct && sidOpen?.ccsh) { const c = sidOpen.ccsh; sidOpen = { ...sidOpen, ccsh: { kind: c.kind, ref: cct.dataset.cct, today: c.today || c.ref } }; $("sidTocWrap").hidden = true; PG.k = 0; sidFill().then(() => { sidLayout(); scrollTo(0, 0); }); return; }
   const tw = $("sidTocWrap"); if (tw && !tw.hidden && !e.target.closest("#sidTocWrap,#sidToc,#sidRun")) { tw.hidden = true; return; } // tap outside closes the contents
   if (t?.id === "sidMode") { S.sidPages = S.sidPages !== true; save(); PG.k = 0; drawSidRead(); return; }
   if (t?.id === "sidToc") { sidToc(); return; }

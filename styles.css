@@ -242,3 +242,5 @@ a.tb{text-decoration:none;color:inherit}
 .sidb .en{font-family:Georgia,"Times New Roman",serif;text-align:left;text-align-last:left;font-size:.82em;line-height:1.55}.sidb .en h3.sh{font-family:Inter,sans-serif;font-size:.8em}.ccsw{text-align:center;margin:-.4em 0 .6em}
 .cell .kl{position:absolute;top:3px;left:4px;font-size:11px;line-height:1;color:var(--mute)}
 #shPick{max-width:38%;font:inherit;font-size:14px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;direction:rtl}
+.ccnav{display:flex;justify-content:space-between;gap:8px;margin:22px 0 6px}.ccnav .chip{font-size:15px}.cctoc{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.cctoc details{margin:2px 0}.cctoc summary{cursor:pointer;padding:6px 0;font-weight:600}.cctoc .lk.cur{font-weight:700;text-decoration:underline}
+.cctoc .kap{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.cctoc .kap .chip{min-width:44px;font-size:15px}.cctoc .chip.cur{font-weight:700;outline:2px solid var(--acc,#888)}

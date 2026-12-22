@@ -31,12 +31,13 @@ function learnHTML() {
       <button class="tb" id="tehToday"><b>Tehillim</b><span>${(r => r[0] === 119 ? "119 (" + (th.d === 25 ? "1–96" : "97–176") + ")" : r[0] + "–" + r[1])(TDAY[th.d - 1])}</span></button>
     </div><div id="myText"></div><p class="cred">Chofetz Chaim and Shmiras HaLashon follow the daily luach printed in the seforim (as worked out by Hebcal), in English (Rabbi Shraga Silverstein's translation) or Hebrew, via Sefaria. Halacha Yomis follows Dirshu's Daf HaYomi B'Halacha (schedule typed up by Hebcal from Dirshu's luach, to 31 Aug 2027): the Shulchan Aruch with the Mishnah Berurah and Biur Halacha on each se'if, text via Sefaria; the Mishnah Berurah notes are placed by the words they quote, so check the edge of a day's piece in your own Mishnah Berurah. Daf Yomi and Amud HaYomi open in tzuras hadaf (the Vilna Shas, from HebrewBooks.org via Shas.org); swipe for the next amud, ⌕ for any daf. The text with translation: <a href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener">Daf Yomi on Sefaria</a>, <a href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener">Amud HaYomi on Sefaria</a>. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>
   <div class="card"><div class="sec" style="margin-top:0">Parsha sheets · ${esc(parsha(smShabbos(0)))}</div>
-    <div class="tl">${PSHEETS.map(p => p.tl ? `<button class="tb" data-sheet="${p.k}"><b>${p.n}</b><span class="shLbl" data-k="${p.k}">${esc(sheetCached(p.k)?.name || p.d)}</span></button>` : `<a class="tb" href="${p.u}" target="_blank" rel="noopener"><b>${p.n}</b><span>${p.d}</span></a>`).join("")}</div>
+    <div class="tl">${PSHEETS.filter(p => !p.hide).map(p => (p.k === "cc" && ldGet("luach-sheet-lang-cc", "cc") === "cce") ? PSHEETS.find(x => x.k === "cce") : p).map(p => p.tl ? `<button class="tb" data-sheet="${p.k}"><b>${p.n}</b><span class="shLbl" data-k="${p.k}">${esc(sheetCached(p.k)?.name || p.d)}</span></button>` : `<a class="tb" href="${p.u}" target="_blank" rel="noopener"><b>${p.n}</b><span>${p.d}</span></a>`).join("")}</div>
     <p class="cred">באר הפרשה and חוקי חיים open the newest issue (Hebrew), from Tashma's gilyonos collection, and stay on the phone for Shabbos. New issues usually appear there from Tuesday.</p></div>`;
 }
 const PSHEETS = [
   { n: "באר הפרשה", d: "R' Elimelech Biderman", tl: "באר הפרשה", k: "bp", pick: x => /באר הפרשה/.test(x.name) && /A4/i.test(x.name) },
-  { n: "חוקי חיים", d: "Dirshu halacha gilyon", tl: "חוקי חיים", k: "cc", pick: x => /^[^A-Za-z]*חוקי חיים/.test(x.name) },
+  { n: "חוקי חיים", d: "Dirshu halacha gilyon", tl: "חוקי חיים", k: "cc", pick: x => /^[^A-Za-z]*חוקי חיים/.test(x.name), alt: "cce" },
+  { n: "Chukai Chaim", d: "Dirshu halacha gilyon, in English", tl: "חוקי חיים", k: "cce", pick: x => /^\s*Chukai Chaim/i.test(x.name), alt: "cc", hide: 1 },
   { n: "This week's gilyonos", d: "Gilyoines.com · 100+ sheets, Be'er HaParsha in English too", u: "https://gilyoines.com/" },
   { n: "Dirshu sheets for Shabbos", d: "Dirshu · all its weekly sheets", u: "https://www.dirshu.co.il/%d7%94%d7%95%d7%a8%d7%93%d7%95%d7%aa-%d7%93%d7%a8%d7%a9%d7%95/%d7%a2%d7%9c%d7%95%d7%a0%d7%99%d7%9d-%d7%9c%d7%94%d7%95%d7%a8%d7%93%d7%94/" }
 ];
@@ -190,7 +191,7 @@ async function sheetOpen(k, id) {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
   IYCUR = { sheet: k };
   let list = null, c = sheetCached(k);
-  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b class="he">${p.n}</b><span class="he" id="shName">${esc(c?.name || "")}</span></div><select id="shPick" aria-label="Issue" hidden></select></div><div class="iyPages"><p class="iyLoad">Loading…</p></div>`;
+  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b class="he">${p.n}</b><span class="he" id="shName">${esc(c?.name || "")}</span></div>${p.alt ? `<button class="chip" id="shLang">${k === "cce" ? "עברית" : "English"}</button>` : ""}<select id="shPick" aria-label="Issue" hidden></select></div><div class="iyPages"><p class="iyLoad">Loading…</p></div>`;
   const box = ov.querySelector(".iyPages");
   try { list = await sheetList(p); } catch (e) {}
   const cur = id ? (list || []).find(x => x.id === id) || { id } : list?.[0] || c;
@@ -209,7 +210,11 @@ async function sheetOpen(k, id) {
     }
   } catch (e) { box.innerHTML = `<div class="iyMsg"><p>Couldn't load this issue${navigator.onLine ? "" : " (no connection)"}.</p></div>`; }
 }
-document.addEventListener("click", e => { const t = e.target.closest("[data-sheet]"); if (t) { e.preventDefault(); sheetOpen(t.dataset.sheet); } });
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-sheet]"); if (t) { e.preventDefault(); sheetOpen(t.dataset.sheet); return; }
+  if (e.target.closest("#shLang") && IYCUR?.sheet) { const p = PSHEETS.find(x => x.k === IYCUR.sheet); ldSet("luach-sheet-lang-cc", p.alt); sheetOpen(p.alt);
+    document.querySelectorAll('[data-sheet="cc"],[data-sheet="cce"]').forEach(b => { const q = PSHEETS.find(x => x.k === p.alt); b.dataset.sheet = q.k; b.querySelector("b").textContent = q.n; const l = b.querySelector(".shLbl"); l.dataset.k = q.k; l.textContent = sheetCached(q.k)?.name || q.d; }); }
+});
 // fetch the newest issues ahead (Thursday onwards), so they're there on Shabbos without a connection
 async function sheetPrefetch() { if (!navigator.onLine) return; for (const p of PSHEETS.filter(x => x.tl)) try { const l = await sheetList(p); if (l[0]) { ldSet("luach-sheet-" + p.k, { id: l[0].id, name: l[0].name }); document.querySelectorAll(`.shLbl[data-k="${p.k}"]`).forEach(e => e.textContent = l[0].name); if (dow(todayRd) >= 3) await sheetFile(l[0].id); } } catch (e) {} }
 setTimeout(sheetPrefetch, 4000);
