@@ -127,7 +127,7 @@ const ZHE = { "Alos hashachar – early (16.1°)": "עלות השחר – מוק
   "Laila": "לילה", "Laila – Rabbeinu Tam": "לילה – ר״ת", "Tzeis hakochavim (8.5°)": "צאת הכוכבים (8.5°)", "Tzeis – Rabbeinu Tam (72 min)": "צאת הכוכבים – ר״ת (72 דק׳)", "Tzeis": "צאת הכוכבים",
   "Candle lighting": "הדלקת נרות", "Kabbolas Shabbos": "קבלת שבת", "Motzei Shabbos": "מוצאי שבת", "Yom Tov ends": "מוצאי יום טוב", "Motzei Shabbos R\"T": "מוצאי שבת ר״ת",
   "Fast began": "תחילת הצום", "Fast begins": "תחילת הצום", "Fast ends": "סוף הצום" };
-const zn = n => S.zmHe && ZHE[n] ? ZHE[n] : n;
+const zn = n => S.zmHe && ZHE[n] ? ZHE[n].replace(/\(([^)]*)\)/g, "\u2067($1)\u2069") + "\u200F" : n; // isolate the bracket so it doesn't flip
 const znc = n => S.zmHe && ZHE[n] ? " he" : "";
 function dayHead(rd, ev, h, g, big, z) {
   return `<p class="hd he">${hebStr(h)}</p>

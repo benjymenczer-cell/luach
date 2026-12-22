@@ -45,7 +45,7 @@ async function drawSM() {
         <div><b>${ALY[a]} <span class="he" style="color:var(--mute);font-weight:500">${ALYH[a]}</span></b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small></div>
         <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">Read</button></div>`; }).join("")}</div>`).join("")}
     ${done ? '<button class="chip" id="smReset" style="margin-top:14px">Clear ticks</button>' : ""}
-  </div><p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
+  </div>${smWeek === 0 ? '<div style="margin-top:14px">' + sheetsHTML() + "</div>" : ""}<p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
   fillLearn();
 }
 

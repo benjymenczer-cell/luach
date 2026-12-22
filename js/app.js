@@ -23,12 +23,13 @@ function extrasHTML(rd) {
 const fmtWhen = (ms, mode) => { const d = new Date(ms); const day = new Intl.DateTimeFormat("en-GB", { timeZone: L()[3], weekday: "short", day: "numeric", month: "short" }).format(d); return day + " " + tm(ms, mode || "c"); };
 function tick() {
   const el = $("cd"); if (!el) return;
-  const z = Z(todayRd), now = Date.now(), rows = [["Netz", z.netz], ["Sof zman Shema (MGA)", z.shmaM], ["Sof zman Shema (Gra)", z.shmaG], ["Chatzos", z.chatzos], ["Mincha gedolah", z.mg], ["Plag haMincha", z.plag], ["Shkia", z.shkia], [KED(S) ? "Laila" : "Tzeis", KED(S) ? z.lila8 : z.tzeis]];
-  if (holy(todayRd + 1) && !holy(todayRd)) rows.push([KED(S) ? "Kabbolas Shabbos" : "Candle lighting", z.shkia - (KED(S) ? 15 : +S.cand) * 6e4]);
+  const z = Z(todayRd), now = Date.now(), k = KED(S), rows = [["Netz", z.netz, "c"], ["Sof zman Shema (MGA)", z.shmaM, "f"], ["Sof zman Shema (Gra)", z.shmaG, "f"], ["Chatzos", z.chatzos, "r"], ["Mincha gedolah", z.mg, k ? "r" : "c"], ["Plag haMincha", z.plag, k ? "r" : "c"], ["Shkia", z.shkia, "f"], [k ? "Laila" : "Tzeis", k ? z.lila8 : z.tzeis, "c"]];
+  if (holy(todayRd + 1) && !holy(todayRd)) rows.push([KED(S) ? "Kabbolas Shabbos" : "Candle lighting", z.shkia - (KED(S) ? 15 : +S.cand) * 6e4, "f"]);
   const nx = rows.filter(r => r[1] > now).sort((a, b) => a[1] - b[1])[0];
   if (!nx) { el.hidden = true; return; }
-  const m = Math.round((nx[1] - now) / 6e4), hh = Math.floor(m / 60), mm = m % 60;
-  el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px" class="${znc(nx[0])}">${esc(zn(nx[0]))}</b> at ${tm(nx[1], "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
+  const md = nx[2] || "f", tr = (md === "c" ? Math.ceil : md === "r" ? Math.round : Math.floor)(nx[1] / 6e4) * 6e4; // count to the minute that is shown
+  const m = Math.max(0, Math.ceil((tr - now) / 6e4)), hh = Math.floor(m / 60), mm = m % 60;
+  el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px" class="${znc(nx[0])}">${esc(zn(nx[0]))}</b> at ${tm(nx[1], nx[2] || "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
 }
 setInterval(tick, 30000);
 document.addEventListener("click", e => { if (e.target.closest("#navBack")) navBack(); else if (e.target.closest("#navToday")) { sel = todayRd; setMonthFrom(sel); render(); scrollTo(0, 0); } });
