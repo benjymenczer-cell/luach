@@ -37,7 +37,7 @@ function setTitle() {
   const t = $("title");
   if (S.view === "more") { t.innerHTML = "<b>More</b><span>Dates, tools and settings</span>"; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
-  if (S.view === "sm") { t.innerHTML = smOpen ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
+  if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
   if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Today" : WD[dow(sel)]}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
   const first = rdOf(cy, cm, 1), last = rdOf(cy, cm + 1, 1) - 1, a = heb(first), b = heb(last);
   t.innerHTML = `<b>${GM[cm]} ${cy}</b><span class="he">${mName(a.m, a.y, true)}${a.m !== b.m ? " – " + mName(b.m, b.y, true) : ""} ${gem(b.y)}</span>`;
@@ -73,7 +73,8 @@ function render() {
   for (const [v, id] of [["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
   document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("prev").disabled = $("next").disabled = S.view === "more" || S.view === "sid";
+  $("prev").disabled = $("next").disabled = S.view === "more" || S.view === "sid" || S.view === "sm";
+  $("prev").style.visibility = $("next").style.visibility = S.view === "sm" ? "hidden" : ""; // Learn has its own week buttons in the Shnayim Mikra card
   $("prev").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
   $("next").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();

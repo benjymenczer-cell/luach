@@ -33,7 +33,9 @@ async function drawSM() {
   let data;
   try { data = await Promise.all(parts.map(smLoad)); } catch (e) { $("smList").innerHTML = '<div class="card">Could not load the text. Open the app once with a connection; after that it works offline.</div>'; return; }
   const [done, tot] = smCount(rd);
-  $("smList").innerHTML = (smWeek === 0 ? learnHTML() + '<div class="sec" style="margin:18px 0 8px">Shnayim Mikra</div>' : "") + `<div class="card">
+  const pn = parsha(smShabbos(smWeek - 1)), nn = parsha(smShabbos(smWeek + 1));
+  const nav = `<div class="smnav"><button class="chip" data-smw="-1" aria-label="Previous week's parsha">‹ ${esc(pn)}</button>${smWeek ? `<button class="chip now" data-smw="0">This week</button>` : `<span class="gd">This week</span>`}<button class="chip" data-smw="1" aria-label="Next week's parsha">${esc(nn)} ›</button></div>`;
+  $("smList").innerHTML = (smWeek === 0 ? learnHTML() : "") + '<div class="sec" style="margin:18px 0 8px">Shnayim Mikra</div>' + nav + `<div class="card">
     <div class="smh"><div><b style="font-size:20px">${esc(name)}</b><p class="gd">For Shabbos ${g.d} ${GM[g.m]}</p></div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p></div>
     <div class="prog"><i style="width:${Math.round(done / tot * 100)}%"></i></div>
     <p class="gd">${done === tot ? "Shnayim mikra ve'echad targum complete" : done + " of " + tot + " aliyos done"}</p>
@@ -63,6 +65,7 @@ async function drawReader(rd, p, a) {
 $("vSM").addEventListener("click", e => {
   const rd = smShabbos(smWeek), t = e.target.closest("button,input");
   if (!t) return;
+  if (t.dataset.smw != null) { smWeek = t.dataset.smw === "0" ? 0 : smWeek + +t.dataset.smw; smOpen = null; render(); scrollTo(0, smWeek ? 0 : document.querySelector(".smnav")?.getBoundingClientRect().top + scrollY - 80 || 0); return; }
   if (t.classList.contains("tick")) { const d = smGet(rd), k = t.dataset.p + ":" + t.dataset.a; d[k] = !d[k]; smSet(rd, d); drawSM(); }
   else if (t.classList.contains("rd")) { smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
   else if (t.id === "smBack") { smOpen = null; drawSM(); scrollTo(0, 0); }
