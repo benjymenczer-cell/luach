@@ -68,3 +68,16 @@ test("every day of the Halacha Yomis schedule has its text", () => {
     assert.ok(!f || f <= d.s.length, `${r}: siman ${s} has ${d.s.length} se'ifim`);
   }
 });
+
+test("every day of Chofetz Chaim and Shmiras HaLashon shows the whole piece", () => {
+  const fs = require("fs"), path = require("path"), rd = f => JSON.parse(fs.readFileSync(path.join(__dirname, "../x", f), "utf8"));
+  const S = rd("cc-sh-schedule.json"), B = { ccen: rd("cc-en.json"), cche: rd("cc-he.json"), shen: rd("sh-en.json"), shhe: rd("sh-he.json") };
+  const missing = [];
+  S.days.forEach(([cc, sh]) => [["cc", cc], ["sh", sh]].forEach(([k, ref]) => {
+    if (/Footnote/.test(ref)) return; // Hebcal's footnote days in Book II have no text of their own
+    for (const l of ["en", "he"]) { const p = app.ccshPieces(k, ref, B[k + l], l === "en" ? B[k + "he"] : null); if (!p.length) missing.push(k + l + " " + ref); }
+  }));
+  assert.deepEqual([...new Set(missing)], []);
+  // a range like 2.9–2.10 is two se'ifim (2.10 must not be read as 2.1)
+  assert.deepEqual(app.ccshPieces("cc", "HilchosLH|2.9|2.10", B.cche).map(x => x.t[0]), ["Principle 2, 9", "Principle 2, 10"]);
+});

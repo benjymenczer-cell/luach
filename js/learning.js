@@ -95,10 +95,16 @@ const SH_NODE = { Hakdamah: "Introduction", "Shar Hazechira": "The Gate of Remem
 const SH_NAME = { Hakdamah: ["Introduction", "הקדמה"], "Shar Hazechira": ["Shaar HaZechirah", "שער הזכירה"], "Shar Hatvuna": ["Shaar HaTevunah", "שער התבונה"], "Shar Hatorah": ["Shaar HaTorah", "שער התורה"], "Chasimas Hasefer": ["Chasimas HaSefer", "חתימת הספר"], x: ["", ""] };
 const cp = s => { const [a, b] = String(s).split(".").map(Number); return [a, b || 0]; }; // "2.10" -> [2, 10]
 // the day's piece as [{title, paras}] from the book's text (book: x/cc-en.json etc.)
-function ccshPieces(kind, ref, book) {
+// alt: the same book in the other language, to fill paragraphs the translation leaves empty
+function ccshPieces(kind, ref, book, alt) {
+  const out = ccshRaw(kind, ref, book);
+  if (alt) { const o2 = ccshRaw(kind, ref, alt); out.forEach((x, i) => { x.p = x.p.map((t, j) => t ? t : o2[i]?.p[j] ? { alt: o2[i].p[j] } : t); }); }
+  out.forEach(x => { x.p = x.p.filter(t => t); }); return out.filter(x => x.p.length);
+}
+function ccshRaw(kind, ref, book) {
   const f = ref.split("|"), out = [];
   if (kind === "cc") {
-    const [k, b, e0] = f, e = e0 ? Math.max(...e0.split(",").map(Number).filter(n => n)) || e0 : e0; let node = book; for (const p of CC_NODE[k]) node = node?.[p];
+    const [k, b, e0] = f, e = e0 ? e0.split(",").filter(x => x).pop() : e0; /* "33,34" -> "34"; keep "2.10" a string */ let node = book; for (const p of CC_NODE[k]) node = node?.[p];
     if (!node) return out;
     if (k === "HilchosLH" || k === "HilchosRechilus") {
       const [p1, s1] = cp(b), [p2, s2] = e ? cp(e) : [p1, s1];

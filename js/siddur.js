@@ -305,10 +305,10 @@ async function sidFill() {
       return;
     }
     if (o.ccsh) { // Chofetz Chaim / Shmiras HaLashon of the day, in English (Silverstein) or Hebrew
-      const he = !!S.ccHe, book = await getJSON(`x/${o.ccsh.kind}-${he ? "he" : "en"}.json`), parts = ccshPieces(o.ccsh.kind, o.ccsh.ref, book);
+      const he = !!S.ccHe, book = await getJSON(`x/${o.ccsh.kind}-${he ? "he" : "en"}.json`), alt = he ? null : await getJSON(`x/${o.ccsh.kind}-he.json`).catch(() => null), parts = ccshPieces(o.ccsh.kind, o.ccsh.ref, book, alt);
       const title = o.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : ["Shmiras HaLashon", "שמירת הלשון"];
       $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw"><button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
-        + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
+        + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => t.alt ? `<p class="he" dir="rtl">${t.alt}</p>` : `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
         + (he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
       return;
     }

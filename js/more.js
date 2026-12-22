@@ -27,16 +27,16 @@ function learnHTML() {
       <button class="tb" id="halToday"><b>Halacha Yomis · Dirshu</b><span id="dhLbl">Mishnah Berurah</span></button>
       <button class="tb" id="ccToday"><b>Chofetz Chaim</b><span id="ccLbl">Today's piece</span></button>
       <button class="tb" id="shToday"><b>Shmiras HaLashon</b><span id="shLbl">Today's piece</span></button>
-      <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
-      <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
+      <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>${esc(parsha(smShabbos(0)))} · ${ALY[Math.min(dow(todayRd), 6)]}</span></button>
+      <button class="tb" id="tehToday"><b>Tehillim</b><span>${(r => r[0] === 119 ? "119 (" + (th.d === 25 ? "1–96" : "97–176") + ")" : r[0] + "–" + r[1])(TDAY[th.d - 1])}</span></button>
     </div><div id="myText"></div><p class="cred">Chofetz Chaim and Shmiras HaLashon follow the daily luach printed in the seforim (as worked out by Hebcal), in English (Rabbi Shraga Silverstein's translation) or Hebrew, via Sefaria. Halacha Yomis follows Dirshu's Daf HaYomi B'Halacha (schedule typed up by Hebcal from Dirshu's luach, to 31 Aug 2027): the Shulchan Aruch with the Mishnah Berurah and Biur Halacha on each se'if, text via Sefaria; the Mishnah Berurah notes are placed by the words they quote, so check the edge of a day's piece in your own Mishnah Berurah. Daf Yomi and Amud HaYomi open in tzuras hadaf (the Vilna Shas, from HebrewBooks.org via Shas.org); swipe for the next amud, ⌕ for any daf. The text with translation: <a href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener">Daf Yomi on Sefaria</a>, <a href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener">Amud HaYomi on Sefaria</a>. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>
   <div class="card"><div class="sec" style="margin-top:0">Parsha sheets · ${esc(parsha(smShabbos(0)))}</div>
-    <div class="tl">${PSHEETS.map(p => `<a class="tb" href="${p.u}" target="_blank" rel="noopener"><b>${p.n}</b><span>${p.d}</span></a>`).join("")}</div>
-    <p class="cred">Opens the publisher's or collector's own page; issues are added there each week, usually by Thursday.</p></div>`;
+    <div class="tl">${PSHEETS.map(p => p.tl ? `<button class="tb" data-sheet="${p.k}"><b>${p.n}</b><span class="shLbl" data-k="${p.k}">${esc(sheetCached(p.k)?.name || p.d)}</span></button>` : `<a class="tb" href="${p.u}" target="_blank" rel="noopener"><b>${p.n}</b><span>${p.d}</span></a>`).join("")}</div>
+    <p class="cred">באר הפרשה and חוקי חיים open the newest issue (Hebrew), from Tashma's gilyonos collection, and stay on the phone for Shabbos. New issues usually appear there from Tuesday.</p></div>`;
 }
 const PSHEETS = [
-  { n: "באר הפרשה", d: "R' Elimelech Biderman · Tashma, newest first", u: "https://tashma.co.il/gilyonot/g/%D7%91%D7%90%D7%A8%20%D7%94%D7%A4%D7%A8%D7%A9%D7%94" },
-  { n: "חוקי חיים", d: "Dirshu halacha gilyon · Tashma, Hebrew and English", u: "https://tashma.co.il/gilyonot/g/%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%99%D7%99%D7%9D" },
+  { n: "באר הפרשה", d: "R' Elimelech Biderman", tl: "באר הפרשה", k: "bp", pick: x => /באר הפרשה/.test(x.name) && /A4/i.test(x.name) },
+  { n: "חוקי חיים", d: "Dirshu halacha gilyon", tl: "חוקי חיים", k: "cc", pick: x => /^[^A-Za-z]*חוקי חיים/.test(x.name) },
   { n: "This week's gilyonos", d: "Gilyoines.com · 100+ sheets, Be'er HaParsha in English too", u: "https://gilyoines.com/" },
   { n: "Dirshu sheets for Shabbos", d: "Dirshu · all its weekly sheets", u: "https://www.dirshu.co.il/%d7%94%d7%95%d7%a8%d7%93%d7%95%d7%aa-%d7%93%d7%a8%d7%a9%d7%95/%d7%a2%d7%9c%d7%95%d7%a0%d7%99%d7%9d-%d7%9c%d7%94%d7%95%d7%a8%d7%93%d7%94/" }
 ];
@@ -171,3 +171,45 @@ async function moreClick(e) {
 }
 $("vMore").addEventListener("click", moreClick);
 $("vSM").addEventListener("click", moreClick);
+
+// ---- parsha sheets: the newest issue as a PDF, through the relay (Tashma doesn't let other pages read its files) ----
+const sheetCached = k => ldGet("luach-sheet-" + k, null);
+async function sheetList(p) {
+  const all = await (await fetch(IY_RELAY + "?tl=" + encodeURIComponent(p.tl))).json();
+  const list = all.filter(p.pick); return list.length ? list : all;
+}
+async function sheetFile(id) { // keep each issue's PDF in the app's offline store
+  const key = "sheet:" + id; let blob = await iyTx("files", "readonly", s => s.get(key)).catch(() => null);
+  if (!blob) { const r = await fetch(IY_RELAY + "?tf=" + id); if (!r.ok) throw new Error("download"); blob = await r.blob(); await iyTx("files", "readwrite", s => s.put(blob, key)).catch(() => {});
+    const keep = new Set(PSHEETS.filter(x => x.tl).map(x => "sheet:" + sheetCached(x.k)?.id).concat(key)); // drop older issues
+    const keys = await iyTx("files", "readonly", s => s.getAllKeys()).catch(() => []); for (const x of keys || []) if (String(x).startsWith("sheet:") && !keep.has(x)) await iyTx("files", "readwrite", s => s.delete(x)).catch(() => {}); }
+  return blob;
+}
+async function sheetOpen(k, id) {
+  const p = PSHEETS.find(x => x.k === k);
+  let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
+  IYCUR = { sheet: k };
+  let list = null, c = sheetCached(k);
+  ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b class="he">${p.n}</b><span class="he" id="shName">${esc(c?.name || "")}</span></div><select id="shPick" aria-label="Issue" hidden></select></div><div class="iyPages"><p class="iyLoad">Loading…</p></div>`;
+  const box = ov.querySelector(".iyPages");
+  try { list = await sheetList(p); } catch (e) {}
+  const cur = id ? (list || []).find(x => x.id === id) || { id } : list?.[0] || c;
+  if (!cur) { box.innerHTML = `<div class="iyMsg"><p>Couldn't reach the sheets${navigator.onLine ? "" : " (no connection)"}.</p></div>`; return; }
+  if (!id && list?.[0]) { ldSet("luach-sheet-" + k, { id: list[0].id, name: list[0].name }); document.querySelectorAll(`.shLbl[data-k="${k}"]`).forEach(e => e.textContent = list[0].name); }
+  if ($("shName")) $("shName").textContent = cur.name || "";
+  if (list && $("shPick")) { const sp = $("shPick"); sp.innerHTML = list.slice(0, 12).map(x => `<option value="${x.id}" ${x.id === cur.id ? "selected" : ""}>${esc(x.name)}</option>`).join(""); sp.hidden = false; sp.onchange = () => sheetOpen(k, sp.value); }
+  try {
+    const doc = await (await pdfjs()).getDocument({ data: await (await sheetFile(cur.id)).arrayBuffer() }).promise; box.innerHTML = "";
+    const w = Math.min(1600, Math.round((innerWidth || 400) * (devicePixelRatio || 2) * 1.5));
+    for (let i = 1; i <= doc.numPages; i++) {
+      if (IYCUR?.sheet !== k || !box.isConnected) return;
+      const pg = await doc.getPage(i), vp0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: w / vp0.width }), cv = document.createElement("canvas");
+      cv.width = vp.width; cv.height = vp.height; const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: cx, viewport: vp }).promise; const im = new Image(); im.src = cv.toDataURL("image/jpeg", 0.85); im.alt = p.n + ", page " + i; box.appendChild(im);
+    }
+  } catch (e) { box.innerHTML = `<div class="iyMsg"><p>Couldn't load this issue${navigator.onLine ? "" : " (no connection)"}.</p></div>`; }
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-sheet]"); if (t) { e.preventDefault(); sheetOpen(t.dataset.sheet); } });
+// fetch the newest issues ahead (Thursday onwards), so they're there on Shabbos without a connection
+async function sheetPrefetch() { if (!navigator.onLine) return; for (const p of PSHEETS.filter(x => x.tl)) try { const l = await sheetList(p); if (l[0]) { ldSet("luach-sheet-" + p.k, { id: l[0].id, name: l[0].name }); document.querySelectorAll(`.shLbl[data-k="${p.k}"]`).forEach(e => e.textContent = l[0].name); if (dow(todayRd) >= 3) await sheetFile(l[0].id); } } catch (e) {} }
+setTimeout(sheetPrefetch, 4000);

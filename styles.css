@@ -241,3 +241,4 @@ a.tb{text-decoration:none;color:inherit}
 .sidb details.bhl{font-family:"Mekorot Rashi","Frank Ruhl Libre",serif;font-size:.78em;margin:-.4em 0 .8em}.sidb details.bhl summary{font:700 .9em "Frank Sofer",serif;color:var(--mute);cursor:pointer}
 .sidb .en{font-family:Georgia,"Times New Roman",serif;text-align:left;text-align-last:left;font-size:.82em;line-height:1.55}.sidb .en h3.sh{font-family:Inter,sans-serif;font-size:.8em}.ccsw{text-align:center;margin:-.4em 0 .6em}
 .cell .kl{position:absolute;top:3px;left:4px;font-size:11px;line-height:1;color:var(--mute)}
+#shPick{max-width:38%;font:inherit;font-size:14px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;direction:rtl}
