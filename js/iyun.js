@@ -34,8 +34,6 @@ function iyCat(a) {
   }
   return IYIDX[a.tr + " " + a.daf + a.side] || null;
 }
-function iyunUrl(a) { const c = iyCat(a); return c ? c.u : "https://amudhayomi.com/"; }
-function iyunLink(a) { const c = iyCat(a); return c ? c.u + "#page=" + c.page : "https://amudhayomi.com/"; }
 const iyKey = a => a.tr + " " + a.daf + a.side;
 // the Gemara itself in tzuras hadaf: one amud of the Vilna Shas a PDF, from HebrewBooks.org via Shas.org's free service
 const GEM_API = "https://www.shas.org/daf-pdf/api/";

@@ -4,6 +4,7 @@
 // ?g=name.pdf         -> the Golders Green minyan list from ggbh.info/Timetable (short cache: it changes weekly)
 // ?tl=collection      -> newest gilyonos of a Tashma collection (באר הפרשה, חוקי חיים): [{id, name, t}]
 // ?tf=id              -> one gilyon PDF from tashma.co.il/gilyonot/file/{id}
+// ?lh=data|special    -> Luach Hayom minyan list data (minyan.luachhayom.com)
 const ORIGINS = ["https://benjymenczer-cell.github.io", "http://localhost:8765"];
 const EXPOSE = "Content-Range, Content-Length, Accept-Ranges, Content-Type, Last-Modified";
 
@@ -33,6 +34,15 @@ Deno.serve(async (req: Request) => {
       if (j.length < 100) break;
     }
     return new Response(JSON.stringify(out), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
+  }
+
+  const lh = q.get("lh");
+  if (lh != null) { // Luach Hayom's minyan list (minyan.luachhayom.com): the data file, or this week's Shabbos/Erev Shabbos lists
+    const u = lh === "special" ? "https://minyan.luachhayom.com/api/special" : lh === "data" ? "https://minyan.luachhayom.com/data.json" : "";
+    if (!u) return new Response("Not allowed", { status: 400, headers: cors });
+    const r = await fetch(u, { headers: { "Cache-Control": "no-cache" } });
+    if (!r.ok) return new Response("Upstream " + r.status, { status: 502, headers: cors });
+    return new Response(await r.text(), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=900" } });
   }
 
   const tl = q.get("tl");

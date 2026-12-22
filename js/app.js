@@ -117,7 +117,6 @@ addEventListener("popstate", () => {
   const t = NAV.pop(); if (!t) return;
   S.view = t.v; sel = t.sel; cy = t.cy; cm = t.cm; smWeek = t.smWeek; smOpen = t.smOpen; sidOpen = t.sidOpen; save(); render(); requestAnimationFrame(() => scrollTo(0, t.y || 0));
 });
-function navClear() { if (NAV.length) { const n = NAV.length; NAV.length = 0; history.go(-n); } }
 const setMonthFrom = rd => { const g = gDate(rd); cy = g.y; cm = g.m; };
 function move(k) {
   if (S.view === "sm") { smWeek += k; smOpen = null; render(); return; }

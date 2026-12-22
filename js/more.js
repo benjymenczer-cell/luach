@@ -128,7 +128,7 @@ async function downloadAll() {
   try {
     const files = await fetch("files.json").then(r => r.json()); const cache = await caches.open("luach-data");
     let done = 0; const batch = 6;
-    for (let i = 0; i < files.length; i += batch) { await Promise.all(files.slice(i, i + batch).map(f => cache.match(f).then(hit => hit || cache.add(f)).catch(() => {}))); done = Math.min(files.length, i + batch); lbl.textContent = `Downloading ${done} of ${files.length}…`; }
+    for (let i = 0; i < files.length; i += batch) { await Promise.all(files.slice(i, i + batch).map(f => (f.startsWith("x/") ? cache.add(f) : cache.match(f).then(hit => hit || cache.add(f))).catch(() => {}))); done = Math.min(files.length, i + batch); lbl.textContent = `Downloading ${done} of ${files.length}…`; }
     lbl.textContent = "Everything is saved for offline use";
   } catch (e) { lbl.textContent = "Download failed: try again with a connection"; }
 }

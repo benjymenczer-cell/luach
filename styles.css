@@ -255,3 +255,4 @@ a.tb{text-decoration:none;color:inherit}
 /* month grid on a phone: number above, Hebrew date below, clearer markers */
 @media(max-width:639px){.cell{padding:5px 2px 12px;align-items:center;text-align:center;min-height:58px}.cell .t{flex-direction:column;align-items:center;gap:1px}.cell .g{font-size:16px}.cell .h{font-size:14px;color:var(--ink);opacity:.7;font-family:"Noto Serif Hebrew",serif}.cell .m{bottom:4px}.cell .kl{top:2px;left:3px}}
 .cell.rc .m,.cell.ch .m,.cell.fest .m{background:#c58f1c}
+.dvsrc{display:flex;gap:6px;margin:0 0 10px}.dvsrc button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 6px;font:600 14px Inter,sans-serif;color:var(--mute);cursor:pointer}.dvsrc button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}

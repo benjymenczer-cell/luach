@@ -1,9 +1,9 @@
 // Offline cache for the Luach app.
 // When you change any file of the app (index.html, styles.css, js/), bump VERSION: the phone then fetches the whole
 // new set in the background and switches to it in one go. Add any new code file to APP.
-const VERSION = "luach-v49";
+const VERSION = "luach-v51";
 // siddur texts and fonts rarely change: keep them across updates so a new version does not download them again
-const KEEP = u => /\/(sid|fonts|h)\//.test(u);
+const KEEP = u => /\/(sid|fonts|h|pdfjs)\//.test(u);
 const APP = ["index.html", "styles.css", "js/calendar.js", "js/zmanim.js", "js/shnayim-mikra.js", "js/siddur.js", "js/learning.js", "js/more.js", "js/iyun.js", "js/minyanim.js", "js/app.js"];
 const FILES = [...APP, "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/FrankSofer.woff2", "fonts/FrankSofer-Bold.woff2", "fonts/Hadassah-Bold.woff2", "fonts/MekorotRashi.woff2"];
 
@@ -25,5 +25,13 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { const c = r.clone(); if (r.ok) caches.open(KEEP(e.request.url) ? "luach-data" : VERSION).then(x => x.put(e.request, c)); return r; })));
+  // data: this version's copy; then (for texts and fonts that are kept across versions) the saved copy; then the network,
+  // and with no connection any saved copy (e.g. from "Download for offline")
+  const req = e.request, keep = KEEP(req.url);
+  e.respondWith((async () => {
+    const ver = await caches.open(VERSION); let hit = await ver.match(req); if (hit) return hit;
+    if (keep && (hit = await caches.match(req))) return hit;
+    try { const r = await fetch(req); if (r.ok) (keep ? await caches.open("luach-data") : ver).put(req, r.clone()); return r; }
+    catch (err) { if ((hit = await caches.match(req))) return hit; throw err; }
+  })());
 });

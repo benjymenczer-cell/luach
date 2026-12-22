@@ -81,3 +81,8 @@ test("every day of Chofetz Chaim and Shmiras HaLashon shows the whole piece", ()
   // a range like 2.9–2.10 is two se'ifim (2.10 must not be read as 2.1)
   assert.deepEqual(app.ccshPieces("cc", "HilchosLH|2.9|2.10", B.cche).map(x => x.t[0]), ["Principle 2, 9", "Principle 2, 10"]);
 });
+
+test("files.json (offline download) lists every data file", () => {
+  const { list } = require("../tools/make-files.js");
+  assert.deepEqual(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../files.json"), "utf8")), list(), "run: node tools/make-files.js");
+});

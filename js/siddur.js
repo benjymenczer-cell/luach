@@ -1,7 +1,6 @@
 // ---- Siddur and Tehillim ----
 const SID = { a: null, s: null }, sidFiles = {};
 let sidOpen = null;          // {nus, path:[enTitles], svc, label}
-let sidShowAll = {};         // ids of hidden blocks the user opened
 const nusach = () => S.nusach === "s" ? "s" : "a";
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const sidIndex = n => SID[n] || (SID[n] = getJSON("sid/" + n + "/index.json"));
