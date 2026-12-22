@@ -53,7 +53,7 @@ async function drawReader(rd, p, a) {
   $("smList").hidden = true; $("smRead").hidden = false;
   let x, rashi = null; try { x = await smLoad(p); if (S.rashi) rashi = await smRashi(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text. Open it once with a connection; after that it works offline.</div>'; return; }
   const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
-  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ All aliyos</button>
+  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ ${esc(NAV.length ? backLabel() : "All aliyos")}</button>
       <div class="tg2"${S.tikkun ? " hidden" : ""}><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
     <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">Shnayim Mikra</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">Tikkun</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">With trop</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">Without trop</button></div>
     <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
@@ -65,10 +65,10 @@ async function drawReader(rd, p, a) {
 $("vSM").addEventListener("click", e => {
   const rd = smShabbos(smWeek), t = e.target.closest("button,input");
   if (!t) return;
-  if (t.dataset.smw != null) { smWeek = t.dataset.smw === "0" ? 0 : smWeek + +t.dataset.smw; smOpen = null; render(); scrollTo(0, smWeek ? 0 : document.querySelector(".smnav")?.getBoundingClientRect().top + scrollY - 80 || 0); return; }
+  if (t.dataset.smw != null) { navPush(); smWeek = t.dataset.smw === "0" ? 0 : smWeek + +t.dataset.smw; smOpen = null; render(); scrollTo(0, smWeek ? 0 : document.querySelector(".smnav")?.getBoundingClientRect().top + scrollY - 80 || 0); return; }
   if (t.classList.contains("tick")) { const d = smGet(rd), k = t.dataset.p + ":" + t.dataset.a; d[k] = !d[k]; smSet(rd, d); drawSM(); }
-  else if (t.classList.contains("rd")) { smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
-  else if (t.id === "smBack") { smOpen = null; drawSM(); scrollTo(0, 0); }
+  else if (t.classList.contains("rd")) { navPush(); smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
+  else if (t.id === "smBack") { if (NAV.length) return navBack(); smOpen = null; drawSM(); scrollTo(0, 0); }
   else if (t.id === "smReset") { smSet(rd, {}); drawSM(); }
   else if (t.id === "smDone") {
     const p = +t.dataset.p, a = +t.dataset.a, d = smGet(rd); d[p + ":" + a] = true; smSet(rd, d);

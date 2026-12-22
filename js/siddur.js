@@ -284,7 +284,7 @@ function svcFor(path) { const p = path.join(" ").toLowerCase(); return /maariv|k
 async function drawSidRead() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
   const pages = S.sidPages === true; // scroll by default; pages if chosen
-  host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ Siddur</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ תוכן</button><button class="chip" id="sidMode">${pages ? "Scroll" : "Pages"}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
+  host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ ${esc(NAV.length ? backLabel() : "Siddur")}</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ תוכן</button><button class="chip" id="sidMode">${pages ? "Scroll" : "Pages"}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
     <div class="sidRun" id="sidRun"></div><div id="sidTocWrap" class="sidTocBox" hidden><label class="sidNoteT"><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Show instructions</label><div id="sidTocBox"></div></div>
     <div id="sidFrame" class="sidFrame${pages ? " pg" : ""}"><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div></div>
     <div class="sidFoot" id="sidFoot"${pages ? "" : " hidden"}><button class="ib" id="pgNext" aria-label="Next page">‹</button><span id="pgNum"></span><button class="ib" id="pgPrev" aria-label="Previous page">›</button></div>`;
@@ -429,13 +429,14 @@ addEventListener("scroll", () => { if ($("sidFrame") && !$("sidFrame").classList
 let sidRz; addEventListener("resize", () => { clearTimeout(sidRz); sidRz = setTimeout(() => { if ($("sidFrame") && !$("sidRead").hidden) sidLayout(); }, 200); });
 function tehPicker() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
-  host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ Siddur</button></div><p class="hd he">תהלים</p><div class="kap">${Array.from({ length: 150 }, (_, i) => `<button class="chip" data-k="${i + 1}">${i + 1}</button>`).join("")}</div>`;
+  host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ ${esc(NAV.length ? backLabel() : "Siddur")}</button></div><p class="hd he">תהלים</p><div class="kap">${Array.from({ length: 150 }, (_, i) => `<button class="chip" data-k="${i + 1}">${i + 1}</button>`).join("")}</div>`;
 }
 
 $("vSid").addEventListener("click", e => {
   const t = e.target.closest("button,summary"); if (!t || t.tagName === "SUMMARY") return;
   const nus = nusach();
   if (t.dataset.n) { S.nusach = t.dataset.n; save(); drawSiddur(); return; }
+  if (t.dataset.i != null || t.dataset.e != null || t.dataset.m != null || t.dataset.x != null || t.dataset.p || t.dataset.t || t.dataset.k) { if (window.navSkip) window.navSkip = 0; else navPush(); }
   if (t.dataset.i != null) { const x = todayList()[+t.dataset.i]; sidOpen = { nus, path: x.path, svc: x.svc, label: x.label, notes: 1 }; }
   else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
   else if (t.dataset.m != null) { const x = EXTRA(nus, sidCtx("shacharis"))[+t.dataset.m]; sidOpen = x.path ? { nus: x.nus || nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, para: x.para, label: x.he, svc: "night" }; }
@@ -449,7 +450,7 @@ $("vSid").addEventListener("click", e => {
       if (dom === 29 && mlen(h.m, h.y) === 29) sidOpen.range = [140, 150]; }
   }
   else if (t.dataset.k) { const k = +t.dataset.k; sidOpen = { teh: 1, range: [k, k], label: "תהלים " + gem(k) }; }
-  else if (t.id === "sidBack") { sidOpen = null; PG.k = 0; drawSiddur(); scrollTo(0, 0); return; }
+  else if (t.id === "sidBack") { if (NAV.length) return navBack(); sidOpen = null; PG.k = 0; drawSiddur(); scrollTo(0, 0); return; }
   else if (t.id === "fsP" || t.id === "fsM") { S.fs = Math.max(16, Math.min(34, (S.fs || 22) + (t.id === "fsP" ? 2 : -2))); save(); $("sidBody").style.fontSize = S.fs + "px"; sidLayout(); return; }
   else return;
   PG.k = 0; scrollTo(0, 0); drawSidRead();

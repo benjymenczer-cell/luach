@@ -250,3 +250,5 @@ a.tb{text-decoration:none;color:inherit}
 
 .zsec{display:flex;align-items:center;justify-content:space-between;gap:8px}.zsec .chip{font-size:14px;padding:4px 10px}.zl dt.he{font-family:"Noto Serif Hebrew",serif;direction:rtl;text-align:left;font-size:1.06em}.big small.he{font-family:"Noto Serif Hebrew",serif;text-transform:none;letter-spacing:0}
 .smnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.smnav .chip{font-size:14px}.smnav .chip.now{font-weight:600}
+#backBar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px}#backBar[hidden]{display:none}#backBar .chip{font-size:15px}
+.tb .hl{display:block;direction:rtl;text-align:left;font-family:"Noto Serif Hebrew",serif}details.srcs{margin-top:10px}details.srcs summary{cursor:pointer;font-size:14px;color:var(--mute);padding:6px 0}

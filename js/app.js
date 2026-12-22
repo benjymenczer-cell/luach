@@ -31,6 +31,7 @@ function tick() {
   el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px" class="${znc(nx[0])}">${esc(zn(nx[0]))}</b> at ${tm(nx[1], "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
 }
 setInterval(tick, 30000);
+document.addEventListener("click", e => { if (e.target.closest("#navBack")) navBack(); else if (e.target.closest("#navToday")) { sel = todayRd; setMonthFrom(sel); render(); scrollTo(0, 0); } });
 document.addEventListener("click", e => { if (e.target.closest("#zmLang")) { S.zmHe = !S.zmHe; save(); render(); } });
 function alertBox(t) { const d = document.createElement("div"); d.className = "info"; d.textContent = t; $("vSet").prepend(d); setTimeout(() => d.remove(), 8000); }
 function setTitle() {
@@ -78,18 +79,34 @@ function render() {
   $("prev").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
   $("next").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
+  { let bb = $("backBar"); if (!bb) { bb = document.createElement("div"); bb.id = "backBar"; document.querySelector("main").prepend(bb); }
+    const own = (S.view === "sid" && (sidOpen || $("sidRead") && !$("sidRead").hidden)) || (S.view === "sm" && smOpen); // those screens have their own back button
+    const back = NAV.length && !own ? `<button class="chip" id="navBack">‹ ${esc(backLabel())}</button>` : "";
+    const home = (S.view === "today" || S.view === "min") && sel !== todayRd ? `<button class="chip" id="navToday">Today ›</button>` : "";
+    bb.innerHTML = back || home ? `${back || "<span></span>"}${home}` : ""; bb.hidden = !(back || home); }
   $("calcOpts").hidden = KED(S);
   if (S.view === "today") setTimeout(tick, 0);
   if (S.view === "min") { const ev = events(sel), h = ev.h, g = gDate(sel);
     $("minHead").innerHTML = `<p class="hd he" style="font-size:24px">${hebStr(h)}</p><p class="gd">${WD[dow(sel)]} ${g.d} ${GM[g.m]} ${g.y}${ev.ev.length ? " · " + ev.ev.map(esc).join(" · ") : ""}</p>`; fillDav(sel); }
   if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-gem="daf"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<!--SLOT-->', ql);
-    document.querySelectorAll("#todayCard [data-go]").forEach(b => b.onclick = () => { S.view = b.dataset.go === "sid" ? "sid" : "sm"; smWeek = 0; smOpen = null; sidOpen = null; save(); render(); scrollTo(0, 0); }); }
+    document.querySelectorAll("#todayCard [data-go]").forEach(b => b.onclick = () => { navPush(); S.view = b.dataset.go === "sid" ? "sid" : "sm"; smWeek = 0; smOpen = null; sidOpen = null; save(); render(); scrollTo(0, 0); }); }
   if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "month" && S.mview === "list") drawList();
   if (S.view === "more") drawMore();
   if (S.view === "sm") drawSM();
   if (S.view === "sid") drawSiddur();
 }
+// ---- back navigation: a stack of screens, tied to the browser history so the swipe/back gesture works too ----
+const NAV = [];
+const VNAME = { today: "Zmanim", min: "Minyanim", month: "Month", sid: "Siddur", sm: "Learn", more: "More" };
+function navPush() { NAV.push({ v: S.view, sel, cy, cm, smWeek, smOpen, sidOpen, y: scrollY }); history.pushState({ nav: NAV.length }, ""); }
+function navBack() { if (NAV.length) history.back(); }
+function backLabel() { const t = NAV[NAV.length - 1]; if (!t) return ""; return t.v === "sid" && t.sidOpen ? "Back" : t.v === "sm" && t.smOpen ? "All aliyos" : t.v === "today" && t.sel !== todayRd ? "Back" : VNAME[t.v] || "Back"; }
+addEventListener("popstate", () => {
+  const t = NAV.pop(); if (!t) return;
+  S.view = t.v; sel = t.sel; cy = t.cy; cm = t.cm; smWeek = t.smWeek; smOpen = t.smOpen; sidOpen = t.sidOpen; save(); render(); requestAnimationFrame(() => scrollTo(0, t.y || 0));
+});
+function navClear() { if (NAV.length) { const n = NAV.length; NAV.length = 0; history.go(-n); } }
 const setMonthFrom = rd => { const g = gDate(rd); cy = g.y; cm = g.m; };
 function move(k) {
   if (S.view === "sm") { smWeek += k; smOpen = null; render(); return; }
@@ -115,15 +132,16 @@ $("next").onclick = () => move(1);
 $("goToday").onclick = () => { sel = todayRd; setMonthFrom(sel); render(); };
 $("jump").addEventListener("change", e => { const v = e.target.value; if (!v) return; sel = rdOf(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)); setMonthFrom(sel); render(); });
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  NAV.length = 0;
   if ((b.dataset.v === "today" || b.dataset.v === "min") && S.view === b.dataset.v) sel = todayRd;
   if (b.dataset.v === "today") setMonthFrom(sel);
   if (b.dataset.v === "sm" && S.view === "sm") { smWeek = 0; smOpen = null; }
   if (b.dataset.v === "sid" && S.view === "sid") sidOpen = null;
   S.view = b.dataset.v; save(); render(); scrollTo(0, 0);
 });
-$("dayCard").addEventListener("click", e => { const b = e.target.closest("[data-goday]"); if (!b) return; sel = +b.dataset.goday; S.view = "today"; save(); render(); scrollTo(0, 0); });
+$("dayCard").addEventListener("click", e => { const b = e.target.closest("[data-goday]"); if (!b) return; navPush(); sel = +b.dataset.goday; S.view = "today"; save(); render(); scrollTo(0, 0); });
 $("grid").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); $("dayCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
-$("list").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; S.view = "today"; save(); render(); scrollTo(0, 0); });
+$("list").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; navPush(); sel = +c.dataset.rd; S.view = "today"; save(); render(); scrollTo(0, 0); });
 addEventListener("keydown", e => { if (/SELECT|INPUT/.test(e.target.tagName)) return; if (e.key === "ArrowLeft") move(-1); if (e.key === "ArrowRight") move(1); });
 render();
 if ("serviceWorker" in navigator) {
@@ -140,5 +158,5 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-kl],[data-kl7]"); if (!b) return;
   if (b.dataset.kl7) { S.kl7 = !S.kl7; save(); render(); return; }
   const nus = nusach(), path = nus === "a" ? ["Weekday", "Maariv", "Birkat HaLevana"] : ["Kiddush Levanah"];
-  S.view = "sid"; sidOpen = { nus, path, svc: "night", label: "Kiddush Levanah" }; save(); render(); scrollTo(0, 0);
+  navPush(); S.view = "sid"; sidOpen = { nus, path, svc: "night", label: "Kiddush Levanah" }; save(); render(); scrollTo(0, 0);
 });

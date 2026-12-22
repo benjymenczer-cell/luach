@@ -127,7 +127,7 @@ async function iyGo(a) {
 }
 const GEM_CRED = `<p class="gemCred">Vilna Shas page from <a href="https://hebrewbooks.org/shas" target="_blank" rel="noopener">HebrewBooks.org</a> (Moznaim / הוצאת ח. וגשל), via <a href="https://www.shas.org/daf-pdf/api/api-documentation.html" target="_blank" rel="noopener">Shas.org</a>. Free for non-commercial use under HebrewBooks.org's licence terms.</p>`;
 function iyClose() { $("iyOv")?.remove(); IYCUR = null; }
-addEventListener("popstate", () => { if ($("iyOv")) iyClose(); });
+addEventListener("popstate", e => { if ($("iyOv")) { iyClose(); e.stopImmediatePropagation(); } });
 function iyPickHTML(a) {
   const mas = a.g ? AMUDS.map(x => x[0]) : AMUDS.map(x => x[0]).filter(m => IYUN_CAT.some(v => v[1] === m) || ldGet("luach-iycat", []).some(v => v[1] === m));
   if (!mas.includes(a.tr)) mas.push(a.tr);
