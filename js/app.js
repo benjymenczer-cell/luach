@@ -38,6 +38,7 @@ function alertBox(t) { const d = document.createElement("div"); d.className = "i
 function setTitle() {
   const t = $("title");
   if (S.view === "more") { t.innerHTML = "<b>More</b><span>Dates, tools and settings</span>"; return; }
+  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Halacha Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
   if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Today" : WD[dow(sel)]}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
@@ -74,7 +75,8 @@ function render() {
   const mv = S.view === "month" ? (S.mview === "list" ? "list" : "month") : S.view;
   for (const [v, id] of [["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
-  document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const tabV = S.view === "sid" && NAV[NAV.length - 1]?.v === "sm" ? "sm" : S.view; // a Learn text opened in the reader still belongs to Learn
+  document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === tabV ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   $("prev").disabled = $("next").disabled = S.view === "more" || S.view === "sid" || S.view === "sm";
   $("prev").style.visibility = $("next").style.visibility = S.view === "sm" ? "hidden" : ""; // Learn has its own week buttons in the Shnayim Mikra card
   $("prev").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
@@ -102,7 +104,15 @@ const NAV = [];
 const VNAME = { today: "Zmanim", min: "Minyanim", month: "Month", sid: "Siddur", sm: "Learn", more: "More" };
 function navPush() { NAV.push({ v: S.view, sel, cy, cm, smWeek, smOpen, sidOpen, y: scrollY }); history.pushState({ nav: NAV.length }, ""); }
 function navBack() { if (NAV.length) history.back(); }
-function backLabel() { const t = NAV[NAV.length - 1]; if (!t) return ""; return t.v === "sid" && t.sidOpen ? "Back" : t.v === "sm" && t.smOpen ? "All aliyos" : t.v === "today" && t.sel !== todayRd ? "Back" : VNAME[t.v] || "Back"; }
+// the back button names the screen it returns to
+function backLabel() {
+  const t = NAV[NAV.length - 1]; if (!t) return "";
+  if (t.v === "sm") return t.smOpen ? ALY[t.smOpen.a] : S.view === "sm" && smOpen ? "All aliyos" : "Learn";
+  if (t.v === "sid") return t.sidOpen ? "Back" : "Siddur";
+  if (t.v === "month") return GM[t.cm];
+  if (t.v === "today") return t.sel === todayRd ? "Today" : WD[dow(t.sel)].slice(0, 3) + " " + gDate(t.sel).d + " " + GM[gDate(t.sel).m].slice(0, 3);
+  return VNAME[t.v] || "Back";
+}
 addEventListener("popstate", () => {
   const t = NAV.pop(); if (!t) return;
   S.view = t.v; sel = t.sel; cy = t.cy; cm = t.cm; smWeek = t.smWeek; smOpen = t.smOpen; sidOpen = t.sidOpen; save(); render(); requestAnimationFrame(() => scrollTo(0, t.y || 0));

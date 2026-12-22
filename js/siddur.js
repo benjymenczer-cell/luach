@@ -249,7 +249,7 @@ function SEASONAL(nus, c) {
   ];
 }
 async function drawSiddur() {
-  const host = $("sidHome"), rd = $("sidRead");
+  const host = $("sidHome"), rd = $("sidRead"); setTitle();
   if (sidOpen) return drawSidRead();
   host.hidden = false; rd.hidden = true;
   const nus = nusach(), c = sidCtx("shacharis"), h = c.h, dom = h.d, tw = TWEEK[dow(todayRd)];

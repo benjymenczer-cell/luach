@@ -28,6 +28,7 @@ function smCount(rd) { const d = smGet(rd), parts = smParts(parsha(rd)); let don
 
 async function drawSM() {
   const rd = smShabbos(smWeek), name = parsha(rd), parts = smParts(name), g = gDate(rd), d = smGet(rd);
+  setTitle();
   if (smOpen) return drawReader(rd, smOpen.p, smOpen.a);
   $("smRead").hidden = true; $("smList").hidden = false;
   let data;
@@ -65,7 +66,7 @@ async function drawReader(rd, p, a) {
 $("vSM").addEventListener("click", e => {
   const rd = smShabbos(smWeek), t = e.target.closest("button,input");
   if (!t) return;
-  if (t.dataset.smw != null) { navPush(); smWeek = t.dataset.smw === "0" ? 0 : smWeek + +t.dataset.smw; smOpen = null; render(); scrollTo(0, smWeek ? 0 : document.querySelector(".smnav")?.getBoundingClientRect().top + scrollY - 80 || 0); return; }
+  if (t.dataset.smw != null) { smWeek = t.dataset.smw === "0" ? 0 : smWeek + +t.dataset.smw; smOpen = null; render(); scrollTo(0, smWeek ? 0 : document.querySelector(".smnav")?.getBoundingClientRect().top + scrollY - 80 || 0); return; }
   if (t.classList.contains("tick")) { const d = smGet(rd), k = t.dataset.p + ":" + t.dataset.a; d[k] = !d[k]; smSet(rd, d); drawSM(); }
   else if (t.classList.contains("rd")) { navPush(); smOpen = { p: +t.dataset.p, a: +t.dataset.a }; drawSM(); scrollTo(0, 0); }
   else if (t.id === "smBack") { if (NAV.length) return navBack(); smOpen = null; drawSM(); scrollTo(0, 0); }
