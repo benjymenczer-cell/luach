@@ -267,7 +267,7 @@ function lhTime(w, ctx) {
   return null; // "text" (e.g. בזמנו): no clock time
 }
 function lhDay(d, sp, rd) {
-  const z = zmanim(rd, 51.57, -0.07), ctx = { rise: lhMin(z.netz), set: lhMin(z.shkia), noon: lhMin(z.chatzos), tz: lhMin(z.tzeis), rt: d.meta?.rabbeinu_tam_minutes_after_sunset || 72 };
+  const z = zmanim(rd, 51.57, -0.07), ctx = { rise: Math.round(lhMin(z.netz)), set: Math.round(lhMin(z.shkia)), noon: Math.round(lhMin(z.chatzos)), tz: Math.round(lhMin(z.tzeis)), /* whole minutes, as their site */ rt: d.meta?.rabbeinu_tam_minutes_after_sunset || 72 };
   const place = id => d.places[id] || Object.values(d.places).find(p => p.label === id || p.name_en === id);
   const gg = id => place(id)?.area === "golders-green";
   const name = id => { const p = place(id); return p ? (p.label || p.name_en || id) : id; };
