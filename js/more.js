@@ -35,8 +35,8 @@ function learnHTML() {
     <p class="cred">Opens the publisher's or collector's own page; issues are added there each week, usually by Thursday.</p></div>`;
 }
 const PSHEETS = [
-  { n: "באר הפרשה", d: "R' Elimelech Biderman · issues by parsha (TorahTable)", u: "https://torahtable.com/publications/%D7%92%D7%9C%D7%99%D7%95%D7%9F-%D7%91%D7%90%D7%A8-%D7%94%D7%A4%D7%A8%D7%A9%D7%94" },
-  { n: "חוקי חיים", d: "Dirshu · latest gilyonos", u: "https://www.dirshu.co.il/category/%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA-%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9D/chukai-chaim/" },
+  { n: "באר הפרשה", d: "R' Elimelech Biderman · Tashma, newest first", u: "https://tashma.co.il/gilyonot/g/%D7%91%D7%90%D7%A8%20%D7%94%D7%A4%D7%A8%D7%A9%D7%94" },
+  { n: "חוקי חיים", d: "Dirshu halacha gilyon · Tashma, Hebrew and English", u: "https://tashma.co.il/gilyonot/g/%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%99%D7%99%D7%9D" },
   { n: "This week's gilyonos", d: "Gilyoines.com · 100+ sheets, Be'er HaParsha in English too", u: "https://gilyoines.com/" },
   { n: "Dirshu sheets for Shabbos", d: "Dirshu · all its weekly sheets", u: "https://www.dirshu.co.il/%d7%94%d7%95%d7%a8%d7%93%d7%95%d7%aa-%d7%93%d7%a8%d7%a9%d7%95/%d7%a2%d7%9c%d7%95%d7%a0%d7%99%d7%9d-%d7%9c%d7%94%d7%95%d7%a8%d7%93%d7%94/" }
 ];
