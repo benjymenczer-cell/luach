@@ -193,6 +193,7 @@ function todayList() {
     } else add("Maariv", A ? ["Weekday", "Maariv"] : ["Weekday Maariv"], "night", "מעריב");
     if (cn.chanukah) add("Chanukah candles", A ? ["Festivals", "Chanukah"] : ["Chanukah", "Menorah Lighting"], "night", "הדלקת נר חנוכה");
   }
+  if (klNight(todayRd)?.ok) add("Kiddush Levanah tonight", A ? ["Weekday", "Maariv", "Birkat HaLevana"] : ["Kiddush Levanah"], "night", "קידוש לבנה");
   return L;
 }
 // more tefillos and brachos (from the Sefard siddur and other Sefaria texts, the same in every nusach unless a path is given per nusach)
@@ -303,6 +304,14 @@ async function sidFill() {
       $("sidBody").innerHTML = renderNode(n, c, [], 0, o.nus).replace(/^/, `<p class="hd he">${esc(n.t)}</p>`);
       return;
     }
+    if (o.ccsh) { // Chofetz Chaim / Shmiras HaLashon of the day, in English (Silverstein) or Hebrew
+      const he = !!S.ccHe, book = await getJSON(`x/${o.ccsh.kind}-${he ? "he" : "en"}.json`), parts = ccshPieces(o.ccsh.kind, o.ccsh.ref, book);
+      const title = o.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : ["Shmiras HaLashon", "שמירת הלשון"];
+      $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw"><button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
+        + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
+        + (he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
+      return;
+    }
     if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha
       const [s1, f1] = dhRef(o.hal.b), [s2, f2] = o.hal.e ? dhRef(o.hal.e, 1) : [s1, f1 || Infinity], out = [`<p class="hd he">${esc(o.label)}</p>`];
       for (let si = s1; si <= s2; si++) {
@@ -388,6 +397,7 @@ function sidToc() {
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
+  if (e.target.closest("#ccLang")) { S.ccHe = !S.ccHe; save(); sidFill(); return; }
   const tw = $("sidTocWrap"); if (tw && !tw.hidden && !e.target.closest("#sidTocWrap,#sidToc,#sidRun")) { tw.hidden = true; return; } // tap outside closes the contents
   if (t?.id === "sidMode") { S.sidPages = S.sidPages !== true; save(); PG.k = 0; drawSidRead(); return; }
   if (t?.id === "sidToc") { sidToc(); return; }

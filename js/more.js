@@ -25,11 +25,23 @@ function learnHTML() {
       <button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>Opens at ${am.daf}${am.side}</span></button>
       <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
       <button class="tb" id="halToday"><b>Halacha Yomis · Dirshu</b><span id="dhLbl">Mishnah Berurah</span></button>
+      <button class="tb" id="ccToday"><b>Chofetz Chaim</b><span id="ccLbl">Today's piece</span></button>
+      <button class="tb" id="shToday"><b>Shmiras HaLashon</b><span id="shLbl">Today's piece</span></button>
       <button class="tb" id="chumashToday"><b>Chumash with Rashi</b><span>Today's aliyah</span></button>
       <button class="tb" id="tehToday"><b>Tehillim</b><span>Today's kapitlach</span></button>
-    </div><div id="myText"></div><p class="cred">Halacha Yomis follows Dirshu's Daf HaYomi B'Halacha (schedule typed up by Hebcal from Dirshu's luach, to 31 Aug 2027): the Shulchan Aruch with the Mishnah Berurah and Biur Halacha on each se'if, text via Sefaria; the Mishnah Berurah notes are placed by the words they quote, so check the edge of a day's piece in your own Mishnah Berurah. Daf Yomi and Amud HaYomi open in tzuras hadaf (the Vilna Shas, from HebrewBooks.org via Shas.org); swipe for the next amud, ⌕ for any daf. The text with translation: <a href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener">Daf Yomi on Sefaria</a>, <a href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener">Amud HaYomi on Sefaria</a>. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>`;
+    </div><div id="myText"></div><p class="cred">Chofetz Chaim and Shmiras HaLashon follow the daily luach printed in the seforim (as worked out by Hebcal), in English (Rabbi Shraga Silverstein's translation) or Hebrew, via Sefaria. Halacha Yomis follows Dirshu's Daf HaYomi B'Halacha (schedule typed up by Hebcal from Dirshu's luach, to 31 Aug 2027): the Shulchan Aruch with the Mishnah Berurah and Biur Halacha on each se'if, text via Sefaria; the Mishnah Berurah notes are placed by the words they quote, so check the edge of a day's piece in your own Mishnah Berurah. Daf Yomi and Amud HaYomi open in tzuras hadaf (the Vilna Shas, from HebrewBooks.org via Shas.org); swipe for the next amud, ⌕ for any daf. The text with translation: <a href="https://www.sefaria.org/${(SEF_DAF[df.tr] || df.tr).replace(/ /g, "_")}.${df.daf}a" target="_blank" rel="noopener">Daf Yomi on Sefaria</a>, <a href="https://www.sefaria.org/${(SEF_DAF[am.tr] || am.tr).replace(/ /g, "_")}.${am.daf}${am.side}" target="_blank" rel="noopener">Amud HaYomi on Sefaria</a>. Iyun HaAmud is Dirshu's free kuntres for the Amud HaYomi: save a volume once and it opens at the day's amud. Cycles checked against Hebcal and Dirshu's luach.</p></div>
+  <div class="card"><div class="sec" style="margin-top:0">Parsha sheets · ${esc(parsha(smShabbos(0)))}</div>
+    <div class="tl">${PSHEETS.map(p => `<a class="tb" href="${p.u}" target="_blank" rel="noopener"><b>${p.n}</b><span>${p.d}</span></a>`).join("")}</div>
+    <p class="cred">Opens the publisher's or collector's own page; issues are added there each week, usually by Thursday.</p></div>`;
 }
+const PSHEETS = [
+  { n: "באר הפרשה", d: "R' Elimelech Biderman · issues by parsha (TorahTable)", u: "https://torahtable.com/publications/%D7%92%D7%9C%D7%99%D7%95%D7%9F-%D7%91%D7%90%D7%A8-%D7%94%D7%A4%D7%A8%D7%A9%D7%94" },
+  { n: "חוקי חיים", d: "Dirshu · latest gilyonos", u: "https://www.dirshu.co.il/category/%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA-%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9D/chukai-chaim/" },
+  { n: "This week's gilyonos", d: "Gilyoines.com · 100+ sheets, Be'er HaParsha in English too", u: "https://gilyoines.com/" },
+  { n: "Dirshu sheets for Shabbos", d: "Dirshu · all its weekly sheets", u: "https://www.dirshu.co.il/%d7%94%d7%95%d7%a8%d7%93%d7%95%d7%aa-%d7%93%d7%a8%d7%a9%d7%95/%d7%a2%d7%9c%d7%95%d7%a0%d7%99%d7%9d-%d7%9c%d7%94%d7%95%d7%a8%d7%93%d7%94/" }
+];
 async function fillLearn() {
+  try { const x = ccshToday(todayRd, await ccsLoad()); if ($("ccLbl")) $("ccLbl").textContent = x ? ccshLabel("cc", x.cc) : "Luach not yet available"; if ($("shLbl")) $("shLbl").textContent = x ? ccshLabel("sh", x.sh) : ""; } catch (e) {}
   try { const x = dafHalacha(todayRd, await dhLoad()); if ($("dhLbl")) $("dhLbl").textContent = x ? `${x.review ? "Chazarah " : ""}MB ${dhLabel(x)}${x.daf ? ` · daf ${x.daf}${x.side === "a" ? "." : ":"}` : ""}` : "Luach not yet available"; } catch (e) { if ($("dhLbl")) $("dhLbl").textContent = "Needs a connection once"; }
   try { const my = await mishnahYomis(todayRd); if ($("myLbl")) $("myLbl").innerHTML = my.length ? `${esc(my[0].e)} ${my[0].c}:${my[0].m}${my[1] ? "–" + (my[1].c !== my[0].c ? my[1].c + ":" : "") + my[1].m : ""}` : ""; } catch (e) { if ($("myLbl")) $("myLbl").textContent = "Needs a connection once"; } }
 function moreHTML() {
@@ -136,6 +148,8 @@ async function moreClick(e) {
     $("myText").innerHTML = `<div class="sidb" style="font-size:${S.fs || 22}px">${my.map((x, i) => { const src = i && f2 ? f2 : f; return `<h4 class="sh">${esc(src.he || x.he)} ${gem(x.c)}:${gem(x.m)}</h4><p>${esc(src.ch[x.c - 1][x.m - 1])}</p>`; }).join("")}</div>`;
   } else if (t.id === "chumashToday") { const a = Math.min(dow(todayRd), 6), r = smShabbos(0), parts = smParts(parsha(r)); S.view = "sm"; smWeek = 0; smOpen = { p: parts[0], a }; S.rashi = true; save(); render(); scrollTo(0, 0); }
   else if (t.id === "halToday") { const x = dafHalacha(todayRd, await dhLoad()); if (!x) return; S.view = "sid"; sidOpen = { hal: x, label: (x.review ? "חזרה · " : "") + "משנה ברורה · " + dhHe(x) }; save(); render(); scrollTo(0, 0); }
+  else if (t.id === "ccToday" || t.id === "shToday") { const x = ccshToday(todayRd, await ccsLoad()); if (!x) return; const kind = t.id === "ccToday" ? "cc" : "sh";
+    S.view = "sid"; sidOpen = { ccsh: { kind, ref: x[kind] }, label: kind === "cc" ? "חפץ חיים" : "שמירת הלשון" }; save(); render(); scrollTo(0, 0); }
   else if (t.id === "tehToday") { S.view = "sid"; sidOpen = null; save(); render(); setTimeout(() => document.querySelector('[data-t="m"]')?.click(), 50); }
   else if (t.dataset.del != null) { const list = ldGet("luach-dates", []).map(x => ({ ...x, next: nextAnniv(x) })).sort((a, b) => a.next - b.next); const rm = list[+t.dataset.del]; ldSet("luach-dates", ldGet("luach-dates", []).filter(x => !(x.name === rm.name && x.hd === rm.hd && x.hm === rm.hm && x.hy === rm.hy))); drawMore(); }
   else if (t.id === "dAdd") {

@@ -80,3 +80,55 @@ const dhLabel = x => { const [s1, f1] = dhRef(x.b), [s2, f2] = x.e ? dhRef(x.e, 
 const dhHe = x => { const [s1, f1] = dhRef(x.b), [s2, f2] = x.e ? dhRef(x.e, 1) : [s1, f1], sf = f => f && f !== Infinity ? gem(f) : "";
   if (s1 === s2) return `סימן ${gem(s1)}${f1 ? (x.e && f2 !== f1 ? `, סעיפים ${sf(f1)}–${f2 === Infinity ? "סוף" : sf(f2)}` : `, סעיף ${sf(f1)}`) : ""}`;
   return `סימן ${gem(s1)}${f1 ? " סעיף " + sf(f1) : ""} – סימן ${gem(s2)}${f2 && f2 !== Infinity ? " סעיף " + sf(f2) : ""}`; };
+
+// ---- Chofetz Chaim and Shmiras HaLashon yomi (the daily luach printed in the seforim; schedule worked out by Hebcal, @hebcal/learning,
+// BSD-2-Clause, stored day by day from 12 Sep 2026 in x/cc-sh-schedule.json); text from Sefaria: Hebrew, and Rabbi Shraga Silverstein's English (CC-BY) ----
+let CCS = null;
+const ccsLoad = () => CCS || (CCS = getJSON("x/cc-sh-schedule.json"));
+function ccshToday(rd, T) { const [y, m, d] = T.start.split("-").map(Number), i = rd - rdOf(y, m - 1, d); return i >= 0 && i < T.days.length ? { cc: T.days[i][0], sh: T.days[i][1] } : null; }
+const CC_NODE = { Hakdamah: ["Preface"], Psichah: ["Introduction to the Laws of the Prohibition of Lashon Hara and Rechilut", "Opening Comments"],
+  Lavin: ["Introduction to the Laws of the Prohibition of Lashon Hara and Rechilut", "Negative Commandments"], Asin: ["Introduction to the Laws of the Prohibition of Lashon Hara and Rechilut", "Positive Commandments"],
+  Arurin: ["Introduction to the Laws of the Prohibition of Lashon Hara and Rechilut", "Curses"], HilchosLH: ["Part One, The Prohibition Against Lashon Hara"], HilchosRechilus: ["Part Two, The Prohibition Against Rechilut"], Tziyurim: ["Illustrations"] };
+const CC_NAME = { Hakdamah: ["Preface", "הקדמה"], Psichah: ["Introduction: opening", "פתיחה"], Lavin: ["Introduction: the negative commandments", "פתיחה · לאוין"], Asin: ["Introduction: the positive commandments", "פתיחה · עשין"],
+  Arurin: ["Introduction: the curses", "פתיחה · ארורין"], HilchosLH: ["Hilchos Lashon Hara", "הלכות לשון הרע"], HilchosRechilus: ["Hilchos Rechilus", "הלכות רכילות"], Tziyurim: ["Illustrations", "ציורים"] };
+const SH_NODE = { Hakdamah: "Introduction", "Shar Hazechira": "The Gate of Remembering", "Shar Hatvuna": "The Gate of Discerning", "Shar Hatorah": "The Gate of Torah", "Chasimas Hasefer": "Epilogue", x: "" };
+const SH_NAME = { Hakdamah: ["Introduction", "הקדמה"], "Shar Hazechira": ["Shaar HaZechirah", "שער הזכירה"], "Shar Hatvuna": ["Shaar HaTevunah", "שער התבונה"], "Shar Hatorah": ["Shaar HaTorah", "שער התורה"], "Chasimas Hasefer": ["Chasimas HaSefer", "חתימת הספר"], x: ["", ""] };
+const cp = s => { const [a, b] = String(s).split(".").map(Number); return [a, b || 0]; }; // "2.10" -> [2, 10]
+// the day's piece as [{title, paras}] from the book's text (book: x/cc-en.json etc.)
+function ccshPieces(kind, ref, book) {
+  const f = ref.split("|"), out = [];
+  if (kind === "cc") {
+    const [k, b, e0] = f, e = e0 ? Math.max(...e0.split(",").map(Number).filter(n => n)) || e0 : e0; let node = book; for (const p of CC_NODE[k]) node = node?.[p];
+    if (!node) return out;
+    if (k === "HilchosLH" || k === "HilchosRechilus") {
+      const [p1, s1] = cp(b), [p2, s2] = e ? cp(e) : [p1, s1];
+      for (let p = p1; p <= p2; p++) { const pr = node["Principle " + p]; if (!pr) continue; const from = p === p1 ? s1 : 1, to = p === p2 ? s2 : (pr[""] || []).length;
+        if (from <= 1 && pr["Opening Comments"]) out.push({ t: [`Principle ${p}: opening`, `כלל ${gem(p)} · הקדמה`], p: pr["Opening Comments"].flat() });
+        for (let s = Math.max(from, 1); s <= to; s++) if (pr[""]?.[s - 1]) out.push({ t: [`Principle ${p}, ${s}`, `כלל ${gem(p)} סעיף ${gem(s)}`], p: [pr[""][s - 1]].flat() }); }
+    } else if (k === "Tziyurim") { for (let i = +b; i <= +(e || b); i++) if (node["Illustration " + i]) out.push({ t: [`Illustration ${i}`, `ציור ${gem(i)}`], p: node["Illustration " + i].flat() }); }
+    else { const L = node.flat(), from = b ? +b : 1, to = e ? +e : b ? +b : L.length; out.push({ t: CC_NAME[k], p: L.slice(from - 1, to) }); }
+  } else {
+    const [bk, k, b, e] = f, node = book[bk === "1" ? "Book I" : "Book II"]?.[SH_NODE[k]]; if (!node) return out;
+    if (k === "Hakdamah") { out.push({ t: SH_NAME[k], p: node.flat().slice(+b - 1, +(e || b)) }); return out; }
+    const [c1, p1] = cp(b), [c2, p2] = e ? cp(e) : [c1, p1];
+    for (let c = c1; c <= c2; c++) { const ch = node[c - 1]; if (!ch) continue; const from = c === c1 ? p1 : 1, to = c === c2 ? p2 : ch.length;
+      out.push({ t: [`${SH_NAME[k][0] ? SH_NAME[k][0] + ", " : ""}chapter ${c}${from > 1 || to < ch.length ? `:${from}${to > from ? "–" + to : ""}` : ""}`, `${SH_NAME[k][1] ? SH_NAME[k][1] + " " : ""}פרק ${gem(c)}`], p: ch.slice(from - 1, to).flat() }); }
+  }
+  return out;
+}
+const ccshLabel = (kind, ref) => { const f = ref.split("|");
+  if (kind === "cc") { const [k, b, e] = f; return `${CC_NAME[k][0]}${b ? " " + b : ""}${e && e !== b ? "–" + e.split(",").pop() : ""}`; }
+  const [bk, k, b, e] = f; return `${bk === "2" ? "Book II, " : ""}${SH_NAME[k][0] || "chapter"} ${b}${e && e !== b ? "–" + e : ""}`; };
+
+// ---- Kiddush Levanah: may it be said on the night that begins on the evening of rd? ----
+// From 3 days after the molad (or 7, if that's the minhag: S.kl7) until half a month after it (14 days 18 h 22 min 1⅔ ch.);
+// not on Friday night or the night of Yom Tov; in Av only from Motzei Tishah BeAv, in Tishrei only from Motzei Yom Kippur.
+function klNight(rd) {
+  const h = heb(rd + 1), z = Z(rd), z2 = Z(rd + 1); // the night belongs to the next Hebrew day
+  const ms = moladMs(h.y, h.m), from = ms + (S.kl7 ? 7 : 3) * 864e5, sof = ms + (14 * 24 + 18) * 3600e3 + 22 * 6e4 + 1.67 * 3333 - 6e4;
+  const nightA = z.tzeis, nightB = z2.alos72 || z2.netz;
+  if (h.d > 16 || from > nightB || sof < nightA) return null;
+  const why = dow(rd) === 5 ? "Friday night: usually left for Motzei Shabbos" : events(rd + 1).kind === "yt" && events(rd).kind !== "yt" ? "Yom Tov night: usually left for Motzei Yom Tov"
+    : h.m === 5 && h.d < 10 ? "In Av, from Motzei Tishah BeAv" : h.m === 7 && h.d < 11 ? "In Tishrei, from Motzei Yom Kippur" : "";
+  return { from, sof, ok: !why, why, until: Math.min(sof, nightB), last: sof < Z(rd + 1).tzeis, motzaei: dow(rd) === 6 };
+}

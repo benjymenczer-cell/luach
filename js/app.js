@@ -8,7 +8,12 @@ function extrasHTML(rd) {
   // Kiddush Levanah window for this month
   const ms = moladMs(h.y, h.m), from3 = ms + 3 * 864e5, from7 = ms + 7 * 864e5, sof = ms + (14 * 24 + 18) * 3600e3 + 22 * 6e4 + 1.67 * 3333 - 6e4;
   const dayA = msOf(rd), dayB = dayA + 864e5 + 12 * 3600e3;
-  if (from3 < dayB && sof > dayA && h.d <= 15) out.push(`<div class="info">Kiddush Levanah: from ${fmtWhen(from3)} (7 days: ${fmtWhen(from7)}) until <b>${fmtWhen(sof, "f")}</b></div>`);
+  if (from3 < dayB && sof > dayA && h.d <= 15) {
+    const kn = klNight(rd);
+    out.push(`<div class="info">Kiddush Levanah: from ${fmtWhen(from3)} (7 days: ${fmtWhen(from7)}) until <b>${fmtWhen(sof, "f")}</b>`
+      + (kn ? `<br>${kn.ok ? `<b>Tonight${kn.motzaei ? " (Motzei Shabbos)" : ""}${kn.last ? ", the last night" : ""}</b>${kn.last ? ` until ${fmtWhen(kn.until, "f")}` : ""} · <button class="lk" data-kl="1">Open</button>` : esc(kn.why)}` : "")
+      + ` · <button class="lk" data-kl7="1">${S.kl7 ? "Waiting 7 days" : "Waiting 3 days"}</button></div>`);
+  }
   const ev = events(rd);
   if (ev.ev.some(e => e.startsWith("Mevarchim")) || h.d === 29 || h.d === 30 || h.d === 1) { const nm = h.d >= 23 ? (h.m === lastM(h.y) ? 1 : h.m === 6 ? 7 : h.m + 1) : h.m, ny2 = nm === 7 && h.m === 6 ? h.y + 1 : h.y, mp = moladParts(ny2, nm);
     out.push(`<div class="info">Molad ${esc(mName(nm, ny2))}: <b>${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Shabbos"][mp.dow]} ${String(mp.h).padStart(2, "0")}:${String(mp.min).padStart(2, "0")}</b> and ${mp.ch} chalakim (Yerushalayim time)</div>`); }
@@ -44,7 +49,7 @@ function drawGrid() {
     const rd = first + i, ev = events(rd), h = ev.h, lab = ev.ev.filter(e => !e.startsWith("Omer") && !e.startsWith("Mevarchim")).join(" · ");
     const hd = h.d === 1 ? gem(1) + `<span class="mn"> ${mName(h.m, h.y, true)}</span>` : gem(h.d);
     cells.push(`<button class="cell ${ev.kind} ${rd === todayRd ? "today" : ""} ${rd === sel ? "sel" : ""}" data-rd="${rd}" aria-label="${i + 1} ${GM[cm]}, ${esc(engHeb(h))}, shkia ${tm(Z(rd).shkia, "f")}${lab ? ", " + esc(lab) : ""}">
-      <span class="m"></span><span class="t"><span class="g">${i + 1}</span><span class="h he">${hd}</span></span>
+      <span class="m"></span>${klNight(rd)?.ok ? '<span class="kl" title="Kiddush Levanah tonight">☾</span>' : ""}<span class="t"><span class="g">${i + 1}</span><span class="h he">${hd}</span></span>
       <span class="l">${esc(lab)}</span>${S.gridShkia ? `<span class="s">${tm(Z(rd).shkia, "f")}</span>` : ""}</button>`);
   }
   $("grid").innerHTML = cells.join(""); $("grid").classList.toggle("sk", !!S.gridShkia);
@@ -128,3 +133,10 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && Date.now() - (+sessionStorage.getItem("swr") || 0) > 60000) { sessionStorage.setItem("swr", Date.now()); location.reload(); } });
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { const n = new Date(); if (rdOf(n.getFullYear(), n.getMonth(), n.getDate()) !== todayRd) location.reload(); } });
+// Kiddush Levanah: open the text, or switch between waiting 3 and 7 days after the molad
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-kl],[data-kl7]"); if (!b) return;
+  if (b.dataset.kl7) { S.kl7 = !S.kl7; save(); render(); return; }
+  const nus = nusach(), path = nus === "a" ? ["Weekday", "Maariv", "Birkat HaLevana"] : ["Kiddush Levanah"];
+  S.view = "sid"; sidOpen = { nus, path, svc: "night", label: "Kiddush Levanah" }; save(); render(); scrollTo(0, 0);
+});
