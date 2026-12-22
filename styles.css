@@ -123,7 +123,10 @@ a.tb{text-decoration:none;color:inherit}
 .al small{display:block;color:var(--mute);font-size:13px}
 .rd{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px;font-weight:600;cursor:pointer;color:var(--acc)}
 .rtools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
-.flow{direction:rtl;text-align:justify;font:400 22px/2 "Noto Serif Hebrew","Frank Ruhl Libre",serif;hyphens:none}
+.flow{direction:rtl;text-align:right;font:400 22px/1.85 "Noto Serif Hebrew","Frank Ruhl Libre",serif;hyphens:none}
+.flow p{margin:0}.flow .pv{padding:8px 0 10px;border-bottom:1px solid var(--line)}.flow .pv.pp{border-bottom:2px solid var(--acc);margin-bottom:6px}.flow .pch{font:700 15px/1 "Noto Serif Hebrew",serif;color:var(--acc);margin:14px 0 2px}
+.flow .r2{color:var(--ink);padding-right:10px;border-right:3px solid var(--soft);margin-top:2px}
+.flow .tg{display:block;margin-top:4px}.flow .tv{font-size:14px;opacity:.75}
 .flow .vn{font:600 14px/1 Inter,sans-serif;color:var(--acc);vertical-align:super;margin-inline:2px 4px;unicode-bidi:isolate}
 .flow .m2{color:var(--ink)}
 .flow .tg{font-size:18px;color:var(--mute)}
@@ -244,3 +247,5 @@ a.tb{text-decoration:none;color:inherit}
 #shPick{max-width:38%;font:inherit;font-size:14px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;direction:rtl}
 .ccnav{display:flex;justify-content:space-between;gap:8px;margin:22px 0 6px}.ccnav .chip{font-size:15px}.cctoc{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.cctoc details{margin:2px 0}.cctoc summary{cursor:pointer;padding:6px 0;font-weight:600}.cctoc .lk.cur{font-weight:700;text-decoration:underline}
 .cctoc .kap{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.cctoc .kap .chip{min-width:44px;font-size:15px}.cctoc .chip.cur{font-weight:700;outline:2px solid var(--acc,#888)}
+
+.zsec{display:flex;align-items:center;justify-content:space-between;gap:8px}.zsec .chip{font-size:14px;padding:4px 10px}.zl dt.he{font-family:"Noto Serif Hebrew",serif;direction:rtl;text-align:left;font-size:1.06em}.big small.he{font-family:"Noto Serif Hebrew",serif;text-transform:none;letter-spacing:0}

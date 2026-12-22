@@ -117,12 +117,24 @@ function shabTimes(rd) {
   return out;
 }
 
+// zmanim names in Hebrew (toggle: S.zmHe)
+const ZHE = { "Alos hashachar – early (16.1°)": "עלות השחר – מוקדם (16.1°)", "Alos hashachar (72 min)": "עלות השחר (72 דק׳)", "Alos hashachar (16.1°)": "עלות השחר (16.1°)",
+  "Misheyakir – early": "משיכיר – מוקדם", "Misheyakir": "משיכיר", "Misheyakir (11.5°)": "משיכיר (11.5°)", "Netz hachamah": "הנץ החמה", "Netz (sunrise)": "הנץ החמה", "Netz": "הנץ",
+  "Sof zman Shema – MGA early": "סוף זמן ק״ש – מג״א מוקדם", "Sof zman Shema – MGA": "סוף זמן ק״ש – מג״א", "Sof zman Shema – from netz": "סוף זמן ק״ש – מהנץ", "Sof zman Shema – Gra": "סוף זמן ק״ש – גר״א",
+  "Sof zman Shema (MGA)": "סוף זמן ק״ש (מג״א)", "Sof zman Shema (Gra)": "סוף זמן ק״ש (גר״א)",
+  "Sof zman Tefillah – from alos": "סוף זמן תפילה – מעלות", "Sof zman Tefillah – from netz": "סוף זמן תפילה – מהנץ", "Sof zman Tefillah – MGA": "סוף זמן תפילה – מג״א", "Sof zman Tefillah – Gra": "סוף זמן תפילה – גר״א",
+  "Chatzos": "חצות", "Mincha gedolah": "מנחה גדולה", "Mincha ketanah": "מנחה קטנה", "Plag haMincha": "פלג המנחה", "Shkias hachamah": "שקיעת החמה", "Shkia (sunset)": "שקיעת החמה", "Shkia": "שקיעה",
+  "Laila": "לילה", "Laila – Rabbeinu Tam": "לילה – ר״ת", "Tzeis hakochavim (8.5°)": "צאת הכוכבים (8.5°)", "Tzeis – Rabbeinu Tam (72 min)": "צאת הכוכבים – ר״ת (72 דק׳)", "Tzeis": "צאת הכוכבים",
+  "Candle lighting": "הדלקת נרות", "Kabbolas Shabbos": "קבלת שבת", "Motzei Shabbos": "מוצאי שבת", "Yom Tov ends": "מוצאי יום טוב", "Motzei Shabbos R\"T": "מוצאי שבת ר״ת",
+  "Fast began": "תחילת הצום", "Fast begins": "תחילת הצום", "Fast ends": "סוף הצום" };
+const zn = n => S.zmHe && ZHE[n] ? ZHE[n] : n;
+const znc = n => S.zmHe && ZHE[n] ? " he" : "";
 function dayHead(rd, ev, h, g, big, z) {
   return `<p class="hd he">${hebStr(h)}</p>
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
-    <button class="tb fullday" data-goday="${rd}"><b>Full day and zmanim ›</b><span>Netz ${tm(z.netz, "c")} · Shkia ${tm(z.shkia, "f")} · ${KED(S) ? "Laila " + tm(z.lila8, "c") : "Tzeis " + tm(z.tzeis, "c")}</span></button>`;
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${esc(zn(b[0]))}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <button class="tb fullday" data-goday="${rd}"><b>Full day and zmanim ›</b><span>${zn("Netz")} ${tm(z.netz, "c")} · ${zn("Shkia")} ${tm(z.shkia, "f")} · ${KED(S) ? zn("Laila") + " " + tm(z.lila8, "c") : zn("Tzeis") + " " + tm(z.tzeis, "c")}</span></button>`;
 }
 function dayHTML(rd, compact) {
   const ev = events(rd), h = ev.h, z = Z(rd), g = gDate(rd), st = shabTimes(rd), live = rd === todayRd, nowMs = Date.now();
@@ -147,10 +159,10 @@ function dayHTML(rd, compact) {
   return `<p class="hd he">${hebStr(h)}</p>
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small>${esc(b[0])}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${esc(zn(b[0]))}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
     <!--SLOT--><div id="zmPane">
-    <div class="sec">Zmanim · ${esc(L()[0])}</div>
-    <dl class="zl">${rows.map(r => `<dt class="${cls(r)}">${r.name}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    <div class="sec zsec"><span>${S.zmHe ? "זמני היום" : "Zmanim"} · ${esc(L()[0])}</span><button class="chip" id="zmLang" aria-label="Zmanim names in ${S.zmHe ? "English" : "Hebrew"}">${S.zmHe ? "English" : "עברית"}</button></div>
+    <dl class="zl${S.zmHe ? " zhe" : ""}">${rows.map(r => `<dt class="${cls(r)}${znc(r.name)}">${zn(r.name)}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt class="${znc(r[0])}">${esc(zn(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
     ${z.alos == null ? '<div class="note">In midsummer the sun does not reach 16.1° below the horizon here, so there is no alos by degrees; many follow 72 minutes before netz (' + tm(z.netz - 72 * 6e4, "c") + ').</div>' : ""}
     ${extrasHTML(rd)}
     <div class="note">${KED(S) ? "Following the Kedassia (UOHC) luach for London" : "Candle lighting " + S.cand + " min before shkia"} · change in Settings</div></div>`;

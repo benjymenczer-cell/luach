@@ -2,7 +2,12 @@
 const ALY = ["Rishon", "Sheni", "Shlishi", "Revi'i", "Chamishi", "Shishi", "Shevi'i"];
 const ALYH = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי"];
 let smWeek = 0, smOpen = null, smCache = {};
-const stam = s => s.replace(/\{[פס]\}/g, " ").replace(/[\u0591-\u05C7]/g, m => m === "\u05BE" ? " " : "").replace(/[׃|]/g, "").replace(/\s+/g, " ").trim();
+// the text has ketiv [kri] pairs and (פ)/(ס) section marks: read the kri; the scroll shows the ketiv
+const BRK = /\s*[({][פס][)}]\s*/g;
+const kri = s => s.replace(BRK, " ").replace(/(^|\s)([\u05D0-\u05EA]+)\s*\[([^\]]+)\]/g, "$1$3").replace(/[\[\]]/g, "").trim();
+const ketiv = s => s.replace(BRK, " ").replace(/\s*\[[^\]]+\]/g, "").trim();
+const brk = s => (s.match(/[({]([פס])[)}]\s*$/) || [])[1] || "";
+const stam = s => ketiv(s).replace(/\{[פס]\}/g, " ").replace(/[\u0591-\u05C7]/g, m => m === "\u05BE" ? " " : "").replace(/[׃|]/g, "").replace(/\s+/g, " ").trim();
 const tamim = s => S.taamim === false ? s.replace(/[\u0591-\u05AF\u05BD]/g, "") : s;
 // The Shabbos of the parsha to learn: the first Shabbos from today (offset by weeks) that has a weekly parsha.
 function smShabbos(off) {
@@ -50,8 +55,8 @@ async function drawReader(rd, p, a) {
       <div class="tg2"${S.tikkun ? " hidden" : ""}><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
     <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">Shnayim Mikra</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">Tikkun</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">With trop</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">Without trop</button></div>
     <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
-    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""} tk-${S.tikkun === true ? "both" : S.tikkun}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(t)}</div><div class="c2">${S.tikkun === "stam" ? `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>` : ""}${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(t)), rs = rashi && rashi[a] && rashi[a][i] || [];
-      return `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span><span>${m}</span> ${S.twice === false ? "" : `<span class="m2">${m}</span> `}${o ? `<span class="tg">${esc(o)}</span> ` : ""}${rs.length ? `<span class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</span>` : ""}`; }).join("")}</div>`}
+    ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""} tk-${S.tikkun === true ? "both" : S.tikkun}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(kri(t))}</div><div class="c2">${S.tikkun === "stam" ? `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>` : ""}${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(kri(t))), rs = rashi && rashi[a] && rashi[a][i] || [], b = brk(t), ch = i === 0 || al.v[i - 1][0] !== c;
+      return `${ch ? `<div class="pch">פרק ${gem(c)}</div>` : ""}<div class="pv${b === "פ" ? " pp" : b === "ס" ? " ps" : ""}"><p class="r1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${m}</p>${S.twice === false ? "" : `<p class="r2">${m}</p>`}${o ? `<p class="tg">${esc(o).replace(/\(([^)]*)\)/g, '<small class="tv">($1)</small>')}</p>` : ""}${rs.length ? `<div class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</div>` : ""}</div>`; }).join("")}</div>`}
     <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;
 }
 

@@ -28,9 +28,10 @@ function tick() {
   const nx = rows.filter(r => r[1] > now).sort((a, b) => a[1] - b[1])[0];
   if (!nx) { el.hidden = true; return; }
   const m = Math.round((nx[1] - now) / 6e4), hh = Math.floor(m / 60), mm = m % 60;
-  el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px">${esc(nx[0])}</b> at ${tm(nx[1], "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
+  el.hidden = false; el.innerHTML = `<span>Next: <b style="font-size:16px" class="${znc(nx[0])}">${esc(zn(nx[0]))}</b> at ${tm(nx[1], "f")}</span><b>${hh ? hh + "h " : ""}${mm}m</b>`;
 }
 setInterval(tick, 30000);
+document.addEventListener("click", e => { if (e.target.closest("#zmLang")) { S.zmHe = !S.zmHe; save(); render(); } });
 function alertBox(t) { const d = document.createElement("div"); d.className = "info"; d.textContent = t; $("vSet").prepend(d); setTimeout(() => d.remove(), 8000); }
 function setTitle() {
   const t = $("title");
