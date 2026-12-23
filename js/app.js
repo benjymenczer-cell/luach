@@ -22,6 +22,7 @@ function extrasHTML(rd) {
 }
 const fmtWhen = (ms, mode) => { const d = new Date(ms); const day = new Intl.DateTimeFormat("en-GB", { timeZone: L()[3], weekday: "short", day: "numeric", month: "short" }).format(d); return day + " " + tm(ms, mode || "c"); };
 function tick() {
+  if (typeof ZNEXT !== "undefined" && ZNEXT && (S.view === "today") && sel === todayRd) { if (Date.now() >= ZNEXT.ms) render(); else if ($("zIn")) $("zIn").textContent = zIn(ZNEXT.ms); }
   const el = $("cd"); if (!el) return;
   const z = Z(todayRd), now = Date.now(), k = KED(S), rows = [["Netz", z.netz, "c"], ["Sof zman Shema (MGA)", z.shmaM, "f"], ["Sof zman Shema (Gra)", z.shmaG, "f"], ["Chatzos", z.chatzos, "r"], ["Mincha gedolah", z.mg, k ? "r" : "c"], ["Plag haMincha", z.plag, k ? "r" : "c"], ["Shkia", z.shkia, "f"], [k ? "Laila" : "Tzeis", k ? z.lila8 : z.tzeis, "c"]];
   if (holy(todayRd + 1) && !holy(todayRd)) rows.push([KED(S) ? "Kabbolas Shabbos" : "Candle lighting", z.shkia - (KED(S) ? 15 : +S.cand) * 6e4, "f"]);
@@ -38,7 +39,7 @@ function alertBox(t) { const d = document.createElement("div"); d.className = "i
 function setTitle() {
   const t = $("title");
   if (S.view === "more") { t.innerHTML = "<b>More</b><span>Dates, tools and settings</span>"; return; }
-  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Halacha Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
+  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Halacha Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
   if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Today" : WD[dow(sel)]}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }

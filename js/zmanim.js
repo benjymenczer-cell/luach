@@ -129,11 +129,13 @@ const ZHE = { "Alos hashachar – early (16.1°)": "עלות השחר – מוק
   "Fast began": "תחילת הצום", "Fast begins": "תחילת הצום", "Fast ends": "סוף הצום" };
 const zn = n => S.zmHe && ZHE[n] ? ZHE[n].replace(/\(([^)]*)\)/g, "\u2067($1)\u2069") + "\u200F" : n; // isolate the bracket so it doesn't flip
 const znc = n => S.zmHe && ZHE[n] ? " he" : "";
+let ZNEXT = null;
+const zIn = ms => { const m = Math.ceil((ms - Date.now()) / 6e4); return m <= 0 ? "now" : m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`; };
 function dayHead(rd, ev, h, g, big, z) {
   return `<p class="hd he">${hebStr(h)}</p>
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${esc(zn(b[0]))}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (S.zmHe ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
     <button class="tb fullday" data-goday="${rd}"><b>Full day and zmanim ›</b><span>${zn("Netz")} ${tm(z.netz, "c")} · ${zn("Shkia")} ${tm(z.shkia, "f")} · ${KED(S) ? zn("Laila") + " " + tm(z.lila8, "c") : zn("Tzeis") + " " + tm(z.tzeis, "c")}</span></button>`;
 }
 function dayHTML(rd, compact) {
@@ -153,13 +155,16 @@ function dayHTML(rd, compact) {
     R("Chatzos", z.chatzos, "r"), R("Mincha gedolah", z.mg, "c"), R("Mincha ketanah", z.mk, "c"), R("Plag haMincha", z.plag, "c"),
     R("Shkia (sunset)", z.shkia, "f", 1), R("Tzeis hakochavim (8.5°)", z.tzeis, "c"), R("Tzeis – Rabbeinu Tam (72 min)", z.t72, "c")
   ];
-  const big = [["Shkia", tm(z.shkia, "f"), "k"], ...st.slice(0, 2)];
+  // today: the first box is the next zman still to come (with a countdown); other days: shkia
+  const nx = live && rows.find(r => r.ms != null && r.ms > nowMs);
+  ZNEXT = nx ? { ms: nx.ms, name: nx.name } : null;
+  const big = [nx ? [nx.name, nx.t, "k nx", zIn(nx.ms)] : ["Shkia", tm(z.shkia, "f"), "k"], ...st.slice(0, 2)];
   const cls = r => (r.k ? "k" : "") + (live && r.ms != null && r.ms < nowMs && !r.k ? " past" : "");
   if (compact) return dayHead(rd, ev, h, g, big, z);
   return `<p class="hd he">${hebStr(h)}</p>
     <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
     ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${esc(zn(b[0]))}</small><b>${esc(b[1])}</b></div>`).join("")}</div>
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (S.zmHe ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
     <!--SLOT--><div id="zmPane">
     <div class="sec zsec"><span>${S.zmHe ? "זמני היום" : "Zmanim"} · ${esc(L()[0])}</span><button class="chip" id="zmLang" aria-label="Zmanim names in ${S.zmHe ? "English" : "Hebrew"}">${S.zmHe ? "English" : "עברית"}</button></div>
     <dl class="zl${S.zmHe ? " zhe" : ""}">${rows.map(r => `<dt class="${cls(r)}${znc(r.name)}">${zn(r.name)}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt class="${znc(r[0])}">${esc(zn(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>

@@ -86,3 +86,18 @@ test("files.json (offline download) lists every data file", () => {
   const { list } = require("../tools/make-files.js");
   assert.deepEqual(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../files.json"), "utf8")), list(), "run: node tools/make-files.js");
 });
+
+test("Shaar HaBitachon: the 30 daily portions cover the whole sefer once, in both languages", () => {
+  const fs = require("fs"), path = require("path"), rd = f => JSON.parse(fs.readFileSync(path.join(__dirname, "../x", f), "utf8"));
+  const T = rd("bt-schedule.json"), en = rd("bt-en.json"), he = rd("bt-he.json");
+  assert.equal(T.days.length, 30);
+  const seen = [];
+  for (const ref of T.days) { const p = app.ccshPieces("bt", ref, he), q = app.ccshPieces("bt", ref, en, he); assert.ok(p.length && q.length, ref); p.forEach(x => seen.push(...x.p)); }
+  assert.equal(seen.length, he.flat().length);
+  // a 29-day month reads portions 29 and 30 together on the 29th; a 30-day month reads portion 30 on the 30th
+  let short = null, long = null;
+  for (let rd = app.todayRd; rd < app.todayRd + 400 && !(short && long); rd++) { const h = app.heb(rd), n = app.heb(rd + 1); if (h.d === 29 && n.d === 1) short = rd; if (h.d === 30) long = rd; }
+  assert.equal(app.btToday(short, T), T.days[28].split("|")[0] + "|" + T.days[29].split("|")[1]);
+  assert.equal(app.btToday(long, T), T.days[29]);
+  assert.equal(app.btToday(short - 28, T), T.days[0]);
+});

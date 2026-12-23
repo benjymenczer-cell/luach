@@ -305,12 +305,12 @@ async function sidFill() {
     }
     if (o.ccsh) { // Chofetz Chaim / Shmiras HaLashon of the day, in English (Silverstein) or Hebrew
       const he = !!S.ccHe, book = await getJSON(`x/${o.ccsh.kind}-${he ? "he" : "en"}.json`), alt = he ? null : await getJSON(`x/${o.ccsh.kind}-he.json`).catch(() => null), parts = ccshPieces(o.ccsh.kind, o.ccsh.ref, book, alt);
-      const title = o.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : ["Shmiras HaLashon", "שמירת הלשון"];
+      const title = o.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : o.ccsh.kind === "bt" ? ["Shaar HaBitachon", "שער הבטחון"] : ["Shmiras HaLashon", "שמירת הלשון"];
       const flat = ccshToc(o.ccsh.kind, book).flatMap(g => g.items), i = flat.findIndex(x => x.ref === o.ccsh.ref), other = o.ccsh.today && o.ccsh.today !== o.ccsh.ref;
       const nav = i >= 0 ? `<p class="ccnav">${flat[i - 1] ? `<button class="chip" data-cct="${flat[i - 1].ref}">‹ ${esc(flat[i - 1].t[he ? 1 : 0])}</button>` : "<span></span>"}${flat[i + 1] ? `<button class="chip" data-cct="${flat[i + 1].ref}">${esc(flat[i + 1].t[he ? 1 : 0])} ›</button>` : ""}</p>` : "";
       $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw">${other ? `<button class="lk" data-cct="${o.ccsh.today}">Today's piece</button> · ` : ""}<button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
         + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => t.alt ? `<p class="he" dir="rtl">${t.alt}</p>` : `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
-        + nav + (he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
+        + nav + (o.ccsh.kind === "bt" ? `<p class="cred">${he ? "" : "English: Rabbi Yosef Sebag's translation (CC-BY, dafyomireview.com). "}Hebrew: Sefaria's vocalised edition (CC0). One portion a day, by the day of the Hebrew month: this app's own division.</p>` : he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
       return;
     }
     if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha

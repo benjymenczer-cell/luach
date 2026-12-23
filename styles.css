@@ -299,3 +299,4 @@ html.skin-lh .tabs{background:light-dark(#fff,#0f1f33);border-top:0;box-shadow:0
 html.skin-lh .tabs button{color:var(--mute);font:700 12px Assistant,sans-serif;position:relative}
 html.skin-lh .tabs button[aria-current=page]{color:var(--acc)}
 html.skin-lh .tabs button[aria-current=page] svg{width:46px;height:46px;padding:11px;margin-top:-26px;border-radius:50%;background:#0a2f5c;color:#fff;stroke:#fff;box-shadow:0 0 0 4px light-dark(#fff,#0f1f33),0 4px 12px rgba(10,47,92,.35)}
+.big em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:600}.big .nx small{font-weight:600}

@@ -103,6 +103,12 @@ function ccshPieces(kind, ref, book, alt) {
 }
 function ccshRaw(kind, ref, book) {
   const f = ref.split("|"), out = [];
+  if (kind === "bt") { // Shaar HaBitachon: book = [introduction, chapter 1 … 7]; ref "c.p|c.p"
+    const [c1, p1] = cp(f[0]), [c2, p2] = f[1] ? cp(f[1]) : [c1, p1];
+    for (let c = c1; c <= c2; c++) { const ch = book[c]; if (!ch) continue; const from = c === c1 ? p1 : 1, to = Math.min(c === c2 ? p2 : ch.length, ch.length);
+      out.push({ t: [(c ? `Chapter ${c}` : "Introduction") + (from > 1 || to < ch.length ? ` · ${from}${to > from ? "–" + to : ""}` : ""), (c ? `פרק ${gem(c)}` : "הקדמה")], p: ch.slice(from - 1, to) }); }
+    return out;
+  }
   if (kind === "cc") {
     const [k, b, e0] = f, e = e0 ? e0.split(",").filter(x => x).pop() : e0; /* "33,34" -> "34"; keep "2.10" a string */ let node = book; for (const p of CC_NODE[k]) node = node?.[p];
     if (!node) return out;
@@ -124,6 +130,7 @@ function ccshRaw(kind, ref, book) {
 }
 // the whole sefer as sections to open: [{g: [en, he], items: [{t: [en, he], ref}]}]
 function ccshToc(kind, book) {
+  if (kind === "bt") return [{ g: ["Shaar HaBitachon", "שער הבטחון"], items: book.map((x, c) => ({ t: [c ? `Chapter ${c}` : "Introduction", c ? `פרק ${gem(c)}` : "הקדמה"], ref: `${c}.1|${c}.999` })) }];
   if (kind === "cc") {
     const intro = ["Hakdamah", "Psichah", "Lavin", "Asin", "Arurin"].map(k => ({ t: CC_NAME[k], ref: `${k}|1|999` }));
     const pr = (k, he) => Object.keys(book[CC_NODE[k][0]] || {}).map((x, i) => ({ t: [`Principle ${i + 1}`, `כלל ${gem(i + 1)}`], ref: `${k}|${i + 1}.0|${i + 1}.999` }));
@@ -138,6 +145,13 @@ function ccshToc(kind, book) {
 // Orach Chaim by hilchos, for the Mishnah Berurah's whole-sefer contents: [start siman, name]
 const OC_HIL = [[1, "הנהגת אדם בבוקר"], [8, "ציצית"], [25, "תפילין"], [46, "ברכות השחר"], [51, "פסוקי דזמרה"], [58, "קריאת שמע"], [89, "תפילה"], [127, "נשיאת כפים"], [131, "נפילת אפים"], [135, "קריאת התורה"], [150, "בית הכנסת"], [155, "נטילת ידים"], [167, "בציעת הפת וסעודה"], [182, "ברכת המזון"], [202, "ברכות הפירות"], [217, "ברכות הריח, הראייה ושאר ברכות"], [232, "מנחה"], [235, "מעריב"], [239, "קריאת שמע שעל המטה"], [242, "שבת"], [417, "ראש חודש"], [429, "פסח"], [489, "ספירת העומר"], [495, "יום טוב"], [530, "חול המועד"], [549, "תשעה באב ושאר תעניות"], [581, "ראש השנה"], [604, "יום הכפורים"], [625, "סוכה"], [669, "שמיני עצרת ושמחת תורה"], [670, "חנוכה"], [686, "פורים"]];
 const ocToc = () => OC_HIL.map(([a, n], i) => ({ g: n, from: a, to: (OC_HIL[i + 1]?.[0] || 698) - 1 }));
+// Shaar HaBitachon: one portion for each day of the Hebrew month (a 29-day month reads days 29 and 30 together)
+let BTS = null; const btLoad = () => BTS || (BTS = getJSON("x/bt-schedule.json"));
+function btToday(rd, T) { const h = heb(rd), d = h.d, last = !heb(rd + 1).d || heb(rd + 1).d === 1;
+  if (d === 29 && last) return T.days[28].split("|")[0] + "|" + T.days[29].split("|")[1];
+  return T.days[Math.min(d, 30) - 1]; }
+const btLabel = ref => { const [a, b] = ref.split("|").map(cp), nm = c => c ? "ch. " + c : "Intro";
+  return a[0] === b[0] ? `${nm(a[0])}:${a[1]}–${b[1]}` : `${nm(a[0])}:${a[1]} – ${nm(b[0])}:${b[1]}`; };
 const ccshLabel = (kind, ref) => { const f = ref.split("|");
   if (kind === "cc") { const [k, b, e] = f; return `${CC_NAME[k][0]}${b ? " " + b : ""}${e && e !== b ? "–" + e.split(",").pop() : ""}`; }
   const [bk, k, b, e] = f; return `${bk === "2" ? "Book II, " : ""}${SH_NAME[k][0] || "chapter"} ${b}${e && e !== b ? "–" + e : ""}`; };
