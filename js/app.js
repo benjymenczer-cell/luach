@@ -126,8 +126,16 @@ function move(k) {
 }
 
 $("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join("") + '<option value="gps">Current location (GPS)</option>';
-$("sLuach").value = S.luach; $("sLoc").value = S.loc === "gps" ? "gps" : S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt; $("sGrid").value = S.gridShkia ? "1" : "0";
+$("sLuach").value = S.luach; $("sLoc").value = S.loc === "gps" ? "gps" : S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt; $("sSkin").value = S.skin || ""; $("sGrid").value = S.gridShkia ? "1" : "0";
 $("sGrid").addEventListener("change", e => { S.gridShkia = e.target.value === "1"; save(); render(); });
+// look ("skin"): a class on <html>; the blue look uses Heebo/Assistant, fetched only when chosen
+function applySkin() {
+  document.documentElement.classList.toggle("skin-lh", S.skin === "lh");
+  if (S.skin === "lh" && !$("skinFonts")) { const l = document.createElement("link"); l.id = "skinFonts"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@500;700;800;900&display=swap"; document.head.appendChild(l); }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", S.skin === "lh" ? "#0a2f5c" : "#ffffff");
+}
+applySkin();
+$("sSkin").onchange = () => { S.skin = $("sSkin").value; save(); applySkin(); };
 for (const [id, k] of [["sLuach", "luach"], ["sLoc", "loc"], ["sCand", "cand"], ["sEnd", "end"], ["sFmt", "fmt"]])
   $(id).addEventListener("change", e => {
     if (k === "loc" && e.target.value === "gps") {

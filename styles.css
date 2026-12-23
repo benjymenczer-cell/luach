@@ -255,3 +255,47 @@ a.tb{text-decoration:none;color:inherit}
 /* month grid on a phone: number above, Hebrew date below, clearer markers */
 @media(max-width:639px){.cell{padding:5px 2px 12px;align-items:center;text-align:center;min-height:58px}.cell .t{flex-direction:column;align-items:center;gap:1px}.cell .g{font-size:16px}.cell .h{font-size:14px;color:var(--ink);opacity:.7;font-family:"Noto Serif Hebrew",serif}.cell .m{bottom:4px}.cell .kl{top:2px;left:3px}}
 .cell.rc .m,.cell.ch .m,.cell.fest .m{background:#c58f1c}
+
+/* ===== Blue look (Settings › Look), after the Luach Hayom minyan site: navy and sky on cream, framed cards, pill tabs ===== */
+html.skin-lh{--bg:light-dark(#fbf8f2,#0b1726);--ink:light-dark(#0d2440,#e8f1fb);--mute:light-dark(#4a6584,#9fb6cf);--line:light-dark(#d6e9f8,#1d3654);--acc:light-dark(#0a2f5c,#7cc0f5);--soft:light-dark(#eef7fe,#11233a);--yt:light-dark(#dcecfb,#16304f);--bar:light-dark(rgba(251,248,242,.94),rgba(11,23,38,.94));--sky:light-dark(#4aa6ee,#4aa6ee);--frame:light-dark(#2f86d0,#2f86d0);--card:light-dark(#ffffff,#0f1f33)}
+html.skin-lh body{font-family:Assistant,Inter,system-ui,sans-serif;font-size:16.5px}
+/* title banner */
+html.skin-lh .top{background:linear-gradient(180deg,#0a2f5c,#1f4f86);border-bottom:0;color:#fff}
+html.skin-lh .top h1 b{font:800 21px/1.15 Heebo,Assistant,sans-serif;color:#fff}
+html.skin-lh .top h1 span{color:#bfe2fb}
+html.skin-lh .top .ib{color:#fff}html.skin-lh .top .ib:hover{background:rgba(255,255,255,.12)}
+/* cards: white with the double blue frame */
+html.skin-lh .card{background:var(--card);border:3.5px solid var(--frame);border-radius:20px;box-shadow:inset 0 0 0 2px light-dark(#8cc6f3,#1d4f7d),0 2px 10px rgba(10,47,92,.08)}
+html.skin-lh .hd{font-family:Heebo,"Frank Ruhl Libre",serif;font-weight:800;color:var(--acc)}
+html.skin-lh .sec{color:var(--acc);font:800 14px Heebo,Assistant,sans-serif;letter-spacing:.01em}
+/* big times */
+html.skin-lh .big div{background:light-dark(#eef7fe,#11233a);border:1.5px solid var(--line);border-radius:16px;text-align:center}
+html.skin-lh .big b{font:900 32px/1.1 Heebo,Assistant,sans-serif;color:var(--acc)}
+html.skin-lh .big .k b{color:var(--sky)}
+html.skin-lh .zl dd{font-family:Heebo,Assistant,sans-serif;font-weight:700;color:var(--acc)}
+/* pills */
+html.skin-lh .chip,html.skin-lh .dvseg button,html.skin-lh .smnav .chip{border-radius:999px;border:1.5px solid var(--line);background:light-dark(#fff,#0f1f33);color:var(--acc);font-weight:700}
+html.skin-lh .dvseg{background:light-dark(#eef7fe,#11233a);border-radius:999px;padding:4px;gap:4px;flex-wrap:nowrap;overflow-x:auto}
+html.skin-lh .dvseg button{border:0;flex:1;white-space:nowrap;padding:8px 12px;font-size:14px}
+html.skin-lh .dvseg button[aria-selected=true]{background:#0a2f5c;color:#fff}
+html.skin-lh .chip.now,html.skin-lh .zsec .chip{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+/* next minyan: a framed hero with a large clock */
+html.skin-lh .dvhero{display:block;text-align:center;background:var(--card);border:3.5px solid var(--frame);box-shadow:inset 0 0 0 2px light-dark(#8cc6f3,#1d4f7d);border-radius:20px;padding:14px}
+html.skin-lh .dvhero small{display:block;font:800 16px Heebo,sans-serif;color:var(--skyd,#1d77c6)}
+html.skin-lh .dvhero b{display:block;font:900 64px/1 Heebo,Assistant,sans-serif;color:var(--acc);letter-spacing:-.01em;margin:6px 0}
+html.skin-lh .dvhero span{display:inline-block;background:light-dark(#eef7fe,#11233a);border-radius:999px;padding:4px 14px;font-weight:800;color:#16794a}
+html.skin-lh .dvhero em{display:block;margin-top:8px}
+html.skin-lh .dvc{border-radius:999px;border:1.5px solid var(--line);background:light-dark(#eef7fe,#11233a);padding:3px 12px;font-weight:700;color:var(--acc)}
+html.skin-lh .dvr b{font:800 20px Heebo,Assistant,sans-serif;color:var(--acc)}
+html.skin-lh .dvt{color:var(--sky);font-weight:800}
+/* learn tiles */
+html.skin-lh .tb{border:1.5px solid var(--line);border-radius:16px;background:light-dark(#fff,#0f1f33)}
+html.skin-lh .tb b{color:var(--acc);font-weight:800}
+/* month */
+html.skin-lh .cell.sel,html.skin-lh .cell[aria-selected=true]{outline:3px solid var(--frame)}
+html.skin-lh .cell.today .g{background:#0a2f5c;color:#fff;border-radius:999px;padding:0 6px}
+/* bottom bar: rounded panel, icons over labels, the current screen raised in a navy circle */
+html.skin-lh .tabs{background:light-dark(#fff,#0f1f33);border-top:0;box-shadow:0 -4px 18px rgba(10,47,92,.12);border-radius:22px 22px 0 0}
+html.skin-lh .tabs button{color:var(--mute);font:700 12px Assistant,sans-serif;position:relative}
+html.skin-lh .tabs button[aria-current=page]{color:var(--acc)}
+html.skin-lh .tabs button[aria-current=page] svg{width:46px;height:46px;padding:11px;margin-top:-26px;border-radius:50%;background:#0a2f5c;color:#fff;stroke:#fff;box-shadow:0 0 0 4px light-dark(#fff,#0f1f33),0 4px 12px rgba(10,47,92,.35)}

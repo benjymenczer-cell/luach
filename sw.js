@@ -1,7 +1,7 @@
 // Offline cache for the Luach app.
 // When you change any file of the app (index.html, styles.css, js/), bump VERSION: the phone then fetches the whole
 // new set in the background and switches to it in one go. Add any new code file to APP.
-const VERSION = "luach-v53";
+const VERSION = "luach-v54";
 // siddur texts and fonts rarely change: keep them across updates so a new version does not download them again
 const KEEP = u => /\/(sid|fonts|h|pdfjs)\//.test(u);
 const APP = ["index.html", "styles.css", "js/calendar.js", "js/zmanim.js", "js/shnayim-mikra.js", "js/siddur.js", "js/learning.js", "js/more.js", "js/iyun.js", "js/minyanim.js", "js/app.js"];
