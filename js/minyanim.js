@@ -114,7 +114,7 @@ function joinT(items) {
 // The PDF comes through the app's relay; the parsed list is kept on the phone so it works offline.
 const DAV_SRC = IY_RELAY + "?g=mincha-times2.pdf", DAV_KEY = "luach-davening";
 let DAV = null, DAVLOAD = null;
-function davCached() { if (S.minSrc === "lh") return lhCached(); if (!DAV) DAV = ldGet(DAV_KEY, null); return DAV; }
+function davCached() { if (!DAV) DAV = ldGet(DAV_KEY, null); return DAV; }
 const davKind = (t, rd) => t === "shacharis" ? "Shacharis" : t === "maariv" ? (dow(rd) === 6 ? "Maariv · Motzei Shabbos" : "Maariv") : dow(rd) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha";
 async function davItems(doc) {
   const P = [];
@@ -125,7 +125,6 @@ async function davItems(doc) {
   return P;
 }
 async function davLoad(force) {
-  if (S.minSrc === "lh") return lhLoad(force);
   const c = davCached();
   if (!force && c && Date.now() - c.at < 4 * 36e5) return c;
   if (!navigator.onLine) return c;
@@ -174,15 +173,13 @@ function davHTML(rd) {
   const c = davCached(), live = rd === todayRd, mins = live ? davNow() : -1, fav = davFavs();
   if (!live && davMode === "all") davMode = "next"; // on other days "Next" already shows the whole day
   const upd = c && c.updated ? new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
-  const lh = S.minSrc === "lh";
-  const head = `<div class="dvsrc" role="tablist" aria-label="Minyan list">${[["ggbh", "GGBH sheet"], ["lh", "Luach Hayom"]].map(([k, t]) => `<button role="tab" data-src="${k}" aria-selected="${(lh ? "lh" : "ggbh") === k}">${t}</button>`).join("")}</div>
-    <div class="sec dvh">Golders Green / Hendon<span>${upd ? (lh ? "updated " : "list of ") + upd : ""}</span></div>`;
+  const head = `<div class="sec dvh">Golders Green<span>${upd ? "list of " + upd : ""}</span></div>`;
   if (!c) return head + `<p class="gd">${navigator.onLine ? "Loading the minyan list…" : "Open once with a connection to get the minyan list."}</p>`;
   const list = davDay(rd), guess = !c.days[rd] && davGuess(rd);
   const warn = guess ? `<p class="dvwarn">The new minyan list isn't out yet. These are last week's times (${WD[dow(guess.from)]} ${gDate(guess.from).d} ${GM[gDate(guess.from).m]}): check them, as times near shkia move each week.</p>` : "";
-  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ...(lh ? [["shacharis", "Shacharis"]] : []), ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ...(live ? [["all", "All"]] : [])].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
+  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ...(live ? [["all", "All"]] : [])].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
   if (!list || !list.length) {
-    const why = S.davMine && fav.length && c.days[rd]?.length ? "None of your shuls are on the list for this day." : dow(rd) === 6 ? (S.minSrc === "lh" ? "Luach Hayom hasn't put up this Shabbos's minyanim yet." : "Shabbos times are in the full list.") : "The current minyan list doesn't cover this day yet.";
+    const why = S.davMine && fav.length && c.days[rd]?.length ? "None of your shuls are on the list for this day." : dow(rd) === 6 ? "Shabbos times are in the full list." : "The current minyan list doesn't cover this day yet.";
     return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davWeek">All days ›</button></div>`;
   }
   let rows, hero = "";
@@ -215,7 +212,7 @@ function davWeek() {
   const dayBlock = d => { const g = gDate(d), ev = events(d), list = davDay(d) || [];
     return `<section class="dvday"><h3>${WD[dow(d)]} ${g.d} ${GM[g.m]}<span class="he">${hebStr(ev.h)}${ev.ev.length ? " · " + ev.ev.map(esc).join(" · ") : ""}</span></h3>${["shacharis", "mincha", "maariv"].map(t => { const r = list.filter(x => x.type === t); return r.length ? `<div class="dvt">${davKind(t, d)}</div>` + r.map(x => davRow(x, d, -1, false)).join("") : ""; }).join("") || `<p class="gd">No minyanim for this day on the list.</p>`}</section>`; };
   ov.innerHTML = `<div class="iyBar"><button class="ib" data-iy="x" aria-label="Close">×</button><div class="iyT"><b>Minyanim</b><span>Golders Green${c && c.updated ? " · list of " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</span></div></div>
-    <div class="iyPages dvweek">${days.length ? days.map(dayBlock).join("") : `<p class="iyLoad">No list yet.</p>`}<p class="dvfoot">${S.minSrc === "lh" ? `<button class="lk" id="lhSite">Luach Hayom website ›</button>` : `<button class="lk" id="davPdf">Original sheet (PDF)</button>`}</p></div>`;
+    <div class="iyPages dvweek">${days.length ? days.map(dayBlock).join("") : `<p class="iyLoad">No list yet.</p>`}<p class="dvfoot"><button class="lk" id="davPdf">Original sheet (PDF)</button></p></div>`;
 }
 async function davPdf() {
   let ov = $("iyOv"); if (!ov) { ov = document.createElement("div"); ov.id = "iyOv"; document.body.appendChild(ov); history.pushState({ iy: 1 }, ""); }
@@ -239,75 +236,8 @@ document.addEventListener("click", e => {
   if (t.id === "davMore") { davAllNext = !davAllNext; redraw(); }
   else if (t.id === "davPdf") davPdf();
   else if (t.id === "davWeek") davWeek();
-  else if (t.dataset.src) { S.minSrc = t.dataset.src === "lh" ? "lh" : ""; save(); davMode = "next"; redraw(); fillDav(sel); }
-  else if (t.id === "lhSite") window.open("https://minyan.luachhayom.com/", "_blank", "noopener");
   else if (t.dataset.dvm) { davMode = t.dataset.dvm; redraw(); }
   else if (t.dataset.dvmine) { S.davMine = !S.davMine; save(); redraw(); }
   else if (t.dataset.shul) { const n = t.dataset.shul, f = davFavs(); S.davFav = f.includes(n) ? f.filter(x => x !== n) : [...f, n]; if (!S.davFav.length) S.davMine = false; save(); redraw(); }
 });
 
-// ---- Luach Hayom's minyan list (minyan.luachhayom.com, via the relay): times worked out per day as their site does ----
-// Fixed times, or minutes from sunrise/sunset (sun at 51.57N 0.07W, 0.833°), R"T = sunset + 72, Mincha gedolah = chatzos + the
-// larger of 30 min and half an hour of the 72-minute day. Erev Shabbos and Shabbos use their weekly special lists when given.
-const LH_KEY = "luach-lh";
-let LH = null, LHLOAD = null, LHVIEW = null;
-const lhRaw = () => LH || (LH = ldGet(LH_KEY, null));
-const lhMin = (ms) => { const p = {}; for (const { type, value } of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" }).formatToParts(new Date(ms))) p[type] = +value; return p.hour * 60 + p.minute + p.second / 60; };
-function lhSeason(d, rd) { const g = gDate(rd), iso = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`;
-  const s = (d.meta?.seasons || []).find(x => x.from <= iso && iso <= x.to); return s ? s.id : (lhIsDst(rd) ? "summer" : "winter"); }
-const lhIsDst = rd => new Date(msOf(rd) + 12 * 36e5).toLocaleString("en-GB", { timeZone: "Europe/London", timeZoneName: "short" }).includes("BST");
-function lhTime(w, ctx) {
-  if (!w) return null;
-  if (w.type === "fixed" && w.time) { const [h, m] = w.time.split(":").map(Number); return h * 60 + m; }
-  if (w.type === "sunset") return Math.round(ctx.set + (w.offset || 0));
-  if (w.type === "rabbeinu_tam") return Math.round(ctx.set + ctx.rt + (w.offset || 0));
-  if (w.type === "sunrise") return Math.round(ctx.rise + (w.offset || 0));
-  if (w.type === "tzeis") return Math.round(ctx.tz + (w.offset || 0));
-  if (w.type === "mincha_gedola") return Math.floor(ctx.noon + Math.max(30, (ctx.set - ctx.rise + 144) / 24));
-  return null; // "text" (e.g. בזמנו): no clock time
-}
-function lhDay(d, sp, rd) {
-  const z = zmanim(rd, 51.57, -0.07), ctx = { rise: Math.round(lhMin(z.netz)), set: Math.round(lhMin(z.shkia)), noon: Math.round(lhMin(z.chatzos)), tz: Math.round(lhMin(z.tzeis)), /* whole minutes, as their site */ rt: d.meta?.rabbeinu_tam_minutes_after_sunset || 72 };
-  const place = id => d.places[id] || Object.values(d.places).find(p => p.label === id || p.name_en === id);
-  const gg = id => place(id)?.area === "golders-green";
-  const name = id => { const p = place(id); return p ? (p.label || p.name_en || id) : id; };
-  const wd = dow(rd), season = lhSeason(d, rd), L = (sp && sp.lists) || d.special?.lists || {}, out = [];
-  const fromList = (key, type) => (L[key] || []).filter(x => gg(x.place)).forEach(x => { const m = x.time ? lhTime({ type: "fixed", time: x.time }, ctx) : lhTime(x.when, ctx); if (m != null) out.push({ type, m, names: [name(x.place)], special: 1 }); });
-  if (wd === 6) { fromList("shabbos_shacharis", "shacharis"); fromList("shabbos_mincha", "mincha"); fromList("motzash_maariv", "maariv"); }
-  else {
-    const friM = wd === 5 && (L.friday_mincha || []).some(x => gg(x.place)), friE = wd === 5 && (L.friday_maariv || []).some(x => gg(x.place));
-    for (const m of d.minyanim) {
-      if (!gg(m.place) || (m.season && m.season !== season) || (m.days && !m.days.includes(wd))) continue;
-      const type = m.kind || "mincha"; if ((friM && type === "mincha") || (friE && type === "maariv")) continue;
-      const t = lhTime(m.when, ctx); if (t == null) continue;
-      out.push({ type, m: t, names: [name(m.place)], note: m.update_en || m.note_en || "" });
-    }
-    if (friM) fromList("friday_mincha", "mincha"); if (friE) fromList("friday_maariv", "maariv");
-  }
-  // one row per time and kind, with every shul at that time
-  const rows = {}; for (const x of out) { const k = x.type + x.m; (rows[k] = rows[k] || { ...x, names: [] }).names.push(...x.names); }
-  const order = { shacharis: 0, mincha: 1, maariv: 2 };
-  return Object.values(rows).map(x => ({ ...x, names: [...new Set(x.names)] })).sort((a, b) => a.m - b.m || order[a.type] - order[b.type]);
-}
-function lhCached() {
-  const r = lhRaw(); if (!r || !r.data) return null;
-  if (LHVIEW && LHVIEW.at === r.at && LHVIEW.from === todayRd) return LHVIEW;
-  const days = {}; for (let rd = todayRd - 1; rd <= todayRd + 13; rd++) { if (events(rd).kind === "yt") continue; days[rd] = lhDay(r.data, r.special, rd); }
-  return (LHVIEW = { at: r.at, from: todayRd, updated: r.data.meta?.updated || r.data.last_updated || "", days, upto: todayRd + 13 });
-}
-async function lhLoad(force) {
-  const c = lhRaw();
-  if (!force && c && Date.now() - c.at < 2 * 36e5) return lhCached();
-  if (!navigator.onLine) return lhCached();
-  if (LHLOAD) return LHLOAD;
-  LHLOAD = (async () => {
-    const [d, sp] = await Promise.all([fetch(IY_RELAY + "?lh=data").then(r => { if (!r.ok) throw new Error("lh"); return r.json(); }), fetch(IY_RELAY + "?lh=special").then(r => r.ok ? r.json() : null).catch(() => null)]);
-    // keep only what the app uses: the places and minyanim of Golders Green, the seasons and the special lists
-    const gg = Object.fromEntries(Object.entries(d.places || {}).filter(([, p]) => p.area === "golders-green").map(([k, p]) => [k, { area: p.area, label: p.label, name_en: p.name_en }]));
-    const data = { meta: { seasons: d.meta?.seasons, rabbeinu_tam_minutes_after_sunset: d.meta?.rabbeinu_tam_minutes_after_sunset, updated: d.meta?.updated || d.last_updated }, places: gg,
-      minyanim: (d.minyanim || []).filter(m => gg[m.place]), special: d.special && { lists: d.special.lists } };
-    LH = { at: Date.now(), data, special: sp && sp.lists ? { lists: sp.lists } : null }; LHVIEW = null; ldSet(LH_KEY, LH);
-    return lhCached();
-  })().finally(() => { LHLOAD = null; });
-  return LHLOAD;
-}
