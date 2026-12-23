@@ -39,7 +39,7 @@ function alertBox(t) { const d = document.createElement("div"); d.className = "i
 function setTitle() {
   const t = $("title");
   if (S.view === "more") { t.innerHTML = "<b>More</b><span>Dates, tools and settings</span>"; return; }
-  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Halacha Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
+  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Mishnah Berurah Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
   if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Today" : WD[dow(sel)]}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }

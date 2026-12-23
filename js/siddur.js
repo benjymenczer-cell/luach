@@ -325,7 +325,7 @@ async function sidFill() {
         }
       }
       const one = o.hal.whole ? s1 : 0, nav = one ? `<p class="ccnav">${one > 1 ? `<button class="chip" data-halt="${one - 1}">‹ סימן ${gem(one - 1)}</button>` : "<span></span>"}${one < 697 ? `<button class="chip" data-halt="${one + 1}">סימן ${gem(one + 1)} ›</button>` : ""}</p>` : "";
-      if (o.hal.today) out.splice(1, 0, `<p class="ccsw"><button class="lk" data-halt="today">Today's Halacha Yomis</button></p>`);
+      if (o.hal.today) out.splice(1, 0, `<p class="ccsw"><button class="lk" data-halt="today">Today's Mishnah Berurah</button></p>`);
       $("sidBody").innerHTML = out.join("") + nav; return;
     }
     if (o.teh) {

@@ -24,7 +24,7 @@ function learnHTML() {
       <button class="tb" data-gem="amud"><b>Amud HaYomi</b><span>${esc(am.e)} ${am.daf}${am.side}</span><span class="he hl">${am.he} ${gem(am.daf)}${am.side === "a" ? "." : ":"}</span></button>
       <button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>Opens at ${am.daf}${am.side}</span></button>
       <button class="tb" id="mYomi"><b>Mishnah Yomis</b><span id="myLbl">…</span></button>
-      <button class="tb" id="halToday"><b>Halacha Yomis</b><span id="dhLbl">Mishnah Berurah</span></button>
+      <button class="tb" id="halToday"><b>Mishnah Berurah Yomis</b><span id="dhLbl">Dirshu</span></button>
       <button class="tb" id="ccToday"><b>Chofetz Chaim</b><span id="ccLbl">Today's piece</span></button>
       <button class="tb" id="shToday"><b>Shmiras HaLashon</b><span id="shLbl">Today's piece</span></button>
       <button class="tb" id="btToday"><b>Shaar HaBitachon</b><span id="btLbl">Today's piece</span></button>
