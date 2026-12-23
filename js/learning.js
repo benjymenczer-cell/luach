@@ -101,6 +101,10 @@ function ccshPieces(kind, ref, book, alt) {
   if (alt) { const o2 = ccshRaw(kind, ref, alt); out.forEach((x, i) => { x.p = x.p.map((t, j) => t ? t : o2[i]?.p[j] ? { alt: o2[i].p[j] } : t); }); }
   out.forEach(x => { x.p = x.p.filter(t => t); }); return out.filter(x => x.p.length);
 }
+// Shaar HaBitachon: what each part is about (the introduction and the seven chapters)
+const BT_NAME = [["Introduction · why trust matters", "הקדמה · מעלות הבטחון"], ["1 · What trust is", "פרק א · מהות הבטחון"], ["2 · The seven grounds of trust", "פרק ב · שבע הסבות"],
+  ["3 · The five premises", "פרק ג · חמש ההקדמות"], ["4 · What to trust Hashem for", "פרק ד · הדברים שבוטחים בהם"], ["5 · One who trusts and one who doesn't", "פרק ה · ההפרש בין הבוטח לזולתו"],
+  ["6 · Answering those who wait to be rich first", "פרק ו · בטעות המאחרים עד שיתעשרו"], ["7 · What harms trust", "פרק ז · הדברים המפסידים את הבטחון"]];
 function ccshRaw(kind, ref, book) {
   const f = ref.split("|"), out = [];
   if (kind === "bt") { // Shaar HaBitachon: book = [introduction, chapter 1 … 7]; ref "c.p|c.p"
@@ -130,7 +134,7 @@ function ccshRaw(kind, ref, book) {
 }
 // the whole sefer as sections to open: [{g: [en, he], items: [{t: [en, he], ref}]}]
 function ccshToc(kind, book) {
-  if (kind === "bt") return [{ g: ["Shaar HaBitachon", "שער הבטחון"], items: book.map((x, c) => ({ t: [c ? `Chapter ${c}` : "Introduction", c ? `פרק ${gem(c)}` : "הקדמה"], ref: `${c}.1|${c}.999` })) }];
+  if (kind === "bt") return [{ g: ["Shaar HaBitachon", "שער הבטחון"], items: book.map((x, c) => ({ t: BT_NAME[c] || [`Chapter ${c}`, `פרק ${gem(c)}`], ref: `${c}.1|${c}.999` })) }];
   if (kind === "cc") {
     const intro = ["Hakdamah", "Psichah", "Lavin", "Asin", "Arurin"].map(k => ({ t: CC_NAME[k], ref: `${k}|1|999` }));
     const pr = (k, he) => Object.keys(book[CC_NODE[k][0]] || {}).map((x, i) => ({ t: [`Principle ${i + 1}`, `כלל ${gem(i + 1)}`], ref: `${k}|${i + 1}.0|${i + 1}.999` }));
