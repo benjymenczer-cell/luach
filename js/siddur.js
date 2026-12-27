@@ -227,7 +227,7 @@ const EVERY = nus => nus === "a" ? [
   ["Bentching", ["Berachot", "Birkat HaMazon"], "ברכת המזון"], ["Brachos", ["Berachot", "Birkat Hanehenin"], "ברכות הנהנין"], ["Asher Yatzar", ["Weekday", "Shacharit", "Preparatory Prayers", "Asher Yatzar"], "אשר יצר"],
   ["Tefillas haderech", ["@derech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
 ] : [
-  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"], ["Tefillas haderech", ["@derech"], "תפילת הדרך"],
+  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"], ["Tefillas haderech", ["Blessings", "Traveler's Prayer"], "תפילת הדרך"], ["Tefillas haderech · flying", ["Blessings", "Air Traveler's Prayer"], "תפילת הדרך לטסים"],
   ["Kiddush Levanah", ["Kiddush Levanah"], "קידוש לבנה"], ["Other tefillos and segulos", ["Various Prayers & Segulot"], "תפילות וסגולות"]
 ];
 
@@ -315,7 +315,7 @@ async function sidFill() {
     }
     if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it
       const d = await getJSON("x/derech.json");
-      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p>` + d.s.map(x => x.note ? `<p class="gd dnote">${esc(x.note)}</p>`
+      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p><p class="ccsw"><button class="lk" id="derechSef">Full chassidish version (נוסח ספרד) ›</button></p>` + d.s.map(x => x.note ? `<p class="gd dnote">${esc(x.note)}</p>`
         : `${x.h ? `<h3 class="sh">${esc(x.h)}${x.n ? ` <small class="dn">${esc(x.n)}</small>` : ""}</h3>` : ""}${x.p.map(t => `<p>${t.replace(/<(?!\/?small>)[^>]*>/g, "")}</p>`).join("")}`).join("")
         + `<p class="cred">${esc(d.src)}</p>`;
       return;
@@ -413,6 +413,7 @@ function sidToc() {
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
+  if (e.target.closest("#derechSef")) { navPush(); sidOpen = { nus: "s", path: ["Blessings", "Traveler's Prayer"], svc: "shacharis", label: "Tefillas haderech" }; PG.k = 0; sidFill().then(() => { sidLayout(); scrollTo(0, 0); }); return; }
   if (e.target.closest("#ccLang")) { S.ccHe = !S.ccHe; save(); sidFill(); return; }
   const ht = e.target.closest("[data-halt]"); if (ht && sidOpen?.hal) { const o = sidOpen, today = o.hal.today || o.hal, lbl = o.todayLabel || o.label, n = ht.dataset.halt;
     sidOpen = n === "today" ? { hal: today, label: lbl } : { hal: { b: n + ":1", e: n + ":999", whole: 1, today }, label: "משנה ברורה · סימן " + gem(+n), todayLabel: lbl };
