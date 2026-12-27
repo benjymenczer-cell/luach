@@ -72,6 +72,7 @@ function drawList() {
 }
 
 function render() {
+  gpsLocOpt();
   if (S.view === "list") { S.view = "month"; S.mview = "list"; } if (S.view === "set") S.view = "more";
   const mv = S.view === "month" ? (S.mview === "list" ? "list" : "month") : S.view;
   for (const [v, id] of [["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
@@ -137,10 +138,22 @@ function applySkin() {
 }
 applySkin();
 $("sSkin").onchange = () => { S.skin = $("sSkin").value; save(); applySkin(); };
+// GPS position: kept, and refreshed quietly each time the app opens, so the zmanim follow you when you travel
+function gpsSet(p) {
+  const lat = +p.coords.latitude.toFixed(4), lon = +p.coords.longitude.toFixed(4), old = S.gps;
+  if (old && kmTo(old.lat, old.lon, lat, lon) < 1) { old.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; return; }
+  S.gps = { lat, lon, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; gpsName();
+}
+function gpsLocOpt() { const o = $("sLoc").querySelector('option[value="gps"]'); if (o) o.textContent = S.gps && S.loc === "gps" ? "Current location: " + gpsLabel().replace(" (GPS)", "") : "Current location (GPS)"; }
+if (S.loc === "gps") {
+  gpsName();
+  navigator.geolocation?.getCurrentPosition(p => { const before = JSON.stringify(S.gps); gpsSet(p); if (JSON.stringify(S.gps) !== before) { save(); render(); } gpsLocOpt(); }, () => {}, { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60e3 });
+}
+gpsLocOpt();
 for (const [id, k] of [["sLuach", "luach"], ["sLoc", "loc"], ["sCand", "cand"], ["sEnd", "end"], ["sFmt", "fmt"]])
   $(id).addEventListener("change", e => {
     if (k === "loc" && e.target.value === "gps") {
-      navigator.geolocation.getCurrentPosition(p => { S.gps = { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; S.loc = "gps"; save(); render(); },
+      navigator.geolocation.getCurrentPosition(p => { gpsSet(p); S.loc = "gps"; save(); render(); },
         () => { e.target.value = 0; S.loc = 0; save(); render(); alertBox("Location wasn't allowed. Allow it for Safari in iPhone Settings › Privacy › Location Services."); }, { enableHighAccuracy: false, timeout: 15000 });
       return;
     }

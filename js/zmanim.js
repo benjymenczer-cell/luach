@@ -83,9 +83,19 @@ const todayRd = rdOf(now.getFullYear(), now.getMonth(), now.getDate());
 let cy = now.getFullYear(), cm = now.getMonth(), sel = todayRd;
 
 const KED = S => S.luach !== "calc";
-const L = () => KED(S) ? ["London (Kedassia)", 51.60, -0.075, "Europe/London"] : (S.loc === "gps" && S.gps ? ["Current location", S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
+const L = () => KED(S) ? ["London (Kedassia)", 51.60, -0.075, "Europe/London"] : (S.loc === "gps" && S.gps ? [gpsLabel(), S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
 const zc = {};
-const Z = rd => { const k = S.luach + S.loc + ":" + rd; return zc[k] || (zc[k] = KED(S) ? zmanimKed(rd) : zmanim(rd, L()[1], L()[2])); };
+// GPS: the place's name (a town from the list within 15 km, else looked up), or the coordinates until a name is known
+const gpsLabel = () => { const g = S.gps; if (!g) return "Current location"; if (g.name) return g.name + " (GPS)"; return `${Math.abs(g.lat).toFixed(2)}°${g.lat >= 0 ? "N" : "S"} ${Math.abs(g.lon).toFixed(2)}°${g.lon >= 0 ? "E" : "W"} (GPS)`; };
+const kmTo = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); };
+async function gpsName() {
+  const g = S.gps; if (!g || g.name) return;
+  const near = LOCS.map(l => [l[0], kmTo(g.lat, g.lon, l[1], l[2])]).sort((a, b) => a[1] - b[1])[0];
+  if (near && near[1] < 15) g.name = near[0];
+  else try { const j = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${g.lat}&longitude=${g.lon}&localityLanguage=en`)).json(); g.name = j.city || j.locality || j.principalSubdivision || ""; } catch (e) {}
+  if (g.name && S.gps === g) { save(); if (typeof render === "function") render(); }
+}
+const Z = rd => { const k = S.luach + S.loc + (S.loc === "gps" && S.gps ? S.gps.lat + "," + S.gps.lon : "") + ":" + rd; return zc[k] || (zc[k] = KED(S) ? zmanimKed(rd) : zmanim(rd, L()[1], L()[2])); };
 function tm(ms, mode) {
   if (ms == null || isNaN(ms)) return "—";
   const u = 6e4, v = mode === "f" ? Math.floor(ms / u) * u : mode === "c" ? Math.ceil(ms / u) * u : Math.round(ms / u) * u;
