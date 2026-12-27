@@ -42,7 +42,7 @@ function setTitle() {
   if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Mishnah Berurah Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
-  if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Today" : WD[dow(sel)]}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
+  if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Zmanim" : "Zmanim · " + WD[dow(sel)].slice(0, 3)}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
   const first = rdOf(cy, cm, 1), last = rdOf(cy, cm + 1, 1) - 1, a = heb(first), b = heb(last);
   t.innerHTML = `<b>${GM[cm]} ${cy}</b><span class="he">${mName(a.m, a.y, true)}${a.m !== b.m ? " – " + mName(b.m, b.y, true) : ""} ${gem(b.y)}</span>`;
 }

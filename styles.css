@@ -302,3 +302,45 @@ html.skin-lh .tabs button[aria-current=page] svg{width:46px;height:46px;padding:
 .big em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:600}.big .nx small{font-weight:600}
 .dnote{direction:ltr;text-align:left;font-size:14px;line-height:1.45;margin:4px 0 12px}.sh .dn{font-size:13px;font-weight:400;color:var(--mute)}
 .dnote{text-align:left!important;hyphens:none}
+
+/* ===== App look (Classic): grouped grey background, white rounded groups, list rows, one segmented style ===== */
+html:not(.skin-lh){--grp:light-dark(#f2f2f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--tint:light-dark(rgba(29,63,114,.09),rgba(169,193,234,.16));--bar:light-dark(rgba(249,249,251,.9),rgba(22,22,24,.88))}
+html:not(.skin-lh) body{background:var(--grp);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html:not(.skin-lh) button,html:not(.skin-lh) .tabs{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+/* bars */
+html:not(.skin-lh) .top{border-bottom:.5px solid var(--sep)}
+html:not(.skin-lh) .top h1 b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+html:not(.skin-lh) .top h1 span{font-size:13px}
+html:not(.skin-lh) .tabs{border-top:.5px solid var(--sep)}
+html:not(.skin-lh) .tabs button{font-size:10.5px;font-weight:500}
+/* groups */
+html:not(.skin-lh) .card{background:var(--card);border:0;border-radius:14px;padding:14px 16px;margin-bottom:22px}
+html:not(.skin-lh) .sec{text-transform:uppercase;font-size:12.5px;letter-spacing:.03em;font-weight:500;color:var(--mute);margin:0 0 8px}
+html:not(.skin-lh) .card > .sec:first-child,html:not(.skin-lh) .card .sec[style*="margin-top:0"]{margin-top:0}
+html:not(.skin-lh) main > .sec,html:not(.skin-lh) #smList > .sec{margin:4px 16px 6px}
+html:not(.skin-lh) .zl dt,html:not(.skin-lh) .zl dd{border-bottom:.5px solid var(--sep);padding:11px 0}
+html:not(.skin-lh) .big div{background:var(--tint);border-radius:12px}
+/* tiles become list rows with a chevron */
+html:not(.skin-lh) .tl{display:block;margin:2px 0 0}
+html:not(.skin-lh) .tb{width:100%;min-height:52px;border:0;border-top:.5px solid var(--sep);border-radius:0;background:none;padding:10px 26px 10px 0;position:relative;justify-content:center;color:var(--ink)}
+html:not(.skin-lh) .tl > .tb:first-child{border-top:0}
+html:not(.skin-lh) .tb::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-top:2px solid var(--sep);border-right:2px solid var(--sep);transform:translateY(-50%) rotate(45deg)}
+html:not(.skin-lh) .tb b{font-size:16px;font-weight:500}
+html:not(.skin-lh) .tb span{font-size:14px}
+html:not(.skin-lh) .tb:hover{border-color:var(--sep)}
+html:not(.skin-lh) .tb:active{background:var(--fill)}
+html:not(.skin-lh) .tb.now{background:none}html:not(.skin-lh) .tb.now b{color:var(--acc)}
+html:not(.skin-lh) .tb .hl{text-align:left;font-size:14px;color:var(--mute)}
+/* one segmented control */
+html:not(.skin-lh) .seg2,html:not(.skin-lh) .dvseg{display:flex;flex-wrap:nowrap;gap:2px;background:var(--fill);border:0;border-radius:9px;padding:2px;overflow:visible}
+html:not(.skin-lh) .seg2 button,html:not(.skin-lh) .dvseg button{flex:1;min-height:32px;border:0;border-radius:7px;background:none;color:var(--ink);font:500 13.5px -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:0 6px;white-space:nowrap}
+html:not(.skin-lh) .seg2 button.on,html:not(.skin-lh) .dvseg button[aria-selected=true]{background:light-dark(#fff,#636366);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+/* buttons: tinted pills */
+html:not(.skin-lh) .chip,html:not(.skin-lh) .rd{min-height:34px;border:0;border-radius:999px;background:var(--tint);color:var(--acc);font-weight:600;font-size:14.5px;padding:0 14px}
+html:not(.skin-lh) .chip:active,html:not(.skin-lh) .rd:active{opacity:.6}
+/* settings rows */
+html:not(.skin-lh) .grp{background:var(--card);border:0;border-radius:12px}
+html:not(.skin-lh) .row{border-bottom:.5px solid var(--sep)}
+/* lists with ticks */
+html:not(.skin-lh) .al{border-bottom:.5px solid var(--sep)}
+html:not(.skin-lh) .ql{display:block;margin:10px 0 4px}html:not(.skin-lh) .ql .tb{min-height:50px;padding:8px 26px 8px 0}html:not(.skin-lh) .ql > .tb:first-child{border-top:0}html:not(.skin-lh) .ql .tb b{font-size:16px}html:not(.skin-lh) .ql .tb span{font-size:14px;white-space:normal}
