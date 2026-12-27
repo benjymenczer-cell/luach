@@ -225,9 +225,9 @@ function EXTRA(nus, c) {
 }
 const EVERY = nus => nus === "a" ? [
   ["Bentching", ["Berachot", "Birkat HaMazon"], "ברכת המזון"], ["Brachos", ["Berachot", "Birkat Hanehenin"], "ברכות הנהנין"], ["Asher Yatzar", ["Weekday", "Shacharit", "Preparatory Prayers", "Asher Yatzar"], "אשר יצר"],
-  ["Tefillas haderech", ["Berachot", "Tefillat HaDerech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
+  ["Tefillas haderech", ["@derech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
 ] : [
-  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"],
+  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"], ["Tefillas haderech", ["@derech"], "תפילת הדרך"],
   ["Kiddush Levanah", ["Kiddush Levanah"], "קידוש לבנה"], ["Other tefillos and segulos", ["Various Prayers & Segulot"], "תפילות וסגולות"]
 ];
 
@@ -311,6 +311,13 @@ async function sidFill() {
       $("sidBody").innerHTML = `<p class="hd he">${title[1]}</p><p class="ccsw">${other ? `<button class="lk" data-cct="${o.ccsh.today}">Today's piece</button> · ` : ""}<button class="lk" id="ccLang">${he ? "English" : "עברית"}</button></p>`
         + `<div class="${he ? "" : "en"}" ${he ? "" : 'dir="ltr"'}>${parts.map(x => `<h3 class="sh">${esc(x.t[he ? 1 : 0])}</h3>${x.p.map(t => t.alt ? `<p class="he" dir="rtl">${t.alt}</p>` : `<p>${t}</p>`).join("")}`).join("") || "<p>Not found.</p>"}</div>`
         + nav + (o.ccsh.kind === "bt" ? `<p class="cred">${he ? "" : "English: Rabbi Yosef Sebag's translation (CC-BY, dafyomireview.com). "}Hebrew: Sefaria's vocalised edition (CC0). One portion a day, by the day of the Hebrew month: this app's own division.</p>` : he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
+      return;
+    }
+    if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it
+      const d = await getJSON("x/derech.json");
+      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p>` + d.s.map(x => x.note ? `<p class="gd dnote">${esc(x.note)}</p>`
+        : `${x.h ? `<h3 class="sh">${esc(x.h)}${x.n ? ` <small class="dn">${esc(x.n)}</small>` : ""}</h3>` : ""}${x.p.map(t => `<p>${t.replace(/<(?!\/?small>)[^>]*>/g, "")}</p>`).join("")}`).join("")
+        + `<p class="cred">${esc(d.src)}</p>`;
       return;
     }
     if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha
@@ -437,7 +444,7 @@ $("vSid").addEventListener("click", e => {
   if (t.dataset.n) { S.nusach = t.dataset.n; save(); drawSiddur(); return; }
   if (t.dataset.i != null || t.dataset.e != null || t.dataset.m != null || t.dataset.x != null || t.dataset.p || t.dataset.t || t.dataset.k) { if (window.navSkip) window.navSkip = 0; else navPush(); }
   if (t.dataset.i != null) { const x = todayList()[+t.dataset.i]; sidOpen = { nus, path: x.path, svc: x.svc, label: x.label, notes: 1 }; }
-  else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
+  else if (t.dataset.e != null) { const x = EVERY(nus)[+t.dataset.e]; sidOpen = x[1][0] === "@derech" ? { nus, derech: 1, label: x[0] } : { nus, path: x[1], svc: svcFor(x[1]), label: x[0] }; }
   else if (t.dataset.m != null) { const x = EXTRA(nus, sidCtx("shacharis"))[+t.dataset.m]; sidOpen = x.path ? { nus: x.nus || nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, para: x.para, label: x.he, svc: "night" }; }
   else if (t.dataset.x != null) { const x = SEASONAL(nus, sidCtx("shacharis"))[+t.dataset.x]; sidOpen = x.path ? { nus, path: x.path, svc: svcFor(x.path), label: x.label } : { nus, book: x.book, file: x.file, label: x.he, svc: "night" }; }
   else if (t.dataset.p) { const p = JSON.parse(t.dataset.p); sidOpen = { nus, path: p, svc: svcFor(p), label: p[p.length - 1] }; }
