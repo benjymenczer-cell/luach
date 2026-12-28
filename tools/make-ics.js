@@ -30,6 +30,15 @@ for (let rd = a; rd <= b; rd++) {
   if (now && !tom) { const t = ce(Z.motzei); ev("m" + rd, t, t + 10 * 6e4, (c.dow(rd) === 6 ? "Motzei Shabbos " : "Yom Tov ends ") + hhmm(t), "Rabbeinu Tam " + hhmm(Math.round(Z.motzeiRT / 6e4) * 6e4), 0); }
   if (e.kind === "fast" && !e.ev.some(x => x.startsWith("Tishah"))) { const s0 = ce(Z.alos), s1 = ce(Z.fast7); ev("f" + rd, s0, s1, "Fast " + hhmm(s0) + "–" + hhmm(s1), "", 0); }
 }
+// Haftarah reminder: 09:00 the day before each Shabbos / first day of Yom Tov, with a link that opens it in the app
+const HF = JSON.parse(fs.readFileSync(require("path").join(__dirname, "../x/haftara.json"), "utf8"));
+for (let rd = a; rd <= b; rd++) {
+  const iso = day(rd).replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3"), x = HF[iso]; if (!x || holy(rd - 1)) continue;
+  const t = Date.parse(new Date((rd - 1 - 719163) * 864e5).toISOString().slice(0, 10) + "T09:00:00" + (new Date((rd - 1 - 719163) * 864e5 + 12 * 36e5).toLocaleString("en-GB", { timeZone: "Europe/London", timeZoneName: "short" }).includes("BST") ? "+01:00" : "Z"));
+  out.push("BEGIN:VEVENT", "UID:h" + rd + "@luach", "DTSTAMP:20261228T000000Z", "DTSTART:" + stamp(t), "DTEND:" + stamp(t + 10 * 6e4), "SUMMARY:" + esc("Haftarah · " + x.n + ": " + x.h),
+    "DESCRIPTION:" + esc((x.r ? x.r + ". " : "") + "Open in the luach: https://benjymenczer-cell.github.io/luach/#hft"), "URL:https://benjymenczer-cell.github.io/luach/#hft", "TRANSP:TRANSPARENT",
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Haftarah: " + x.h), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"); n++;
+}
 out.push("END:VCALENDAR");
 fs.writeFileSync(require("path").join(__dirname, "../luach.ics"), out.join("\r\n") + "\r\n");
 console.log(n, "events");

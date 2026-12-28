@@ -39,7 +39,7 @@ function alertBox(t) { const d = document.createElement("div"); d.className = "i
 function setTitle() {
   const t = $("title");
   if (S.view === "more") { t.innerHTML = "<b>More</b><span>Dates, tools and settings</span>"; return; }
-  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh)) { t.innerHTML = `<b>${sidOpen.hal ? "Mishnah Berurah Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
+  if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh || sidOpen?.hft)) { t.innerHTML = `<b>${sidOpen.hft ? "Haftarah" : sidOpen.hal ? "Mishnah Berurah Yomis" : sidOpen.ccsh.kind === "cc" ? "Chofetz Chaim" : sidOpen.ccsh.kind === "bt" ? "Shaar HaBitachon" : "Shmiras HaLashon"}</b><span>Learn</span>`; return; }
   if (S.view === "sid") { t.innerHTML = "<b>Siddur</b><span>" + (nusach() === "s" ? "Nusach Sefard" : "Nusach Ashkenaz") + "</span>"; return; }
   if (S.view === "sm") { t.innerHTML = smOpen || smWeek ? "<b>" + esc(parsha(smShabbos(smWeek))) + "</b><span>Shnayim Mikra" + (smWeek ? (smWeek < 0 ? " · earlier week" : " · coming week") : "") + "</span>" : "<b>Learn</b><span>" + esc(engHeb(heb(todayRd))) + "</span>"; return; }
   if (S.view === "today" || S.view === "min") { const g = gDate(sel); t.innerHTML = `<b>${S.view === "min" ? "Minyanim" : sel === todayRd ? "Zmanim" : "Zmanim · " + WD[dow(sel)].slice(0, 3)}${S.view === "min" && sel !== todayRd ? " · " + WD[dow(sel)] : ""}</b><span>${g.d} ${GM[g.m]} ${g.y}</span>`; return; }
@@ -93,7 +93,7 @@ function render() {
   if (S.view === "today") setTimeout(tick, 0);
   if (S.view === "min") { const ev = events(sel), h = ev.h, g = gDate(sel);
     $("minHead").innerHTML = `<p class="hd he" style="font-size:24px">${hebStr(h)}</p><p class="gd">${WD[dow(sel)]} ${g.d} ${GM[g.m]} ${g.y}${ev.ev.length ? " · " + ev.ev.map(esc).join(" · ") : ""}</p>`; fillDav(sel); }
-  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-gem="daf"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button></div>` : ""); $("todayCard").innerHTML = dayHTML(sel).replace('<!--SLOT-->', ql);
+  if (S.view === "today") { const r = smShabbos(0), [dn, tt] = smCount(r); const ql = (sel === todayRd ? `<div class="ql"><button class="tb" data-go="sid"><b>Davening</b><span>Siddur for today</span></button><button class="tb" data-go="sm"><b>Shnayim Mikra</b><span>${esc(parsha(r))} · ${dn}/${tt}</span></button><button class="tb" data-gem="daf"><b>Daf Yomi</b><span>${esc(dafYomi(todayRd).e)} ${dafYomi(todayRd).daf}</span></button><button class="tb" data-iyun="1"><b>Iyun HaAmud</b><span>${esc(amudYomi(todayRd).e)} ${amudYomi(todayRd).daf}${amudYomi(todayRd).side}</span></button>${dow(todayRd) >= 4 || holy(todayRd) || holy(todayRd + 1) ? `<button class="tb" data-hft="${todayRd}"><b>Haftarah</b><span class="hftLbl" data-rd="${todayRd}">This week's, with mefarshim</span></button>` : ""}</div>` : ""); setTimeout(() => typeof hftLabels === "function" && hftLabels(), 0); $("todayCard").innerHTML = dayHTML(sel).replace('<!--SLOT-->', ql);
     document.querySelectorAll("#todayCard [data-go]").forEach(b => b.onclick = () => { navPush(); S.view = b.dataset.go === "sid" ? "sid" : "sm"; smWeek = 0; smOpen = null; sidOpen = null; save(); render(); scrollTo(0, 0); }); }
   if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "month" && S.mview === "list") drawList();
@@ -137,6 +137,7 @@ function applySkin() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", S.skin === "lh" ? "#0a2f5c" : "#ffffff");
 }
 applySkin();
+if (location.hash === "#hft") setTimeout(() => { history.replaceState(null, "", location.pathname); hftOpen(todayRd); }, 300);
 $("sSkin").onchange = () => { S.skin = $("sSkin").value; save(); applySkin(); };
 // GPS position: kept, and refreshed quietly each time the app opens, so the zmanim follow you when you travel
 function gpsSet(p) {

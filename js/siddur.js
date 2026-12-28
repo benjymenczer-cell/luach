@@ -313,6 +313,19 @@ async function sidFill() {
         + nav + (o.ccsh.kind === "bt" ? `<p class="cred">${he ? "" : "English: Rabbi Yosef Sebag's translation (CC-BY, dafyomireview.com). "}Hebrew: Sefaria's vocalised edition (CC0). One portion a day, by the day of the Hebrew month: this app's own division.</p>` : he ? "" : `<p class="cred">English: Rabbi Shraga Silverstein's translation (CC-BY), via Sefaria.</p>`);
       return;
     }
+    if (o.hft) { // Haftarah: pasuk by pasuk, with Rashi / Metzudas David / English (JPS 1917) to switch on
+      const I = await hftLoad(), x = I[o.hft.iso], id = o.hft.nus === "s" && x.s ? x.s : x.a, d = await getJSON(`x/hft/${id}.json`);
+      const T = (k, l) => `<button class="chip${(k === "Tr" ? S.hftTr !== false : S["hft" + k]) ? " on" : ""}" data-hftt="${k}">${l}</button>`;
+      const [yy, mm, dd] = o.hft.iso.split("-").map(Number), hrd = rdOf(yy, mm - 1, dd), nm = dow(hrd) === 6 && !isYT(hrd) && !x.r ? parsha(hrd) : x.n;
+      $("sidBody").innerHTML = `<p class="hd he">הפטרה</p><p class="ccsw" style="text-align:center">${esc(nm)}${x.r ? " · " + esc(x.r) : ""}</p>
+        <p class="hftt">${T("Ra", "רש״י")}${T("Md", "מצודת דוד")}${T("En", "English")}${T("Tr", "טעמים")}${x.s ? `<button class="chip" data-hftn="${o.hft.nus === "s" ? "a" : "s"}">${o.hft.nus === "s" ? "Ashkenaz" : "Sefard"} ›</button>` : ""}</p>`
+        + d.segs.map(sg => `<h3 class="sh">${esc(sg.ref)}</h3>` + sg.p.map(q => `<div class="hp"><p class="hpt"><span class="vn">${gem(q.v).replace(/[׳״]/g, "")}</span>${esc(S.hftTr === false ? kri(q.t).replace(/[\u0591-\u05AF\u05BD\u05C0]/g, "") : kri(q.t))}</p>`
+          + (S.hftEn && q.en ? `<p class="hpe">${esc(q.en)}</p>` : "")
+          + (S.hftRa && q.ra.length ? `<p class="hpc"><b>רש״י</b> ${q.ra.map(esc).join(" ")}</p>` : "")
+          + (S.hftMd && q.md.length ? `<p class="hpc"><b>מצודת דוד</b> ${q.md.map(esc).join(" ")}</p>` : "") + `</div>`).join("")).join("")
+        + `<p class="cred">Text: Tanach with Ta'amei Hamikra; Rashi; Metzudas David; English: JPS 1917 (public domain); via Sefaria. Haftarah tables: Hebcal (${o.hft.nus === "s" ? "Sefard" : "Ashkenaz"} custom, outside Eretz Yisroel).</p>`;
+      return;
+    }
     if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it
       const d = await getJSON("x/derech.json");
       $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p><p class="ccsw"><button class="lk" id="derechSef">Full chassidish version (נוסח ספרד) ›</button></p>` + d.s.map(x => x.note ? `<p class="gd dnote">${esc(x.note)}</p>`
@@ -413,6 +426,8 @@ function sidToc() {
 document.addEventListener("click", e => {
   if (!$("sidFrame")) return;
   const t = e.target.closest("button");
+  const hf = e.target.closest("[data-hftt]"); if (hf && sidOpen?.hft) { const k = "hft" + hf.dataset.hftt; S[k] = k === "hftTr" ? S[k] === false : !S[k]; save(); sidFill().then(() => sidLayout()); return; }
+  const hn = e.target.closest("[data-hftn]"); if (hn && sidOpen?.hft) { sidOpen = { ...sidOpen, hft: { ...sidOpen.hft, nus: hn.dataset.hftn } }; sidFill().then(() => sidLayout()); return; }
   if (e.target.closest("#derechSef")) { navPush(); sidOpen = { nus: "s", path: ["Blessings", "Traveler's Prayer"], svc: "shacharis", label: "Tefillas haderech" }; PG.k = 0; sidFill().then(() => { sidLayout(); scrollTo(0, 0); }); return; }
   if (e.target.closest("#ccLang")) { S.ccHe = !S.ccHe; save(); sidFill(); return; }
   const ht = e.target.closest("[data-halt]"); if (ht && sidOpen?.hal) { const o = sidOpen, today = o.hal.today || o.hal, lbl = o.todayLabel || o.label, n = ht.dataset.halt;

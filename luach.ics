@@ -7406,4 +7406,2629 @@ SUMMARY:Motzei Shabbos 16:58
 DESCRIPTION:Rabbeinu Tam 17:13
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:h739955@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20261204T090000Z
+DTEND:20261204T091000Z
+SUMMARY:Haftarah · Vayeshev: Zechariah 2:14-4:7
+DESCRIPTION:Chanukah Day 1 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739962@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20261211T090000Z
+DTEND:20261211T091000Z
+SUMMARY:Haftarah · Miketz: I Kings 7:40-50
+DESCRIPTION:Chanukah Day 8 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 7:40-50
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739969@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20261218T090000Z
+DTEND:20261218T091000Z
+SUMMARY:Haftarah · Vayigash: Ezekiel 37:15-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 37:15-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739976@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20261225T090000Z
+DTEND:20261225T091000Z
+SUMMARY:Haftarah · Vayechi: I Kings 2:1-12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 2:1-12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739983@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270101T090000Z
+DTEND:20270101T091000Z
+SUMMARY:Haftarah · Shemot: Isaiah 27:6-28:13\, 29:22-23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 27:6-28:13\, 29:22-23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739990@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270108T090000Z
+DTEND:20270108T091000Z
+SUMMARY:Haftarah · Vaera: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h739997@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270115T090000Z
+DTEND:20270115T091000Z
+SUMMARY:Haftarah · Bo: Jeremiah 46:13-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 46:13-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740004@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270122T090000Z
+DTEND:20270122T091000Z
+SUMMARY:Haftarah · Beshalach: Judges 4:4-5:31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 4:4-5:31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740011@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270129T090000Z
+DTEND:20270129T091000Z
+SUMMARY:Haftarah · Yitro: Isaiah 6:1-7:6\, 9:5-6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 6:1-7:6\, 9:5-6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740018@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270205T090000Z
+DTEND:20270205T091000Z
+SUMMARY:Haftarah · Mishpatim: I Samuel 20:18-42
+DESCRIPTION:Shabbat Machar Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 20:18-42
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740025@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270212T090000Z
+DTEND:20270212T091000Z
+SUMMARY:Haftarah · Terumah: I Kings 5:26-6:13
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 5:26-6:13
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740032@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270219T090000Z
+DTEND:20270219T091000Z
+SUMMARY:Haftarah · Tetzaveh: Ezekiel 43:10-27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 43:10-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740039@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270226T090000Z
+DTEND:20270226T091000Z
+SUMMARY:Haftarah · Ki Tisa: I Kings 18:1-39
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 18:1-39
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740046@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270305T090000Z
+DTEND:20270305T091000Z
+SUMMARY:Haftarah · Vayakhel: II Kings 12:1-17
+DESCRIPTION:Shabbat Shekalim. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 12:1-17
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740053@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270312T090000Z
+DTEND:20270312T091000Z
+SUMMARY:Haftarah · Pekudei: I Kings 7:51-8:21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 7:51-8:21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740060@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270319T090000Z
+DTEND:20270319T091000Z
+SUMMARY:Haftarah · Vayikra: I Samuel 15:2-34
+DESCRIPTION:Shabbat Zachor. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 15:2-34
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740067@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270326T090000Z
+DTEND:20270326T091000Z
+SUMMARY:Haftarah · Tzav: Ezekiel 36:16-38
+DESCRIPTION:Shabbat Parah. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 36:16-38
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740074@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270402T080000Z
+DTEND:20270402T081000Z
+SUMMARY:Haftarah · Shmini: Ezekiel 45:16-46:18
+DESCRIPTION:Shabbat HaChodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 45:16-46:18
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740081@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270409T080000Z
+DTEND:20270409T081000Z
+SUMMARY:Haftarah · Tazria: II Kings 4:42-5:19
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 4:42-5:19
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740088@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270416T080000Z
+DTEND:20270416T081000Z
+SUMMARY:Haftarah · Metzora: Malachi 3:4-24
+DESCRIPTION:Shabbat HaGadol. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Malachi 3:4-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740093@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270421T080000Z
+DTEND:20270421T081000Z
+SUMMARY:Haftarah · Pesach I: Joshua 3:5-7\, 5:2-6:1\, 6:27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 3:5-7\, 5:2-6:1\, 6:27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740099@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270427T080000Z
+DTEND:20270427T081000Z
+SUMMARY:Haftarah · Pesach VII: II Samuel 22:1-51
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Samuel 22:1-51
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740102@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270430T080000Z
+DTEND:20270430T081000Z
+SUMMARY:Haftarah · Achrei Mot: Amos 9:7-15
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Amos 9:7-15
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740109@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270507T080000Z
+DTEND:20270507T081000Z
+SUMMARY:Haftarah · Kedoshim: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740113@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270511T080000Z
+DTEND:20270511T081000Z
+SUMMARY:Haftarah · Yom HaAtzma'ut: Isaiah 10:32-12:6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 10:32-12:6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740116@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270514T080000Z
+DTEND:20270514T081000Z
+SUMMARY:Haftarah · Emor: Ezekiel 44:15-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 44:15-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740123@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270521T080000Z
+DTEND:20270521T081000Z
+SUMMARY:Haftarah · Behar: Jeremiah 32:6-27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 32:6-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740130@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270528T080000Z
+DTEND:20270528T081000Z
+SUMMARY:Haftarah · Bechukotai: Jeremiah 16:19-17:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 16:19-17:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740137@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270604T080000Z
+DTEND:20270604T081000Z
+SUMMARY:Haftarah · Bamidbar: I Samuel 20:18-42
+DESCRIPTION:Shabbat Machar Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 20:18-42
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740143@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270610T080000Z
+DTEND:20270610T081000Z
+SUMMARY:Haftarah · Shavuot I: Ezekiel 1:1-28\, 3:12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 1:1-28\, 3:12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740151@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270618T080000Z
+DTEND:20270618T081000Z
+SUMMARY:Haftarah · Nasso: Judges 13:2-25
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 13:2-25
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740158@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270625T080000Z
+DTEND:20270625T081000Z
+SUMMARY:Haftarah · Beha'alotcha: Zechariah 2:14-4:7
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740165@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270702T080000Z
+DTEND:20270702T081000Z
+SUMMARY:Haftarah · Sh'lach: Joshua 2:1-24
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 2:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740172@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270709T080000Z
+DTEND:20270709T081000Z
+SUMMARY:Haftarah · Korach: I Samuel 11:14-12:22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 11:14-12:22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740179@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270716T080000Z
+DTEND:20270716T081000Z
+SUMMARY:Haftarah · Chukat-Balak: Micah 5:6-6:8
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Micah 5:6-6:8
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740186@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270723T080000Z
+DTEND:20270723T081000Z
+SUMMARY:Haftarah · Pinchas: Jeremiah 1:1-2:3
+DESCRIPTION:Pinchas occurring after 17 Tammuz. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 1:1-2:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740193@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270730T080000Z
+DTEND:20270730T081000Z
+SUMMARY:Haftarah · Matot-Masei: Jeremiah 2:4-28\, 3:4
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 2:4-28\, 3:4
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740200@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270806T080000Z
+DTEND:20270806T081000Z
+SUMMARY:Haftarah · Devarim: Isaiah 1:1-27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 1:1-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740205@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270811T080000Z
+DTEND:20270811T081000Z
+SUMMARY:Haftarah · Tish'a B'Av: Jeremiah 8:13-9:23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 8:13-9:23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740207@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270813T080000Z
+DTEND:20270813T081000Z
+SUMMARY:Haftarah · Vaetchanan: Isaiah 40:1-26
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:1-26
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740214@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270820T080000Z
+DTEND:20270820T081000Z
+SUMMARY:Haftarah · Eikev: Isaiah 49:14-51:3
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 49:14-51:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740221@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270827T080000Z
+DTEND:20270827T081000Z
+SUMMARY:Haftarah · Re'eh: Isaiah 54:11-55:5
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:11-55:5
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740228@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270903T080000Z
+DTEND:20270903T081000Z
+SUMMARY:Haftarah · Shoftim: Isaiah 51:12-52:12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 51:12-52:12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740235@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270910T080000Z
+DTEND:20270910T081000Z
+SUMMARY:Haftarah · Ki Teitzei: Isaiah 54:1-10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:1-10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740242@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270917T080000Z
+DTEND:20270917T081000Z
+SUMMARY:Haftarah · Ki Tavo: Isaiah 60:1-22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 60:1-22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740249@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20270924T080000Z
+DTEND:20270924T081000Z
+SUMMARY:Haftarah · Nitzavim-Vayeilech: Isaiah 61:10-63:9
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 61:10-63:9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740256@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271001T080000Z
+DTEND:20271001T081000Z
+SUMMARY:Haftarah · Rosh Hashana I (on Shabbat): I Samuel 1:1-2:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 1:1-2:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740263@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271008T080000Z
+DTEND:20271008T081000Z
+SUMMARY:Haftarah · Ha'azinu: Hosea 14:2-10\; Joel 2:15-27
+DESCRIPTION:Shabbat Shuva (with Ha'azinu). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 14:2-10\; Joel 2:15-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740265@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271010T080000Z
+DTEND:20271010T081000Z
+SUMMARY:Haftarah · Yom Kippur: Isaiah 57:14-58:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 57:14-58:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740270@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271015T080000Z
+DTEND:20271015T081000Z
+SUMMARY:Haftarah · Sukkot I (on Shabbat): Zechariah 14:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 14:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740277@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271022T080000Z
+DTEND:20271022T081000Z
+SUMMARY:Haftarah · Shmini Atzeret (on Shabbat): I Kings 8:54-66
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 8:54-66
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740284@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271029T080000Z
+DTEND:20271029T081000Z
+SUMMARY:Haftarah · Bereshit: I Samuel 20:18-42
+DESCRIPTION:Shabbat Machar Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 20:18-42
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740291@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271105T090000Z
+DTEND:20271105T091000Z
+SUMMARY:Haftarah · Noach: Isaiah 54:1-55:5
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:1-55:5
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740298@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271112T090000Z
+DTEND:20271112T091000Z
+SUMMARY:Haftarah · Lech-Lecha: Isaiah 40:27-41:16
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:27-41:16
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740305@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271119T090000Z
+DTEND:20271119T091000Z
+SUMMARY:Haftarah · Vayera: II Kings 4:1-37
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 4:1-37
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740312@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271126T090000Z
+DTEND:20271126T091000Z
+SUMMARY:Haftarah · Chayei Sara: I Kings 1:1-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 1:1-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740319@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271203T090000Z
+DTEND:20271203T091000Z
+SUMMARY:Haftarah · Toldot: Malachi 1:1-2:7
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Malachi 1:1-2:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740326@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271210T090000Z
+DTEND:20271210T091000Z
+SUMMARY:Haftarah · Vayetzei: Hosea 12:13-14:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 12:13-14:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740333@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271217T090000Z
+DTEND:20271217T091000Z
+SUMMARY:Haftarah · Vayishlach: Obadiah 1:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Obadiah 1:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740340@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271224T090000Z
+DTEND:20271224T091000Z
+SUMMARY:Haftarah · Vayeshev: Zechariah 2:14-4:7
+DESCRIPTION:Chanukah Day 1 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740347@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20271231T090000Z
+DTEND:20271231T091000Z
+SUMMARY:Haftarah · Miketz: I Kings 7:40-50
+DESCRIPTION:Chanukah Day 8 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 7:40-50
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740354@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280107T090000Z
+DTEND:20280107T091000Z
+SUMMARY:Haftarah · Vayigash: Ezekiel 37:15-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 37:15-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740361@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280114T090000Z
+DTEND:20280114T091000Z
+SUMMARY:Haftarah · Vayechi: I Kings 2:1-12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 2:1-12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740368@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280121T090000Z
+DTEND:20280121T091000Z
+SUMMARY:Haftarah · Shemot: Isaiah 27:6-28:13\, 29:22-23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 27:6-28:13\, 29:22-23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740375@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280128T090000Z
+DTEND:20280128T091000Z
+SUMMARY:Haftarah · Vaera: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740382@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280204T090000Z
+DTEND:20280204T091000Z
+SUMMARY:Haftarah · Bo: Jeremiah 46:13-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 46:13-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740389@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280211T090000Z
+DTEND:20280211T091000Z
+SUMMARY:Haftarah · Beshalach: Judges 4:4-5:31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 4:4-5:31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740396@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280218T090000Z
+DTEND:20280218T091000Z
+SUMMARY:Haftarah · Yitro: Isaiah 6:1-7:6\, 9:5-6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 6:1-7:6\, 9:5-6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740403@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280225T090000Z
+DTEND:20280225T091000Z
+SUMMARY:Haftarah · Mishpatim: II Kings 12:1-17
+DESCRIPTION:Shabbat Shekalim. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 12:1-17
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740410@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280303T090000Z
+DTEND:20280303T091000Z
+SUMMARY:Haftarah · Terumah: I Kings 5:26-6:13
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 5:26-6:13
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740417@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280310T090000Z
+DTEND:20280310T091000Z
+SUMMARY:Haftarah · Tetzaveh: I Samuel 15:2-34
+DESCRIPTION:Shabbat Zachor. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 15:2-34
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740424@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280317T090000Z
+DTEND:20280317T091000Z
+SUMMARY:Haftarah · Ki Tisa: Ezekiel 36:16-38
+DESCRIPTION:Shabbat Parah. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 36:16-38
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740431@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280324T090000Z
+DTEND:20280324T091000Z
+SUMMARY:Haftarah · Vayakhel-Pekudei: Ezekiel 45:16-46:18
+DESCRIPTION:Shabbat HaChodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 45:16-46:18
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740438@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280331T080000Z
+DTEND:20280331T081000Z
+SUMMARY:Haftarah · Vayikra: Isaiah 43:21-44:23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 43:21-44:23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740445@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280407T080000Z
+DTEND:20280407T081000Z
+SUMMARY:Haftarah · Tzav: Malachi 3:4-24
+DESCRIPTION:Shabbat HaGadol. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Malachi 3:4-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740448@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280410T080000Z
+DTEND:20280410T081000Z
+SUMMARY:Haftarah · Pesach I: Joshua 3:5-7\, 5:2-6:1\, 6:27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 3:5-7\, 5:2-6:1\, 6:27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740452@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280414T080000Z
+DTEND:20280414T081000Z
+SUMMARY:Haftarah · Pesach Shabbat Chol ha-Moed: Ezekiel 37:1-14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 37:1-14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740454@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280416T080000Z
+DTEND:20280416T081000Z
+SUMMARY:Haftarah · Pesach VII: II Samuel 22:1-51
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Samuel 22:1-51
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740459@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280421T080000Z
+DTEND:20280421T081000Z
+SUMMARY:Haftarah · Shmini: II Samuel 6:1-7:17
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Samuel 6:1-7:17
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740466@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280428T080000Z
+DTEND:20280428T081000Z
+SUMMARY:Haftarah · Tazria-Metzora: II Kings 7:3-20
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 7:3-20
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740469@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280501T080000Z
+DTEND:20280501T081000Z
+SUMMARY:Haftarah · Yom HaAtzma'ut: Isaiah 10:32-12:6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 10:32-12:6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740473@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280505T080000Z
+DTEND:20280505T081000Z
+SUMMARY:Haftarah · Achrei Mot-Kedoshim: Amos 9:7-15
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Amos 9:7-15
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740480@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280512T080000Z
+DTEND:20280512T081000Z
+SUMMARY:Haftarah · Emor: Ezekiel 44:15-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 44:15-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740487@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280519T080000Z
+DTEND:20280519T081000Z
+SUMMARY:Haftarah · Behar-Bechukotai: Jeremiah 16:19-17:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 16:19-17:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740494@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280526T080000Z
+DTEND:20280526T081000Z
+SUMMARY:Haftarah · Bamidbar: Hosea 2:1-22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 2:1-22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740498@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280530T080000Z
+DTEND:20280530T081000Z
+SUMMARY:Haftarah · Shavuot I: Ezekiel 1:1-28\, 3:12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 1:1-28\, 3:12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740501@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280602T080000Z
+DTEND:20280602T081000Z
+SUMMARY:Haftarah · Nasso: Judges 13:2-25
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 13:2-25
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740508@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280609T080000Z
+DTEND:20280609T081000Z
+SUMMARY:Haftarah · Beha'alotcha: Zechariah 2:14-4:7
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740515@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280616T080000Z
+DTEND:20280616T081000Z
+SUMMARY:Haftarah · Sh'lach: Joshua 2:1-24
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 2:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740522@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280623T080000Z
+DTEND:20280623T081000Z
+SUMMARY:Haftarah · Korach: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740529@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280630T080000Z
+DTEND:20280630T081000Z
+SUMMARY:Haftarah · Chukat: Judges 11:1-33
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 11:1-33
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740536@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280707T080000Z
+DTEND:20280707T081000Z
+SUMMARY:Haftarah · Balak: Micah 5:6-6:8
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Micah 5:6-6:8
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740543@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280714T080000Z
+DTEND:20280714T081000Z
+SUMMARY:Haftarah · Pinchas: Jeremiah 1:1-2:3
+DESCRIPTION:Pinchas occurring after 17 Tammuz. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 1:1-2:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740550@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280721T080000Z
+DTEND:20280721T081000Z
+SUMMARY:Haftarah · Matot-Masei: Jeremiah 2:4-28\, 3:4
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 2:4-28\, 3:4
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740557@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280728T080000Z
+DTEND:20280728T081000Z
+SUMMARY:Haftarah · Devarim: Isaiah 1:1-27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 1:1-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740560@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280731T080000Z
+DTEND:20280731T081000Z
+SUMMARY:Haftarah · Tish'a B'Av: Jeremiah 8:13-9:23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 8:13-9:23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740564@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280804T080000Z
+DTEND:20280804T081000Z
+SUMMARY:Haftarah · Vaetchanan: Isaiah 40:1-26
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:1-26
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740571@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280811T080000Z
+DTEND:20280811T081000Z
+SUMMARY:Haftarah · Eikev: Isaiah 49:14-51:3
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 49:14-51:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740578@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280818T080000Z
+DTEND:20280818T081000Z
+SUMMARY:Haftarah · Re'eh: Isaiah 54:11-55:5
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:11-55:5
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740585@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280825T080000Z
+DTEND:20280825T081000Z
+SUMMARY:Haftarah · Shoftim: Isaiah 51:12-52:12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 51:12-52:12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740592@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280901T080000Z
+DTEND:20280901T081000Z
+SUMMARY:Haftarah · Ki Teitzei: Isaiah 54:1-10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:1-10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740599@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280908T080000Z
+DTEND:20280908T081000Z
+SUMMARY:Haftarah · Ki Tavo: Isaiah 60:1-22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 60:1-22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740606@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280915T080000Z
+DTEND:20280915T081000Z
+SUMMARY:Haftarah · Nitzavim-Vayeilech: Isaiah 61:10-63:9
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 61:10-63:9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740611@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280920T080000Z
+DTEND:20280920T081000Z
+SUMMARY:Haftarah · Rosh Hashana I: I Samuel 1:1-2:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 1:1-2:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740620@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20280929T080000Z
+DTEND:20280929T081000Z
+SUMMARY:Haftarah · Yom Kippur (on Shabbat): Isaiah 57:14-58:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 57:14-58:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740625@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281004T080000Z
+DTEND:20281004T081000Z
+SUMMARY:Haftarah · Sukkot I: Zechariah 14:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 14:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740632@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281011T080000Z
+DTEND:20281011T081000Z
+SUMMARY:Haftarah · Shmini Atzeret: I Kings 8:54-66
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 8:54-66
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740641@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281020T080000Z
+DTEND:20281020T081000Z
+SUMMARY:Haftarah · Noach: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740648@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281027T080000Z
+DTEND:20281027T081000Z
+SUMMARY:Haftarah · Lech-Lecha: Isaiah 40:27-41:16
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:27-41:16
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740655@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281103T090000Z
+DTEND:20281103T091000Z
+SUMMARY:Haftarah · Vayera: II Kings 4:1-37
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 4:1-37
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740662@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281110T090000Z
+DTEND:20281110T091000Z
+SUMMARY:Haftarah · Chayei Sara: I Kings 1:1-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 1:1-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740669@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281117T090000Z
+DTEND:20281117T091000Z
+SUMMARY:Haftarah · Toldot: I Samuel 20:18-42
+DESCRIPTION:Shabbat Machar Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 20:18-42
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740676@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281124T090000Z
+DTEND:20281124T091000Z
+SUMMARY:Haftarah · Vayetzei: Hosea 12:13-14:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 12:13-14:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740683@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281201T090000Z
+DTEND:20281201T091000Z
+SUMMARY:Haftarah · Vayishlach: Obadiah 1:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Obadiah 1:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740690@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281208T090000Z
+DTEND:20281208T091000Z
+SUMMARY:Haftarah · Vayeshev: Amos 2:6-3:8
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Amos 2:6-3:8
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740697@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281215T090000Z
+DTEND:20281215T091000Z
+SUMMARY:Haftarah · Miketz: Zechariah 2:14-4:7
+DESCRIPTION:Chanukah Day 4 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740704@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281222T090000Z
+DTEND:20281222T091000Z
+SUMMARY:Haftarah · Vayigash: Ezekiel 37:15-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 37:15-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740711@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20281229T090000Z
+DTEND:20281229T091000Z
+SUMMARY:Haftarah · Vayechi: I Kings 2:1-12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 2:1-12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740718@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290105T090000Z
+DTEND:20290105T091000Z
+SUMMARY:Haftarah · Shemot: Isaiah 27:6-28:13\, 29:22-23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 27:6-28:13\, 29:22-23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740725@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290112T090000Z
+DTEND:20290112T091000Z
+SUMMARY:Haftarah · Vaera: Ezekiel 28:25-29:21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 28:25-29:21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740732@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290119T090000Z
+DTEND:20290119T091000Z
+SUMMARY:Haftarah · Bo: Jeremiah 46:13-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 46:13-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740739@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290126T090000Z
+DTEND:20290126T091000Z
+SUMMARY:Haftarah · Beshalach: Judges 4:4-5:31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 4:4-5:31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740746@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290202T090000Z
+DTEND:20290202T091000Z
+SUMMARY:Haftarah · Yitro: Isaiah 6:1-7:6\, 9:5-6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 6:1-7:6\, 9:5-6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740753@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290209T090000Z
+DTEND:20290209T091000Z
+SUMMARY:Haftarah · Mishpatim: II Kings 12:1-17
+DESCRIPTION:Shabbat Shekalim. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 12:1-17
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740760@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290216T090000Z
+DTEND:20290216T091000Z
+SUMMARY:Haftarah · Terumah: I Kings 5:26-6:13
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 5:26-6:13
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740767@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290223T090000Z
+DTEND:20290223T091000Z
+SUMMARY:Haftarah · Tetzaveh: I Samuel 15:2-34
+DESCRIPTION:Shabbat Zachor. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 15:2-34
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740774@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290302T090000Z
+DTEND:20290302T091000Z
+SUMMARY:Haftarah · Ki Tisa: I Kings 18:1-39
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 18:1-39
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740781@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290309T090000Z
+DTEND:20290309T091000Z
+SUMMARY:Haftarah · Vayakhel-Pekudei: Ezekiel 36:16-38
+DESCRIPTION:Shabbat Parah. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 36:16-38
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740788@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290316T090000Z
+DTEND:20290316T091000Z
+SUMMARY:Haftarah · Vayikra: Ezekiel 45:16-46:18
+DESCRIPTION:Shabbat HaChodesh (on Rosh Chodesh). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 45:16-46:18
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740795@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290323T090000Z
+DTEND:20290323T091000Z
+SUMMARY:Haftarah · Tzav: Malachi 3:4-24
+DESCRIPTION:Shabbat HaGadol. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Malachi 3:4-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740802@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290330T080000Z
+DTEND:20290330T081000Z
+SUMMARY:Haftarah · Pesach I (on Shabbat): Joshua 3:5-7\, 5:2-6:1\, 6:27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 3:5-7\, 5:2-6:1\, 6:27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740808@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290405T080000Z
+DTEND:20290405T081000Z
+SUMMARY:Haftarah · Pesach VII: II Samuel 22:1-51
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Samuel 22:1-51
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740816@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290413T080000Z
+DTEND:20290413T081000Z
+SUMMARY:Haftarah · Shmini: I Samuel 20:18-42
+DESCRIPTION:Shabbat Machar Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 20:18-42
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740821@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290418T080000Z
+DTEND:20290418T081000Z
+SUMMARY:Haftarah · Yom HaAtzma'ut: Isaiah 10:32-12:6
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 10:32-12:6
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740823@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290420T080000Z
+DTEND:20290420T081000Z
+SUMMARY:Haftarah · Tazria-Metzora: II Kings 7:3-20
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 7:3-20
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740830@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290427T080000Z
+DTEND:20290427T081000Z
+SUMMARY:Haftarah · Achrei Mot-Kedoshim: Amos 9:7-15
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Amos 9:7-15
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740837@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290504T080000Z
+DTEND:20290504T081000Z
+SUMMARY:Haftarah · Emor: Ezekiel 44:15-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 44:15-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740844@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290511T080000Z
+DTEND:20290511T081000Z
+SUMMARY:Haftarah · Behar-Bechukotai: Jeremiah 16:19-17:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 16:19-17:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740851@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290518T080000Z
+DTEND:20290518T081000Z
+SUMMARY:Haftarah · Bamidbar: Hosea 2:1-22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 2:1-22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740858@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290525T080000Z
+DTEND:20290525T081000Z
+SUMMARY:Haftarah · Nasso: Judges 13:2-25
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 13:2-25
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740865@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290601T080000Z
+DTEND:20290601T081000Z
+SUMMARY:Haftarah · Beha'alotcha: Zechariah 2:14-4:7
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740872@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290608T080000Z
+DTEND:20290608T081000Z
+SUMMARY:Haftarah · Sh'lach: Joshua 2:1-24
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Joshua 2:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740879@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290615T080000Z
+DTEND:20290615T081000Z
+SUMMARY:Haftarah · Korach: I Samuel 11:14-12:22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 11:14-12:22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740886@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290622T080000Z
+DTEND:20290622T081000Z
+SUMMARY:Haftarah · Chukat: Judges 11:1-33
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Judges 11:1-33
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740893@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290629T080000Z
+DTEND:20290629T081000Z
+SUMMARY:Haftarah · Balak: Micah 5:6-6:8
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Micah 5:6-6:8
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740900@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290706T080000Z
+DTEND:20290706T081000Z
+SUMMARY:Haftarah · Pinchas: Jeremiah 1:1-2:3
+DESCRIPTION:Pinchas occurring after 17 Tammuz. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 1:1-2:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740907@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290713T080000Z
+DTEND:20290713T081000Z
+SUMMARY:Haftarah · Matot-Masei: Jeremiah 2:4-28\, 3:4
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Jeremiah 2:4-28\, 3:4
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740914@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290720T080000Z
+DTEND:20290720T081000Z
+SUMMARY:Haftarah · Devarim: Isaiah 1:1-27
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 1:1-27
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740921@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290727T080000Z
+DTEND:20290727T081000Z
+SUMMARY:Haftarah · Vaetchanan: Isaiah 40:1-26
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:1-26
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740928@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290803T080000Z
+DTEND:20290803T081000Z
+SUMMARY:Haftarah · Eikev: Isaiah 49:14-51:3
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 49:14-51:3
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740935@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290810T080000Z
+DTEND:20290810T081000Z
+SUMMARY:Haftarah · Re'eh: Isaiah 66:1-24
+DESCRIPTION:Shabbat Rosh Chodesh. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 66:1-24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740942@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290817T080000Z
+DTEND:20290817T081000Z
+SUMMARY:Haftarah · Shoftim: Isaiah 51:12-52:12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 51:12-52:12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740949@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290824T080000Z
+DTEND:20290824T081000Z
+SUMMARY:Haftarah · Ki Teitzei: Isaiah 54:1-10\, 54:11-55:5
+DESCRIPTION:Ki Teitzei with 3rd Haftarah of Consolation. Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:1-10\, 54:11-55:5
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740956@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290831T080000Z
+DTEND:20290831T081000Z
+SUMMARY:Haftarah · Ki Tavo: Isaiah 60:1-22
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 60:1-22
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740963@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290907T080000Z
+DTEND:20290907T081000Z
+SUMMARY:Haftarah · Nitzavim: Isaiah 61:10-63:9
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 61:10-63:9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740965@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290909T080000Z
+DTEND:20290909T081000Z
+SUMMARY:Haftarah · Rosh Hashana I: I Samuel 1:1-2:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Samuel 1:1-2:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740970@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290914T080000Z
+DTEND:20290914T081000Z
+SUMMARY:Haftarah · Vayeilech: Hosea 14:2-10\; Micah 7:18-20
+DESCRIPTION:Shabbat Shuva (with Vayeilech). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 14:2-10\; Micah 7:18-20
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740974@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290918T080000Z
+DTEND:20290918T081000Z
+SUMMARY:Haftarah · Yom Kippur: Isaiah 57:14-58:14
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 57:14-58:14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740977@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290921T080000Z
+DTEND:20290921T081000Z
+SUMMARY:Haftarah · Ha'azinu: II Samuel 22:1-51
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Samuel 22:1-51
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740979@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290923T080000Z
+DTEND:20290923T081000Z
+SUMMARY:Haftarah · Sukkot I: Zechariah 14:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 14:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740984@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290928T080000Z
+DTEND:20290928T081000Z
+SUMMARY:Haftarah · Sukkot Shabbat Chol ha-Moed: Ezekiel 38:18-39:16
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 38:18-39:16
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740986@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20290930T080000Z
+DTEND:20290930T081000Z
+SUMMARY:Haftarah · Shmini Atzeret: I Kings 8:54-66
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 8:54-66
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740991@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291005T080000Z
+DTEND:20291005T081000Z
+SUMMARY:Haftarah · Bereshit: Isaiah 42:5-43:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 42:5-43:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h740998@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291012T080000Z
+DTEND:20291012T081000Z
+SUMMARY:Haftarah · Noach: Isaiah 54:1-55:5
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 54:1-55:5
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741005@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291019T080000Z
+DTEND:20291019T081000Z
+SUMMARY:Haftarah · Lech-Lecha: Isaiah 40:27-41:16
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 40:27-41:16
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741012@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291026T080000Z
+DTEND:20291026T081000Z
+SUMMARY:Haftarah · Vayera: II Kings 4:1-37
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: II Kings 4:1-37
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741019@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291102T090000Z
+DTEND:20291102T091000Z
+SUMMARY:Haftarah · Chayei Sara: I Kings 1:1-31
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 1:1-31
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741026@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291109T090000Z
+DTEND:20291109T091000Z
+SUMMARY:Haftarah · Toldot: Malachi 1:1-2:7
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Malachi 1:1-2:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741033@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291116T090000Z
+DTEND:20291116T091000Z
+SUMMARY:Haftarah · Vayetzei: Hosea 12:13-14:10
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Hosea 12:13-14:10
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741040@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291123T090000Z
+DTEND:20291123T091000Z
+SUMMARY:Haftarah · Vayishlach: Obadiah 1:1-21
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Obadiah 1:1-21
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741047@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291130T090000Z
+DTEND:20291130T091000Z
+SUMMARY:Haftarah · Vayeshev: Amos 2:6-3:8
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Amos 2:6-3:8
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741054@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291207T090000Z
+DTEND:20291207T091000Z
+SUMMARY:Haftarah · Miketz: Zechariah 2:14-4:7
+DESCRIPTION:Chanukah Day 7 (on Shabbat). Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Zechariah 2:14-4:7
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741061@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291214T090000Z
+DTEND:20291214T091000Z
+SUMMARY:Haftarah · Vayigash: Ezekiel 37:15-28
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Ezekiel 37:15-28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741068@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291221T090000Z
+DTEND:20291221T091000Z
+SUMMARY:Haftarah · Vayechi: I Kings 2:1-12
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: I Kings 2:1-12
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:h741075@luach
+DTSTAMP:20261228T000000Z
+DTSTART:20291228T090000Z
+DTEND:20291228T091000Z
+SUMMARY:Haftarah · Shemot: Isaiah 27:6-28:13\, 29:22-23
+DESCRIPTION:Open in the luach: https://benjymenczer-cell.github.io/luach/#hft
+URL:https://benjymenczer-cell.github.io/luach/#hft
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haftarah: Isaiah 27:6-28:13\, 29:22-23
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

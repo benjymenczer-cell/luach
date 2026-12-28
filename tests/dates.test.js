@@ -101,3 +101,14 @@ test("Shaar HaBitachon: the 30 daily portions cover the whole sefer once, in bot
   assert.equal(app.btToday(long, T), T.days[29]);
   assert.equal(app.btToday(short - 28, T), T.days[0]);
 });
+
+test("Haftarah: every Shabbos has one, its text is complete, and the reading for known weeks is right", () => {
+  const fs = require("fs"), path = require("path"), I = JSON.parse(fs.readFileSync(path.join(__dirname, "../x/haftara.json"), "utf8"));
+  for (let rd = app.rdOf(2026, 9, 1); rd < app.rdOf(2032, 11, 1); rd++) if (app.dow(rd) === 6) assert.ok(I[app.isoOf(rd)], "no haftarah for " + app.isoOf(rd));
+  for (const x of Object.values(I)) for (const id of [x.a, x.s].filter(Boolean)) {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, "../x/hft", id + ".json"), "utf8"));
+    for (const sg of d.segs) for (const q of sg.p) assert.ok(q.t, id + " " + q.c + ":" + q.v);
+  }
+  assert.equal(I["2027-01-02"].h, "Isaiah 27:6-28:13, 29:22-23"); // Shemos
+  assert.equal(I["2027-01-23"].h, "Judges 4:4-5:31"); // Beshalach (Ashkenaz)
+});

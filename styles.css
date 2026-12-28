@@ -344,3 +344,6 @@ html:not(.skin-lh) .row{border-bottom:.5px solid var(--sep)}
 /* lists with ticks */
 html:not(.skin-lh) .al{border-bottom:.5px solid var(--sep)}
 html:not(.skin-lh) .ql{display:block;margin:10px 0 4px}html:not(.skin-lh) .ql .tb{min-height:50px;padding:8px 26px 8px 0}html:not(.skin-lh) .ql > .tb:first-child{border-top:0}html:not(.skin-lh) .ql .tb b{font-size:16px}html:not(.skin-lh) .ql .tb span{font-size:14px;white-space:normal}
+.hftt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}.hftt .chip{min-height:32px;font-size:14px}.hftt .chip.on{background:var(--acc);color:var(--bg)}
+.hp{padding:6px 0 10px;border-bottom:.5px solid var(--line)}.hpt{direction:rtl;text-align:right;font:400 22px/1.9 "Noto Serif Hebrew","Frank Ruhl Libre",serif;margin:0}
+.hpe{font-size:15px;line-height:1.5;color:var(--mute);margin:4px 0 0}.hpc{direction:rtl;text-align:right;font:400 16px/1.65 "Noto Serif Hebrew",serif;margin:6px 0 0;padding-right:10px;border-right:3px solid var(--line)}.hpc b{color:var(--acc);font-weight:700}

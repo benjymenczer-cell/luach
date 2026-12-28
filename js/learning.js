@@ -101,6 +101,10 @@ function ccshPieces(kind, ref, book, alt) {
   if (alt) { const o2 = ccshRaw(kind, ref, alt); out.forEach((x, i) => { x.p = x.p.map((t, j) => t ? t : o2[i]?.p[j] ? { alt: o2[i].p[j] } : t); }); }
   out.forEach(x => { x.p = x.p.filter(t => t); }); return out.filter(x => x.p.length);
 }
+// ---- Haftarah: which one is read on a Shabbos or Yom Tov (Hebcal's tables, diaspora), and its text with Rashi and Metzudas David ----
+let HFTI = null; const hftLoad = () => HFTI || (HFTI = getJSON("x/haftara.json"));
+const isoOf = rd => { const g = gDate(rd); return `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; };
+function hftOn(rd, I) { const x = I[isoOf(rd)]; if (!x) return null; const sef = S.nusach === "s" && x.s; return { ...x, id: sef ? x.s : x.a, nus: sef ? "s" : "a" }; }
 // Shaar HaBitachon: what each part is about (the introduction and the seven chapters)
 const BT_NAME = [["Introduction · why trust matters", "הקדמה · מעלות הבטחון"], ["1 · What trust is", "פרק א · מהות הבטחון"], ["2 · The seven grounds of trust", "פרק ב · שבע הסבות"],
   ["3 · The five premises", "פרק ג · חמש ההקדמות"], ["4 · What to trust Hashem for", "פרק ד · הדברים שבוטחים בהם"], ["5 · One who trusts and one who doesn't", "פרק ה · ההפרש בין הבוטח לזולתו"],

@@ -45,10 +45,19 @@ async function drawSM() {
       return `<div class="al"><button class="tick ${on ? "on" : ""}" data-p="${parts[k]}" data-a="${a}" aria-label="${ALY[a]} ${on ? "done" : "not done"}" aria-pressed="${on}">✓</button>
         <div><b>${ALY[a]} <span class="he" style="color:var(--mute);font-weight:500">${ALYH[a]}</span></b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small></div>
         <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">Read</button></div>`; }).join("")}</div>`).join("")}
+    <div class="tl" style="margin-top:10px"><button class="tb" data-hft="${smShabbos(smWeek)}"><b>Haftarah</b><span class="hftLbl" data-rd="${smShabbos(smWeek)}">with Rashi and Metzudas David</span></button></div>
     ${done ? '<button class="chip" id="smReset" style="margin-top:14px">Clear ticks</button>' : ""}
   </div>${smWeek === 0 ? '<div style="margin-top:14px">' + sheetsHTML() + "</div>" : ""}<p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
-  fillLearn();
+  fillLearn(); hftLabels();
 }
+async function hftLabels() { try { const I = await hftLoad(); document.querySelectorAll(".hftLbl").forEach(e => { let r = +e.dataset.rd, x = null; for (; r < +e.dataset.rd + 7 && !(x = hftOn(r, I)); r++); if (x) e.textContent = (r !== +e.dataset.rd || dow(r) !== 6 ? x.n + " · " : "") + x.h + (x.r ? " · " + x.r : ""); }); } catch (e) {} }
+// open the Haftarah of a Shabbos or Yom Tov (rd) in the reader
+async function hftOpen(rd) {
+  const I = await hftLoad(); let r = rd; while (!I[isoOf(r)] && r < rd + 7) r++;
+  if (!I[isoOf(r)]) return alertBox("No haftarah found for this week.");
+  navPush(); S.view = "sid"; sidOpen = { hft: { iso: isoOf(r), nus: S.nusach === "s" ? "s" : "a" }, label: "Haftarah" }; save(); render(); scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-hft]"); if (t) { e.preventDefault(); hftOpen(+t.dataset.hft); } });
 
 async function drawReader(rd, p, a) {
   $("smList").hidden = true; $("smRead").hidden = false;
