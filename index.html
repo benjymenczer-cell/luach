@@ -20,15 +20,18 @@
 <body>
 
 <header class="top"><div class="wrap">
+  <button class="ib hb" id="hSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="ib" id="prev" aria-label="Previous">‹</button>
   <h1 id="title"><b>Luach</b><span class="he"></span></h1>
   <button class="ib" id="next" aria-label="Next">›</button>
+  <button class="ib hb" id="hSrch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 </div></header>
 
 <main class="wrap">
 
 <section id="vHome"></section>
 <section id="vPg" hidden></section>
+<section id="vFind" hidden></section>
 <section id="vToday" hidden><div class="card" id="todayCard"></div></section>
 <section id="vMin" hidden><div class="card"><div id="minHead"></div><div id="davTimes" class="dav"></div></div></section>
 

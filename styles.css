@@ -379,3 +379,34 @@ html.lang-he:not(.skin-lh) .tb{padding:10px 0 10px 26px}html.lang-he:not(.skin-l
 html:not(.skin-lh) .big div:first-child b,html:not(.skin-lh) .big div.k b{color:#fff}
 html.lang-he .zl dd{text-align:left}html.lang-he .zl dt{padding-left:10px}
 html.lang-he .cred{text-align:right}
+/* header: settings and search round buttons on Home, day arrows elsewhere */
+.top .hb{display:none}
+html[data-view=home] .top .hb,html[data-view=find] .top #hSet{display:grid;place-items:center}
+html[data-view=home] .top #prev,html[data-view=home] .top #next,html[data-view=find] .top #prev,html[data-view=find] .top #next{display:none}
+html[data-view=find] .top .wrap::after{content:"";width:44px}
+.top .hb{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(214,178,99,.45)}
+.top .hb svg{width:21px;height:21px;fill:none;stroke:#e0c27a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.skin-lh .top .hb svg{stroke:#fff}
+/* warmer paper white, like a sefer */
+html:not(.skin-lh){--bg:light-dark(#fbf9f3,#0b1322);--card:light-dark(#fffefb,#141e33)}
+html:not(.skin-lh) body{background:var(--bg)}
+/* Home sections */
+.hsec{margin:18px 4px 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#a8812f)}
+html.lang-he .hsec{font-size:16px;letter-spacing:0}
+.hhead .hpill{display:block;width:100%;text-align:inherit;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.hrec{padding:2px 14px}.hrec .tb b{font-size:16px}
+/* search */
+.fbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:4px 12px;margin-bottom:14px}
+.fbox svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
+.fbox input{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:10px 0;color:var(--ink);outline:none;min-width:0}
+.fhint{text-align:center;margin-top:24px}
+#fres .tb span{direction:inherit}
+/* siddur list: a small icon for each part of the day */
+.tb[data-svc]::before{content:"";flex:none;width:34px;height:34px;border-radius:10px;background:var(--tint) center/20px no-repeat;margin-inline-end:12px}
+html .tl .tb[data-svc]{display:flex!important;flex-direction:row;align-items:center;text-align:start;justify-content:flex-start}
+.tb[data-svc] .tbx{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb[data-svc=shacharis]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313294b' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.5 11l1.5 1M18.5 11L17 12'/%3E%3C/svg%3E")}
+.tb[data-svc=mincha]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313294b' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
+.tb[data-svc=night]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313294b' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){.tb[data-svc]::before{filter:invert(.85)}}
+.hrec .tb:first-child{border-top:0}

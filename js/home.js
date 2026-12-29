@@ -56,14 +56,30 @@ const HOME = [
   { id: "more", en: "Tools & settings", he: "כלים והגדרות", ic: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>', sub: () => "" }
 ];
 
+// Home's sections
+const HSEC = [["Davening", "תפילה", ["today", "min", "sid", "teh", "kl", "derech"]], ["This week", "פרשת השבוע", ["sm", "hft", "sheets"]],
+  ["Daily learning", "לימוד יומי", ["daf", "amud", "iyun", "mb", "my", "cc", "sh", "bt"]], ["More", "עוד", ["month", "more"]]];
+const tileHTML = x => `<button class="htile" data-home="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><b>${T(x.en, x.he)}</b><span${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(x.sub())}</span></button>`;
+// recently opened tefillos and kapitlach: "continue where you left off"
+function recentAdd() {
+  const o = sidOpen; if (!o || o.hal || o.ccsh || o.hft || (o.teh && !(o.range && o.range[0] === o.range[1] && !o.half))) return;
+  const key = JSON.stringify(o.path || o.book || o.range || o.derech || o.label);
+  const old = (S.recent || []).find(x => x.key === key), ent = { key, o, en: o.teh ? "Tehillim " + o.range[0] : o.label, he: o.teh ? "תהלים " + gem(o.range[0]) : old?.he || null, nus: o.nus };
+  S.recent = [ent, ...(S.recent || []).filter(x => x.key !== key)].slice(0, 4);
+  save();
+  // the Hebrew name of a tefillah, from the siddur's own contents
+  if (!ent.he && o.path) sidIndex(o.nus || nusach()).then(idx => { let l = idx, n; for (const k of o.path) { n = (l || []).find(x => x.e === k); l = n?.c; } if (n) { ent.he = n.t; save(); } }).catch(() => {});
+}
+const recentHTML = () => (S.recent || []).length ? `<div class="hsec">${T("Recently opened", "נפתחו לאחרונה")}</div><div class="card hrec">${S.recent.map((x, i) => `<button class="tb" data-rec="${i}"><b${S.lang === "he" && x.he ? ' class="he"' : ""}>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><span>${x.o.teh ? T("Tehillim", "תהלים") : x.nus === "s" ? T("Siddur · Sefard", "סידור · ספרד") : T("Siddur · Ashkenaz", "סידור · אשכנז")}</span></button>`).join("")}</div>` : "";
 function drawHome() {
   const [d1, d2] = dateLines(todayRd), ev = events(todayRd).ev.filter(e => !/^Omer/.test(e)), n = nextZman();
   $("vHome").innerHTML = `<div class="hhead">
-      <p class="hdate">${esc(d1)}</p><p class="hsub">${esc(d2)}</p>
+      <button class="hpill" data-home="today"><p class="hdate">${esc(d1)}</p><p class="hsub">${esc(d2)} · ${esc(locName())}</p></button>
       ${ev.length ? `<p class="hev">${ev.map(e => esc(evName(e))).join(" · ")}</p>` : ""}
       ${n ? `<div class="hnext"><span>${T("Next", "הזמן הבא")} · ${esc(zn(n[0]))}</span><b>${tm(n[1], "f")}</b><em id="hIn">${zIn(n[1])}</em></div>` : ""}
     </div>
-    <div class="hgrid">${HOME.map(x => `<button class="htile" data-home="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><b>${T(x.en, x.he)}</b><span${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(x.sub())}</span></button>`).join("")}</div>`;
+    ${recentHTML()}
+    ${HSEC.map(([en, he, ids]) => `<div class="hsec">${T(en, he)}</div><div class="hgrid">${ids.map(id => tileHTML(HOME.find(x => x.id === id))).join("")}</div>`).join("")}`;
   fillLearn();
 }
 // open a part of the app from Home
@@ -84,7 +100,12 @@ async function homeOpen(id) {
   if (id === "kl") return go("sid", () => { sidOpen = nusach() === "s" ? { nus: "s", path: ["Kiddush Levanah"], svc: "night", label: "Kiddush Levanah" } : { nus: "a", path: ["Weekday", "Maariv", "Birkat HaLevana"], svc: "night", label: "Kiddush Levanah" }; });
   if (id === "derech") return go("sid", () => { sidOpen = nusach() === "s" ? { nus: "s", path: ["Blessings", "Traveler's Prayer"], svc: "shacharis", label: "Tefillas haderech" } : { nus: "a", derech: 1, label: "Tefillas haderech" }; });
 }
-document.addEventListener("click", e => { const t = e.target.closest("[data-home]"); if (t) { e.preventDefault(); homeOpen(t.dataset.home); } });
+document.addEventListener("click", e => {
+  if (e.target.closest("#hSet")) return homeOpen("more");
+  if (e.target.closest("#hSrch")) { navPush(); S.view = "find"; save(); render(); setTimeout(() => $("fq")?.focus(), 50); return; }
+  const rc = e.target.closest("[data-rec]"); if (rc) { const x = S.recent[+rc.dataset.rec]; navPush(); S.view = "sid"; sidOpen = x.o; save(); render(); scrollTo(0, 0); return; }
+  const fr = e.target.closest("[data-find]"); if (fr) { const r = FOUND[+fr.dataset.find]; if (r) r.go(); return; }
+  const t = e.target.closest("[data-home]"); if (t) { e.preventDefault(); homeOpen(t.dataset.home); } });
 
 // a screen of its own for Mishnah Yomis and for the parsha sheets
 async function drawPg() {
@@ -120,3 +141,31 @@ function applyLang(root) {
 }
 $("sLang").value = S.lang === "he" ? "he" : "en";
 $("sLang").addEventListener("change", e => { S.lang = e.target.value; save(); location.reload(); });
+
+// Search: every Home button, every tefillah in the siddur (both nuschaos), and Tehillim by kapitel
+let FOUND = [];
+function drawFind() {
+  if (!$("fq")) $("vFind").innerHTML = `<div class="fbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="search" autocomplete="off" placeholder="${T("Search tefillos, Tehillim, learning…", "חיפוש תפילות, תהלים, לימוד…")}"></div><div id="fres"></div>`;
+  findRun();
+}
+const fnorm = t => String(t || "").toLowerCase().replace(/[\u0591-\u05C7'"״׳’\-]/g, "").replace(/\s+/g, " ").trim();
+async function findRun() {
+  const q = fnorm($("fq")?.value), out = $("fres"); if (!out) return;
+  if (!q) { out.innerHTML = `<p class="gd fhint">${T("Type a word in English or Hebrew, e.g. Ashrei, Mincha, הבדלה, Tehillim 20.", "הקלד מילה בעברית או באנגלית, למשל אשרי, מנחה, הבדלה, תהלים כ.")}</p>`; return; }
+  const R = [], go = f => () => { navPush(); f(); save(); render(); scrollTo(0, 0); };
+  for (const x of HOME) if (fnorm(x.en + " " + x.he).includes(q)) R.push({ t: T(x.en, x.he), s: T("Open", "פתח"), go: () => homeOpen(x.id) });
+  const tm = q.match(/^(?:tehillim|tehilim|psalm|תהלים|kapitel|פרק)?\s*(\d{1,3}|[א-ת]{1,3})$/);
+  if (tm) { const k = /\d/.test(tm[1]) ? +tm[1] : hebNum(tm[1]); if (k >= 1 && k <= 150) R.push({ t: T("Tehillim " + k, "תהלים " + gem(k)), s: T("Kapitel", "פרק"), go: go(() => { S.view = "sid"; sidOpen = { teh: 1, range: [k, k], label: "תהלים " + gem(k) }; recentAdd(); }) }); }
+  for (const nus of nusach() === "s" ? ["s", "a"] : ["a", "s"]) {
+    let idx; try { idx = await sidIndex(nus); } catch (e) { continue; }
+    const walk = (l, p, ph) => { for (const x of l) { const pp = [...p, x.e], hh = [...ph, x.t];
+      if (x.c) walk(x.c, pp, hh);
+      else if (fnorm(x.t + " " + x.e + " " + ph.join(" ") + " " + p.join(" ")).includes(q) && R.length < 60) R.push({ t: S.lang === "he" ? x.t : x.e, he: S.lang === "he", s: (S.lang === "he" ? (nus === "s" ? "ספרד" : "אשכנז") + " · " + ph.join(" ‹ ") : (nus === "s" ? "Sefard" : "Ashkenaz") + " · " + p.join(" › ")), go: go(() => { S.view = "sid"; sidOpen = { nus, path: pp, svc: svcFor(pp), label: x.e }; recentAdd(); }) }); } };
+    walk(idx, [], []);
+  }
+  if (fnorm($("fq")?.value) !== q) return; // a newer search has started
+  FOUND = R;
+  out.innerHTML = R.length ? `<div class="card"><div class="tl">${R.map((r, i) => `<button class="tb" data-find="${i}"><b${r.he ? ' class="he"' : ""}>${esc(r.t)}</b><span>${esc(r.s)}</span></button>`).join("")}</div></div>` : `<p class="gd fhint">${T("Nothing found.", "לא נמצא.")}</p>`;
+}
+const hebNum = t => [...t.replace(/[״׳"']/g, "")].reduce((a, c) => a + ({ א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100 }[c] || 0), 0);
+document.addEventListener("input", e => { if (e.target.id === "fq") findRun(); });

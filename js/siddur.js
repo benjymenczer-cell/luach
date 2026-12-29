@@ -264,7 +264,7 @@ async function drawSiddur() {
     <div class="seg2" role="group" aria-label="Nusach"><button data-n="a" class="${nus === "a" ? "on" : ""}">${T("Ashkenaz", "אשכנז")}</button><button data-n="s" class="${nus === "s" ? "on" : ""}">${T("Sefard", "ספרד")}</button></div>
     <div class="card"><div class="sec" style="margin-top:0">${T("Today", "היום")} · ${esc(S.lang === "he" ? hebStr(heb(todayRd)) : engHeb(heb(todayRd)))}${c.ev.ev.length ? " · " + esc(evName(c.ev.ev[0])) : ""}</div>
       <div class="evs">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>
-      <div class="tl">${list.map((x, i) => `<button class="tb" data-i="${i}">${nm(x.label, x.he)}</button>`).join("")}</div></div>
+      <div class="tl">${list.map((x, i) => `<button class="tb" data-i="${i}" data-svc="${x.svc}"><div class="tbx">${nm(x.label, x.he)}</div></button>`).join("")}</div></div>
     <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">${T("Tehillim", "תהלים")}</div>
       <div class="tl"><button class="tb" data-t="m"><b>${T("Today's Tehillim · day " + dom, "תהלים יומי · יום " + gem(dom))}</b><span>${tRange(td)}${td2 ? ", " + tRange(td2) : ""}</span></button>
       <button class="tb" data-t="w"><b>${T("Weekly · " + WD[dow(todayRd)], "שבועי · " + WD_HE[dow(todayRd)])}</b><span>${S.lang === "he" ? gem(tw[0]) + "–" + gem(tw[1]) : tw[0] + "–" + tw[1]}</span></button>
@@ -294,7 +294,7 @@ async function drawSidRead() {
     <div class="sidFoot" id="sidFoot"${pages ? "" : " hidden"}><button class="ib" id="pgNext" aria-label="Next page">‹</button><span id="pgNum"></span><button class="ib" id="pgPrev" aria-label="Previous page">›</button></div>`;
   await sidFill(); sidLayout();
 }
-async function sidFill() {
+async function sidFill() { recentAdd();
   const o = sidOpen;
   try {
     if (o.book) {

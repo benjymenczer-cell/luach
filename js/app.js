@@ -40,6 +40,7 @@ function setTitle() {
   const t = $("title"), he = S.lang === "he", sub = x => `<span${he ? ' class="he"' : ""}>${esc(x)}</span>`, set = (a, b) => { t.innerHTML = `<b${he ? ' class="he"' : ""}>${esc(a)}</b>${b ? sub(b) : ""}`; };
   const short = rd => he ? WD_HE[dow(rd)] : WD[dow(rd)];
   if (S.view === "home") return set(T("Luach", "לוח"), "");
+  if (S.view === "find") return set(T("Search", "חיפוש"), "");
   if (S.view === "more") return set(T("Tools & settings", "כלים והגדרות"), "");
   if (S.view === "pg") return set(S.pg === "sheets" ? T("Parsha sheets", "גליונות לשבת") : T("Mishnah Yomis", "משנה יומית"), S.pg === "sheets" ? parshaName(smShabbos(0)) : dateLines(todayRd)[1]);
   if (S.view === "sid" && (sidOpen?.hal || sidOpen?.ccsh || sidOpen?.hft)) { const k = sidOpen.hft ? ["Haftarah", "הפטרה"] : sidOpen.hal ? ["Mishnah Berurah", "משנה ברורה"] : sidOpen.ccsh.kind === "cc" ? ["Chofetz Chaim", "חפץ חיים"] : sidOpen.ccsh.kind === "bt" ? ["Shaar HaBitachon", "שער הבטחון"] : ["Shmiras HaLashon", "שמירת הלשון"]; return set(T(...k), ""); }
@@ -76,17 +77,17 @@ function drawList() {
 }
 
 function render() {
+  document.documentElement.dataset.view = S.view;
   gpsLocOpt();
   if (S.view === "list") { S.view = "month"; S.mview = "list"; } if (S.view === "set") S.view = "more";
   const mv = S.view === "month" ? (S.mview === "list" ? "list" : "month") : S.view;
-  for (const [v, id] of [["home", "vHome"], ["pg", "vPg"], ["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
+  for (const [v, id] of [["home", "vHome"], ["find", "vFind"], ["pg", "vPg"], ["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
   document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
   const tabV = S.view === "sid" && NAV[NAV.length - 1]?.v === "sm" ? "sm" : S.view; // a Learn text opened in the reader still belongs to Learn
   document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === tabV ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const noArrows = !["today", "min", "month"].includes(S.view); // day/month arrows only where they mean something
   $("prev").disabled = $("next").disabled = noArrows;
-  $("prev").style.visibility = $("next").style.visibility = noArrows ? "hidden" : "";
-  document.documentElement.dataset.view = S.view; // Learn has its own week buttons in the Shnayim Mikra card
+  $("prev").style.visibility = $("next").style.visibility = noArrows ? "hidden" : ""; // Learn has its own week buttons in the Shnayim Mikra card
   $("prev").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Previous day" : S.view === "sm" ? "Previous parsha" : "Previous month");
   $("next").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
@@ -101,6 +102,7 @@ function render() {
     $("minHead").innerHTML = `<p class="hd${S.lang === "he" ? " he" : ""}" style="font-size:24px">${esc(dateLines(sel)[0])}</p><p class="gd">${esc(dateLines(sel)[1])}${ev.ev.length ? " · " + ev.ev.map(e => esc(evName(e))).join(" · ") : ""}</p>`; fillDav(sel); }
   if (S.view === "today") $("todayCard").innerHTML = dayHTML(sel).replace("<!--SLOT-->", "");
   if (S.view === "home") drawHome();
+  if (S.view === "find") drawFind();
   if (S.view === "pg") drawPg();
   if (S.view === "month" && S.mview !== "list") { drawGrid(); const g = gDate(sel); $("jump").value = `${g.y}-${String(g.m + 1).padStart(2, "0")}-${String(g.d).padStart(2, "0")}`; }
   if (S.view === "month" && S.mview === "list") drawList();
@@ -110,7 +112,7 @@ function render() {
 }
 // ---- back navigation: a stack of screens, tied to the browser history so the swipe/back gesture works too ----
 const NAV = [];
-const VNAME = { home: "Home", pg: "Back", today: "Zmanim", min: "Minyanim", month: "Month", sid: "Siddur", sm: "Learn", more: "More" };
+const VNAME = { home: "Home", find: "Search", pg: "Back", today: "Zmanim", min: "Minyanim", month: "Month", sid: "Siddur", sm: "Learn", more: "More" };
 function navPush() { NAV.push({ v: S.view, pg: S.pg, sel, cy, cm, smWeek, smOpen, sidOpen, y: scrollY }); history.pushState({ nav: NAV.length }, ""); }
 function navBack() { if (NAV.length) history.back(); }
 // the back button names the screen it returns to
