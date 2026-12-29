@@ -347,3 +347,35 @@ html:not(.skin-lh) .ql{display:block;margin:10px 0 4px}html:not(.skin-lh) .ql .t
 .hftt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}.hftt .chip{min-height:32px;font-size:14px}.hftt .chip.on{background:var(--acc);color:var(--bg)}
 .hp{padding:6px 0 10px;border-bottom:.5px solid var(--line)}.hpt{direction:rtl;text-align:right;font:400 22px/1.9 "Noto Serif Hebrew","Frank Ruhl Libre",serif;margin:0}
 .hpe{font-size:15px;line-height:1.5;color:var(--mute);margin:4px 0 0}.hpc{direction:rtl;text-align:right;font:400 16px/1.65 "Noto Serif Hebrew",serif;margin:6px 0 0;padding-right:10px;border-right:3px solid var(--line)}.hpc b{color:var(--acc);font-weight:700}
+/* ===== Navy and gold (the default look, to match the icon) ===== */
+html:not(.skin-lh){--navy:#13294b;--gold:light-dark(#a8812f,#d6b263);--acc:light-dark(#13294b,#c9d6ee);--grp:light-dark(#ffffff,#0b1322);--card:light-dark(#ffffff,#141e33);--sep:light-dark(rgba(19,41,75,.13),rgba(201,214,238,.14));--tint:light-dark(rgba(19,41,75,.06),rgba(201,214,238,.1));--fill:light-dark(rgba(19,41,75,.07),rgba(201,214,238,.14));--bar:#13294b;--bg:light-dark(#fff,#0b1322);--line:var(--sep)}
+html:not(.skin-lh) body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+html:not(.skin-lh) .top{background:var(--navy);border-bottom:2px solid var(--gold);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(.skin-lh) .top h1 b{color:#fff}html:not(.skin-lh) .top h1 span{color:#d9c48f}html:not(.skin-lh) .top .ib{color:#d9c48f}html:not(.skin-lh) .top .ib:hover{background:rgba(255,255,255,.08)}
+html:not(.skin-lh) .card{border:1px solid var(--sep);box-shadow:0 1px 2px rgba(19,41,75,.04)}
+html:not(.skin-lh) .sec{color:var(--gold);font-weight:600}
+html:not(.skin-lh) .big div.k,html:not(.skin-lh) .big div:first-child{background:var(--navy);color:#fff}html:not(.skin-lh) .big div.k small,html:not(.skin-lh) .big div:first-child small{color:#d9c48f}html:not(.skin-lh) .big div:first-child em{color:#fff;opacity:.8}
+html:not(.skin-lh) .hd{color:var(--acc)}
+html:not(.skin-lh) .chip{background:var(--tint);color:var(--acc)}
+html:not(.skin-lh) #backBar .chip{background:none;padding-left:2px;color:var(--acc);font-size:16px}
+#backBar{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 8px}
+/* Home */
+.hhead{background:var(--navy,#13294b);color:#fff;border-radius:18px;padding:18px 18px 16px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 1px rgba(214,178,99,.55),inset 0 0 0 5px var(--navy,#13294b),inset 0 0 0 6px rgba(214,178,99,.35)}
+.hdate{margin:0;font:700 25px/1.2 "Frank Ruhl Libre",serif;color:#fff}.hsub{margin:2px 0 0;color:#d9c48f;font-size:15px}.hev{margin:8px 0 0;font-size:14.5px;font-weight:600;color:#fff}
+.hnext{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(214,178,99,.35)}.hnext span{font-size:13.5px;color:#d9c48f}.hnext b{font-size:26px;font-weight:700;grid-row:span 2;color:#fff;font-variant-numeric:tabular-nums}.hnext em{font-style:normal;font-size:13px;opacity:.8}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.htile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;min-height:112px;padding:14px 6px 10px;border:1px solid var(--sep,#e3e6eb);border-radius:16px;background:var(--card,#fff);cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.htile:active{background:var(--tint)}
+.htile svg{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--navy,#13294b);fill:none;stroke:#e0c27a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.htile b{font-size:14px;font-weight:600;line-height:1.2;color:var(--acc)}
+.htile span{font-size:12px;line-height:1.25;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html.skin-lh .htile svg{background:#0a2f5c;stroke:#fff}
+/* Hebrew: the whole app right to left */
+html.lang-he body{font-family:"Frank Ruhl Libre",-apple-system,Inter,serif}
+html.lang-he .htile b{font-size:16px}html.lang-he .htile span{font-size:13.5px}
+html.lang-he .hd,html.lang-he .hdate{text-align:right}
+html.lang-he:not(.skin-lh) .tb{padding:10px 0 10px 26px}html.lang-he:not(.skin-lh) .tb::after{right:auto;left:6px;transform:translateY(-50%) rotate(-135deg)}
+html:not(.skin-lh) .big div:first-child b,html:not(.skin-lh) .big div.k b{color:#fff}
+html.lang-he .zl dd{text-align:left}html.lang-he .zl dt{padding-left:10px}
+html.lang-he .cred{text-align:right}

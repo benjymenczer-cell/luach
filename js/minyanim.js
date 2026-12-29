@@ -115,7 +115,7 @@ function joinT(items) {
 const DAV_SRC = IY_RELAY + "?g=mincha-times2.pdf", DAV_KEY = "luach-davening";
 let DAV = null, DAVLOAD = null;
 function davCached() { if (!DAV) DAV = ldGet(DAV_KEY, null); return DAV; }
-const davKind = (t, rd) => t === "shacharis" ? "Shacharis" : t === "maariv" ? (dow(rd) === 6 ? "Maariv · Motzei Shabbos" : "Maariv") : dow(rd) === 5 ? "Mincha and Kabbolas Shabbos" : "Mincha";
+const davKind = (t, rd) => t === "shacharis" ? T("Shacharis", "שחרית") : t === "maariv" ? (dow(rd) === 6 ? T("Maariv · Motzei Shabbos", "מעריב · מוצאי שבת") : T("Maariv", "מעריב")) : dow(rd) === 5 ? T("Mincha and Kabbolas Shabbos", "מנחה וקבלת שבת") : T("Mincha", "מנחה");
 async function davItems(doc) {
   const P = [];
   for (let i = 1; i <= doc.numPages; i++) {
@@ -173,32 +173,32 @@ function davHTML(rd) {
   const c = davCached(), live = rd === todayRd, mins = live ? davNow() : -1, fav = davFavs();
   if (!live && davMode === "all") davMode = "next"; // on other days "Next" already shows the whole day
   const upd = c && c.updated ? new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
-  const head = `<div class="sec dvh">Golders Green<span>${upd ? "list of " + upd : ""}</span></div>`;
-  if (!c) return head + `<p class="gd">${navigator.onLine ? "Loading the minyan list…" : "Open once with a connection to get the minyan list."}</p>`;
+  const head = `<div class="sec dvh">${T("Golders Green", "גולדרס גרין")}<span>${upd ? T("list of ", "רשימה מ־") + upd : ""}</span></div>`;
+  if (!c) return head + `<p class="gd">${navigator.onLine ? T("Loading the minyan list…", "טוען את רשימת המניינים…") : T("Open once with a connection to get the minyan list.", "יש לפתוח פעם אחת עם חיבור כדי לקבל את רשימת המניינים.")}</p>`;
   const list = davDay(rd), guess = !c.days[rd] && davGuess(rd);
   const warn = guess ? `<p class="dvwarn">The new minyan list isn't out yet. These are last week's times (${WD[dow(guess.from)]} ${gDate(guess.from).d} ${GM[gDate(guess.from).m]}): check them, as times near shkia move each week.</p>` : "";
-  const seg = `<div class="dvseg" role="tablist">${[["next", live ? "Next" : "All"], ["mincha", dow(rd) === 5 ? "Mincha · Kabbolas Shabbos" : "Mincha"], ["maariv", "Maariv"], ...(live ? [["all", "All"]] : [])].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
+  const seg = `<div class="dvseg" role="tablist">${[["next", live ? T("Next", "הבא") : T("All", "הכל")], ["mincha", dow(rd) === 5 ? T("Mincha · Kabbolas Shabbos", "מנחה · קבלת שבת") : T("Mincha", "מנחה")], ["maariv", T("Maariv", "מעריב")], ...(live ? [["all", T("All", "הכל")]] : [])].map(([k, t]) => `<button role="tab" aria-selected="${davMode === k}" data-dvm="${k}">${t}</button>`).join("")}${fav.length ? `<button class="dvmine${S.davMine ? " on" : ""}" data-dvmine="1" aria-pressed="${!!S.davMine}">★ My shuls</button>` : ""}</div>`;
   if (!list || !list.length) {
     const why = S.davMine && fav.length && c.days[rd]?.length ? "None of your shuls are on the list for this day." : dow(rd) === 6 ? "Shabbos times are in the full list." : "The current minyan list doesn't cover this day yet.";
-    return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davWeek">All days ›</button></div>`;
+    return head + seg + `<p class="gd">${why}</p><div class="dvf"><span></span><button class="lk" id="davWeek">${T("All days", "כל הימים")} ›</button></div>`;
   }
   let rows, hero = "";
   if (davMode === "next" && live) {
     const up = list.filter(x => x.m >= mins - 1);
-    if (up.length) { const n = up[0], d = n.m - mins; hero = `<div class="dvhero"><small>Next ${davKind(n.type, rd)}</small><b>${davTm(n.m)}</b><span>${d <= 0 ? "now" : d < 60 ? "in " + d + " min" : "in " + Math.floor(d / 60) + " h " + (d % 60) + " min"}</span><em class="he">${esc(n.names.join(" · "))}</em></div>`; }
+    if (up.length) { const n = up[0], d = n.m - mins; hero = `<div class="dvhero"><small>${T("Next ", "הבא · ")}${davKind(n.type, rd)}</small><b>${davTm(n.m)}</b><span>${zIn(Date.now() + d * 6e4)}</span><em class="he">${esc(n.names.join(" · "))}</em></div>`; }
     else { const t = davDay(rd + 1); hero = t && t.length ? `<div class="dvhero"><small>No more minyanim today · tomorrow first</small><b>${davTm(t[0].m)}</b><span></span><em class="he">${esc(t[0].names.join(" · "))}</em></div>` : `<p class="gd">No more minyanim today on the list.</p>`; }
     rows = davAllNext ? list : up.slice(1, 9);
   } else rows = davMode === "next" || davMode === "all" ? list : list.filter(x => x.type === davMode);
   let lastT = ""; const body = rows.map(x => { const lab = x.type !== lastT && (davMode === "next" || davMode === "all") ? `<div class="dvt">${davKind(x.type, rd)}</div>` : ""; lastT = x.type; return lab + davRow(x, rd, mins, live); }).join("");
-  return head + warn + seg + hero + `<div class="dvl">${body || (hero ? "" : `<p class="gd">None for this day.</p>`)}</div>
-    <div class="dvf">${davMode === "next" && live ? `<button class="lk" id="davMore">${davAllNext ? "Next only" : "Whole day (" + list.length + ")"}</button>` : "<span></span>"}<button class="lk" id="davWeek">All days ›</button></div>
+  return head + warn + seg + hero + `<div class="dvl">${body || (hero ? "" : `<p class="gd">${T("None for this day.", "אין ליום זה.")}</p>`)}</div>
+    <div class="dvf">${davMode === "next" && live ? `<button class="lk" id="davMore">${davAllNext ? T("Next only", "הבאים בלבד") : T("Whole day (", "כל היום (") + list.length + ")"}</button>` : "<span></span>"}<button class="lk" id="davWeek">All days ›</button></div>
     ${fav.length ? "" : `<p class="dvtip">Tip: tap a shul to make it one of yours; then "My shuls" shows just those.</p>`}`;
 }
 async function fillDav(rd) {
   const box = $("davTimes"); if (!box) return;
   box.innerHTML = davHTML(rd);
   try { const before = davCached()?.at; await davLoad(); if ($("davTimes") && davCached()?.at !== before) $("davTimes").innerHTML = davHTML(rd); }
-  catch (e) { if (!davCached() && $("davTimes")) $("davTimes").innerHTML = `<div class="sec dvh">Minyanim · Golders Green</div><p class="gd">Couldn't get the minyan list just now.</p>`; }
+  catch (e) { if (!davCached() && $("davTimes")) $("davTimes").innerHTML = `<div class="sec dvh">${T("Minyanim · Golders Green", "מניינים · גולדרס גרין")}</div><p class="gd">${T("Couldn't get the minyan list just now.", "לא ניתן לקבל את רשימת המניינים כעת.")}</p>`; }
 }
 // keep today's countdown current: redraw just after each minute turns, and straight away when the app comes back to the front
 const davTick = () => { const b = $("davTimes"); if (b && S.view === "min" && sel === todayRd && !document.hidden) b.innerHTML = davHTML(sel); };

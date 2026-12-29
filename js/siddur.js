@@ -2,6 +2,8 @@
 const SID = { a: null, s: null }, sidFiles = {};
 let sidOpen = null;          // {nus, path:[enTitles], svc, label}
 const nusach = () => S.nusach === "s" ? "s" : "a";
+// a list item's name in the app's language
+const nm = (en, he) => S.lang === "he" && he ? `<b class="he">${he}</b>` : `<b>${esc(en)}</b>`;
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const sidIndex = n => SID[n] || (SID[n] = getJSON("sid/" + n + "/index.json"));
 const sidFile = (n, f) => sidFiles[n + f] || (sidFiles[n + f] = getJSON("sid/" + n + "/" + f + ".json"));
@@ -66,7 +68,10 @@ function ctxNotes(c) {
   if (c.motzei) n.push("Atah chonantanu");
   if (c.om) n.push("Omer tonight: day " + c.om);
   if (c.elul) n.push("LeDavid Hashem ori");
-  return n;
+  if (S.lang !== "he") return n;
+  const H = { "Mashiv haruach": "משיב הרוח", "Morid hatal": "מוריד הטל", "Vesein tal umatar": "ותן טל ומטר", "Vesein brachah": "ותן ברכה", "Aseres Yemei Teshuvah additions": "תוספות עשרת ימי תשובה", "Yaaleh veyavo": "יעלה ויבוא",
+    "Al hanissim": "על הניסים", "Aneinu": "עננו", "Aneinu (Mincha)": "עננו (במנחה)", "Avinu Malkeinu": "אבינו מלכנו", "No Tachanun": "אין אומרים תחנון", "Tachanun": "תחנון", "Atah chonantanu": "אתה חוננתנו", "LeDavid Hashem ori": "לדוד ה׳ אורי" };
+  return n.map(x => H[x] || x.replace(/^Omer tonight: day (\d+)/, (m, d) => "ספירת העומר הלילה: " + gem(+d)));
 }
 
 // ---- conditions on labels within the text ----
@@ -253,24 +258,24 @@ async function drawSiddur() {
   host.hidden = false; rd.hidden = true;
   const nus = nusach(), c = sidCtx("shacharis"), h = c.h, dom = h.d, tw = TWEEK[dow(todayRd)];
   const td = TDAY[dom - 1], td2 = dom === 29 && mlen(h.m, h.y) === 29 ? TDAY[29] : null;
-  const tRange = r => r[0] === 119 ? (dom === 25 ? "119:1–96" : "119:97–176") : r[0] + "–" + r[1];
+  const tRange = r => S.lang === "he" ? (r[0] === 119 ? "קי״ט" : gem(r[0]) + "–" + gem(r[1])) : r[0] === 119 ? (dom === 25 ? "119:1–96" : "119:97–176") : r[0] + "–" + r[1];
   const list = todayList();
   host.innerHTML = `
-    <div class="seg2" role="group" aria-label="Nusach"><button data-n="a" class="${nus === "a" ? "on" : ""}">Ashkenaz</button><button data-n="s" class="${nus === "s" ? "on" : ""}">Sefard</button></div>
-    <div class="card"><div class="sec" style="margin-top:0">Today · ${esc(engHeb(h))}${c.ev.ev.length ? " · " + esc(c.ev.ev[0]) : ""}</div>
+    <div class="seg2" role="group" aria-label="Nusach"><button data-n="a" class="${nus === "a" ? "on" : ""}">${T("Ashkenaz", "אשכנז")}</button><button data-n="s" class="${nus === "s" ? "on" : ""}">${T("Sefard", "ספרד")}</button></div>
+    <div class="card"><div class="sec" style="margin-top:0">${T("Today", "היום")} · ${esc(S.lang === "he" ? hebStr(heb(todayRd)) : engHeb(heb(todayRd)))}${c.ev.ev.length ? " · " + esc(evName(c.ev.ev[0])) : ""}</div>
       <div class="evs">${ctxNotes(c).map(x => `<span>${esc(x)}</span>`).join("")}</div>
-      <div class="tl">${list.map((x, i) => `<button class="tb" data-i="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span></button>`).join("")}</div></div>
-    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Tehillim</div>
-      <div class="tl"><button class="tb" data-t="m"><b>Today's Tehillim · day ${dom}</b><span>${tRange(td)}${td2 ? ", " + tRange(td2) : ""}</span></button>
-      <button class="tb" data-t="w"><b>Weekly · ${WD[dow(todayRd)]}</b><span>${tw[0]}–${tw[1]}</span></button>
-      <button class="tb" data-t="all"><b>All 150 kapitlach</b><span>Choose a kapitel</span></button></div></div>
-    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Seasonal</div>
-      <div class="tl">${SEASONAL(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-x="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span>${x.now ? '<span class="nowt">In season</span>' : ""}</button>`).join("")}</div></div>
-    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Every day</div>
-      <div class="tl">${EVERY(nus).map((x, i) => `<button class="tb" data-e="${i}"><b>${esc(x[0])}</b><span class="he">${x[2]}</span></button>`).join("")}</div></div>
-    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">More tefillos and brachos</div>
-      <div class="tl">${EXTRA(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-m="${i}"><b>${esc(x.label)}</b><span class="he">${x.he}</span>${x.now ? '<span class="nowt">Today</span>' : ""}</button>`).join("")}</div></div>
-    <details class="card toc" style="margin-top:14px"><summary>Full contents of the siddur</summary><div id="toc">Loading…</div></details>
+      <div class="tl">${list.map((x, i) => `<button class="tb" data-i="${i}">${nm(x.label, x.he)}</button>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">${T("Tehillim", "תהלים")}</div>
+      <div class="tl"><button class="tb" data-t="m"><b>${T("Today's Tehillim · day " + dom, "תהלים יומי · יום " + gem(dom))}</b><span>${tRange(td)}${td2 ? ", " + tRange(td2) : ""}</span></button>
+      <button class="tb" data-t="w"><b>${T("Weekly · " + WD[dow(todayRd)], "שבועי · " + WD_HE[dow(todayRd)])}</b><span>${S.lang === "he" ? gem(tw[0]) + "–" + gem(tw[1]) : tw[0] + "–" + tw[1]}</span></button>
+      <button class="tb" data-t="all"><b>${T("All 150 kapitlach", "כל ספר תהלים")}</b><span>${T("Choose a kapitel", "בחר פרק")}</span></button></div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">${T("Seasonal", "לפי הזמן")}</div>
+      <div class="tl">${SEASONAL(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-x="${i}">${nm(x.label, x.he)}${x.now ? '<span class="nowt">${T("In season", "בזמנו")}</span>' : ""}</button>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">${T("Every day", "בכל יום")}</div>
+      <div class="tl">${EVERY(nus).map((x, i) => `<button class="tb" data-e="${i}">${nm(x[0], x[2])}</button>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">${T("More tefillos and brachos", "עוד תפילות וברכות")}</div>
+      <div class="tl">${EXTRA(nus, c).map((x, i) => `<button class="tb${x.now ? " now" : ""}" data-m="${i}">${nm(x.label, x.he)}${x.now ? '<span class="nowt">${T("Today", "היום")}</span>' : ""}</button>`).join("")}</div></div>
+    <details class="card toc" style="margin-top:14px"><summary>${T("Full contents of the siddur", "תוכן הסידור המלא")}</summary><div id="toc">Loading…</div></details>
     <p class="cred">Siddur text: Torat Emet and the Metsudah siddur (1981), via Sefaria. Tehillim: tanach.us (public domain). The day's changes are worked out by the app; check with your Rav on any doubt.</p>`;
   host.querySelector(".toc").addEventListener("toggle", async e => {
     if (!e.target.open) return;
@@ -283,7 +288,7 @@ function svcFor(path) { const p = path.join(" ").toLowerCase(); return /maariv|k
 async function drawSidRead() {
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
   const pages = S.sidPages === true; // scroll by default; pages if chosen
-  host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ ${esc(NAV.length ? backLabel() : "Siddur")}</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ תוכן</button><button class="chip" id="sidMode">${pages ? "Scroll" : "Pages"}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
+  host.innerHTML = `<div class="rtools sr"><button class="chip" id="sidBack">‹ ${esc(NAV.length ? backLabel() : (S.lang === "he" ? "סידור" : "Siddur"))}</button><div class="tg2"><button class="chip" id="sidToc" aria-label="Contents">☰ ${T("Contents", "תוכן")}</button><button class="chip" id="sidMode">${pages ? T("Scroll", "גלילה") : T("Pages", "דפים")}</button><button class="chip" id="fsM" aria-label="Smaller text">A−</button><button class="chip" id="fsP" aria-label="Larger text">A+</button></div></div>
     <div class="sidRun" id="sidRun"></div><div id="sidTocWrap" class="sidTocBox" hidden><label class="sidNoteT"><input type="checkbox" id="sidNotes" ${S.notes ? "checked" : ""}> Show instructions</label><div id="sidTocBox"></div></div>
     <div id="sidFrame" class="sidFrame${pages ? " pg" : ""}"><div id="sidBody" class="sidb" style="font-size:${S.fs || 22}px">Loading…</div></div>
     <div class="sidFoot" id="sidFoot"${pages ? "" : " hidden"}><button class="ib" id="pgNext" aria-label="Next page">‹</button><span id="pgNum"></span><button class="ib" id="pgPrev" aria-label="Previous page">›</button></div>`;
@@ -317,13 +322,13 @@ async function sidFill() {
       const I = await hftLoad(), x = I[o.hft.iso], id = o.hft.nus === "s" && x.s ? x.s : x.a, d = await getJSON(`x/hft/${id}.json`);
       const T = (k, l) => `<button class="chip${(k === "Tr" ? S.hftTr !== false : S["hft" + k]) ? " on" : ""}" data-hftt="${k}">${l}</button>`;
       const [yy, mm, dd] = o.hft.iso.split("-").map(Number), hrd = rdOf(yy, mm - 1, dd), nm = dow(hrd) === 6 && !isYT(hrd) && !x.r ? parsha(hrd) : x.n;
-      $("sidBody").innerHTML = `<p class="hd he">הפטרה</p><p class="ccsw" style="text-align:center">${esc(nm)}${x.r ? " · " + esc(x.r) : ""}</p>
-        <p class="hftt">${T("Ra", "רש״י")}${T("Md", "מצודת דוד")}${T("En", "English")}${T("Tr", "טעמים")}${x.s ? `<button class="chip" data-hftn="${o.hft.nus === "s" ? "a" : "s"}">${o.hft.nus === "s" ? "Ashkenaz" : "Sefard"} ›</button>` : ""}</p>`
+      $("sidBody").innerHTML = `<p class="hd he">הפטרה</p><p class="ccsw" style="text-align:center">${esc(evName(nm))}${x.r && S.lang !== "he" ? " · " + esc(x.r) : ""}</p>
+        <p class="hftt">${T("Ra", "רש״י")}${T("Md", "מצודת דוד")}${T("En", S.lang === "he" ? "אנגלית" : "English")}${T("Tr", "טעמים")}${x.s ? `<button class="chip" data-hftn="${o.hft.nus === "s" ? "a" : "s"}">${o.hft.nus === "s" ? (S.lang === "he" ? "אשכנז" : "Ashkenaz") : (S.lang === "he" ? "ספרד" : "Sefard")} ›</button>` : ""}</p>`
         + d.segs.map(sg => `<h3 class="sh">${esc(sg.ref)}</h3>` + sg.p.map(q => `<div class="hp"><p class="hpt"><span class="vn">${gem(q.v).replace(/[׳״]/g, "")}</span>${esc(S.hftTr === false ? kri(q.t).replace(/[\u0591-\u05AF\u05BD\u05C0]/g, "") : kri(q.t))}</p>`
           + (S.hftEn && q.en ? `<p class="hpe">${esc(q.en)}</p>` : "")
           + (S.hftRa && q.ra.length ? `<p class="hpc"><b>רש״י</b> ${q.ra.map(esc).join(" ")}</p>` : "")
           + (S.hftMd && q.md.length ? `<p class="hpc"><b>מצודת דוד</b> ${q.md.map(esc).join(" ")}</p>` : "") + `</div>`).join("")).join("")
-        + `<p class="cred">Text: Tanach with Ta'amei Hamikra; Rashi; Metzudas David; English: JPS 1917 (public domain); via Sefaria. Haftarah tables: Hebcal (${o.hft.nus === "s" ? "Sefard" : "Ashkenaz"} custom, outside Eretz Yisroel).</p>`;
+        + `<p class="cred"${S.lang === "he" ? " hidden" : ""}>Text: Tanach with Ta'amei Hamikra; Rashi; Metzudas David; English: JPS 1917 (public domain); via Sefaria. Haftarah tables: Hebcal (${o.hft.nus === "s" ? "Sefard" : "Ashkenaz"} custom, outside Eretz Yisroel).</p>`;
       return;
     }
     if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it

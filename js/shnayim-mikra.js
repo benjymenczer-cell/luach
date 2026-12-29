@@ -35,22 +35,25 @@ async function drawSM() {
   try { data = await Promise.all(parts.map(smLoad)); } catch (e) { $("smList").innerHTML = '<div class="card">Could not load the text. Open the app once with a connection; after that it works offline.</div>'; return; }
   const [done, tot] = smCount(rd);
   const pn = parsha(smShabbos(smWeek - 1)), nn = parsha(smShabbos(smWeek + 1));
-  const nav = `<div class="smnav"><button class="chip" data-smw="-1" aria-label="Previous week's parsha">‹ ${esc(pn)}</button>${smWeek ? `<button class="chip now" data-smw="0">This week</button>` : `<span class="gd">This week</span>`}<button class="chip" data-smw="1" aria-label="Next week's parsha">${esc(nn)} ›</button></div>`;
-  $("smList").innerHTML = (smWeek === 0 ? learnHTML() : "") + '<div class="sec" style="margin:18px 0 8px">Shnayim Mikra</div>' + nav + `<div class="card">
-    <div class="smh"><div><b style="font-size:20px">${esc(name)}</b><p class="gd">For Shabbos ${g.d} ${GM[g.m]}</p></div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p></div>
+  const nav = `<div class="smnav"><button class="chip" data-smw="-1" aria-label="Previous week's parsha">‹ ${esc(evName(pn))}</button>${smWeek ? `<button class="chip now" data-smw="0">${T("This week", "השבוע")}</button>` : `<span class="gd">${T("This week", "השבוע")}</span>`}<button class="chip" data-smw="1" aria-label="Next week's parsha">${esc(evName(nn))} ›</button></div>`;
+  $("smList").innerHTML = nav + `<div class="card">
+    <div class="smh">${S.lang === "he" ? `<div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p><p class="gd">${"שבת " + hebStr(heb(rd)).replace(/ תש.*$/, "")}</p></div>` : `<div><b style="font-size:20px">${esc(name)}</b><p class="gd">For Shabbos ${g.d} ${GM[g.m]}</p></div><p class="hd he">${data.map(x => esc(x.he)).join("–")}</p>`}</div>
     <div class="prog"><i style="width:${Math.round(done / tot * 100)}%"></i></div>
-    <p class="gd">${done === tot ? "Shnayim mikra ve'echad targum complete" : done + " of " + tot + " aliyos done"}</p>
-    ${data.map((x, k) => `${parts.length > 1 ? `<div class="sec">${esc(name.split("–")[k])}</div>` : ""}<div>${x.aliyot.map((al, a) => {
+    <p class="gd">${done === tot ? T("Shnayim mikra ve'echad targum complete", "שנים מקרא ואחד תרגום – נשלם") : T(done + " of " + tot + " aliyos done", `${done} מתוך ${tot} עליות`)}</p>
+    ${data.map((x, k) => `${parts.length > 1 ? `<div class="sec">${esc(S.lang === "he" ? data[k].he : name.split("–")[k])}</div>` : ""}<div>${x.aliyot.map((al, a) => {
       const on = !!d[parts[k] + ":" + a];
       return `<div class="al"><button class="tick ${on ? "on" : ""}" data-p="${parts[k]}" data-a="${a}" aria-label="${ALY[a]} ${on ? "done" : "not done"}" aria-pressed="${on}">✓</button>
-        <div><b>${ALY[a]} <span class="he" style="color:var(--mute);font-weight:500">${ALYH[a]}</span></b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small></div>
-        <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">Read</button></div>`; }).join("")}</div>`).join("")}
-    <div class="tl" style="margin-top:10px"><button class="tb" data-hft="${smShabbos(smWeek)}"><b>Haftarah</b><span class="hftLbl" data-rd="${smShabbos(smWeek)}">with Rashi and Metzudas David</span></button></div>
-    ${done ? '<button class="chip" id="smReset" style="margin-top:14px">Clear ticks</button>' : ""}
-  </div>${smWeek === 0 ? '<div style="margin-top:14px">' + sheetsHTML() + "</div>" : ""}<p class="cred">Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
+        <div>${S.lang === "he" ? `<b class="he">${ALYH[a]}</b><small>${gemNums(al.ref.replace(x.book + " ", "")).replace(/-/g, "–")} · ${al.v.length} פסוקים</small>` : `<b>${ALY[a]}</b><small>${esc(al.ref.replace(x.book + " ", ""))} · ${al.v.length} pesukim</small>`}</div>
+        <button class="rd" data-p="${parts[k]}" data-a="${a}" data-k="${k}">${T("Read", "קרא")}</button></div>`; }).join("")}</div>`).join("")}
+    <div class="tl" style="margin-top:10px"><button class="tb" data-hft="${smShabbos(smWeek)}"><b>${T("Haftarah", "הפטרה")}</b><span class="hftLbl" data-rd="${smShabbos(smWeek)}">${T("with Rashi and Metzudas David", "עם רש״י ומצודת דוד")}</span></button></div>
+    ${done ? '<button class="chip" id="smReset" style="margin-top:14px">${T("Clear ticks", "נקה סימונים")}</button>' : ""}
+  </div><p class="cred"${S.lang === "he" ? " hidden" : ""}>Text: Tanach with Ta'amei Hamikra (tanach.us, public domain); Targum Onkelos (Torat Emet, CC BY-NC); Rashi (Rosenbaum &amp; Silbermann, London 1929–34, public domain), via Sefaria.</p>`;
   fillLearn(); hftLabels();
 }
-async function hftLabels() { try { const I = await hftLoad(); document.querySelectorAll(".hftLbl").forEach(e => { let r = +e.dataset.rd, x = null; for (; r < +e.dataset.rd + 7 && !(x = hftOn(r, I)); r++); if (x) e.textContent = (r !== +e.dataset.rd || dow(r) !== 6 ? x.n + " · " : "") + x.h + (x.r ? " · " + x.r : ""); }); } catch (e) {} }
+async function hftLabels() { try { const I = await hftLoad(); document.querySelectorAll(".hftLbl").forEach(e => { let r = +e.dataset.rd, x = null; for (; r < +e.dataset.rd + 7 && !(x = hftOn(r, I)); r++); if (x) e.textContent = S.lang === "he" ? (r !== +e.dataset.rd || dow(r) !== 6 ? evName(x.n) + " · " : "") + hftRefHe(x.h) : (r !== +e.dataset.rd || dow(r) !== 6 ? x.n + " · " : "") + x.h + (x.r ? " · " + x.r : ""); }); } catch (e) {} }
+// a haftarah reference in Hebrew: "Isaiah 27:6-28:13" -> "ישעיה כ״ז:ו–כ״ח:י״ג"
+const NAVI_HE = { "I Samuel": "שמואל א", "II Samuel": "שמואל ב", "I Kings": "מלכים א", "II Kings": "מלכים ב", Joshua: "יהושע", Judges: "שופטים", Isaiah: "ישעיה", Jeremiah: "ירמיה", Ezekiel: "יחזקאל", Hosea: "הושע", Joel: "יואל", Amos: "עמוס", Obadiah: "עובדיה", Jonah: "יונה", Micah: "מיכה", Nahum: "נחום", Habakkuk: "חבקוק", Zephaniah: "צפניה", Haggai: "חגי", Zechariah: "זכריה", Malachi: "מלאכי" };
+const hftRefHe = h => { let t = h; for (const k of Object.keys(NAVI_HE).sort((a, b) => b.length - a.length)) t = t.split(k).join(NAVI_HE[k]); return t.replace(/\d+/g, n => gem(+n)).replace(/-/g, "–"); };
 // open the Haftarah of a Shabbos or Yom Tov (rd) in the reader
 async function hftOpen(rd) {
   const I = await hftLoad(); let r = rd; while (!I[isoOf(r)] && r < rd + 7) r++;

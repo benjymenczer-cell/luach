@@ -83,6 +83,8 @@ const todayRd = rdOf(now.getFullYear(), now.getMonth(), now.getDate());
 let cy = now.getFullYear(), cm = now.getMonth(), sel = todayRd;
 
 const KED = S => S.luach !== "calc";
+const LOC_HE = { "Golders Green": "גולדרס גרין", "Hendon": "הנדון", "Edgware": "אדג׳וור", "Stamford Hill": "סטמפורד היל", "Manchester (Salford)": "מנצ׳סטר", "Gateshead": "גייטסהד", "Antwerp": "אנטוורפן", "Brooklyn": "ברוקלין", "London (Kedassia)": "לונדון (כדסיה)" };
+const locName = () => { const n = L()[0]; return S.lang === "he" && LOC_HE[n] ? LOC_HE[n] : n; };
 const L = () => KED(S) ? ["London (Kedassia)", 51.60, -0.075, "Europe/London"] : (S.loc === "gps" && S.gps ? [gpsLabel(), S.gps.lat, S.gps.lon, S.gps.tz] : (LOCS[S.loc] || LOCS[0]));
 const zc = {};
 // GPS: the place's name (a town from the list within 15 km, else looked up), or the coordinates until a name is known
@@ -114,21 +116,22 @@ const holy = rd => dow(rd) === 6 || (heb(rd).m === 7 && heb(rd).d === 10) || isY
 function shabTimes(rd) {
   const out = [], z = Z(rd), todayH = holy(rd), tomH = holy(rd + 1);
   if (tomH) {
-    if (todayH && dow(rd) !== 5) out.push(["Candle lighting", "after " + tm(ends(rd), "c")]);
+    if (todayH && dow(rd) !== 5) out.push(["Candle lighting", T("after ", "אחרי ") + tm(ends(rd), "c")]);
     else out.push([KED(S) ? "Kabbolas Shabbos" : "Candle lighting", tm(z.shkia - (KED(S) ? 15 : +S.cand) * 6e4, "f")]);
   }
   if (todayH && !tomH) { out.push([dow(rd) === 6 ? "Motzei Shabbos" : "Yom Tov ends", tm(ends(rd), "c")]); if (KED(S)) out.push(["Motzei Shabbos R\"T", tm(z.motzeiRT, "r")]); }
   const ev = events(rd);
   if (ev.kind === "fast") {
-    if (ev.ev.some(e => e.startsWith("Tishah"))) out.push(["Fast began", "shkia the evening before"]);
+    if (ev.ev.some(e => e.startsWith("Tishah"))) out.push(["Fast began", T("shkia the evening before", "שקיעה בערב הקודם")]);
     else out.push(["Fast begins", tm(z.alos, "c")]);
     out.push(["Fast ends", tm(KED(S) ? z.fast7 : z.tzeis, "c")]);
   }
   return out;
 }
 
-// zmanim names in Hebrew (toggle: S.zmHe)
-const ZHE = { "Alos hashachar – early (16.1°)": "עלות השחר – מוקדם (16.1°)", "Alos hashachar (72 min)": "עלות השחר (72 דק׳)", "Alos hashachar (16.1°)": "עלות השחר (16.1°)",
+// zmanim names in Hebrew when the app is set to Hebrew
+const isHe = () => S.lang === "he";
+const ZHE = { "Alos hashachar": "עלות השחר", "Alos hashachar – early (16.1°)": "עלות השחר – מוקדם (16.1°)", "Alos hashachar (72 min)": "עלות השחר (72 דק׳)", "Alos hashachar (16.1°)": "עלות השחר (16.1°)",
   "Misheyakir – early": "משיכיר – מוקדם", "Misheyakir": "משיכיר", "Misheyakir (11.5°)": "משיכיר (11.5°)", "Netz hachamah": "הנץ החמה", "Netz (sunrise)": "הנץ החמה", "Netz": "הנץ",
   "Sof zman Shema – MGA early": "סוף זמן ק״ש – מג״א מוקדם", "Sof zman Shema – MGA": "סוף זמן ק״ש – מג״א", "Sof zman Shema – from netz": "סוף זמן ק״ש – מהנץ", "Sof zman Shema – Gra": "סוף זמן ק״ש – גר״א",
   "Sof zman Shema (MGA)": "סוף זמן ק״ש (מג״א)", "Sof zman Shema (Gra)": "סוף זמן ק״ש (גר״א)",
@@ -137,16 +140,20 @@ const ZHE = { "Alos hashachar – early (16.1°)": "עלות השחר – מוק
   "Laila": "לילה", "Laila – Rabbeinu Tam": "לילה – ר״ת", "Tzeis hakochavim (8.5°)": "צאת הכוכבים (8.5°)", "Tzeis – Rabbeinu Tam (72 min)": "צאת הכוכבים – ר״ת (72 דק׳)", "Tzeis": "צאת הכוכבים",
   "Candle lighting": "הדלקת נרות", "Kabbolas Shabbos": "קבלת שבת", "Motzei Shabbos": "מוצאי שבת", "Yom Tov ends": "מוצאי יום טוב", "Motzei Shabbos R\"T": "מוצאי שבת ר״ת",
   "Fast began": "תחילת הצום", "Fast begins": "תחילת הצום", "Fast ends": "סוף הצום" };
-const zn = n => S.zmHe && ZHE[n] ? ZHE[n].replace(/\(([^)]*)\)/g, "\u2067($1)\u2069") + "\u200F" : n; // isolate the bracket so it doesn't flip
-const znc = n => S.zmHe && ZHE[n] ? " he" : "";
+const zn = n => isHe() && ZHE[n] ? ZHE[n].replace(/\(([^)]*)\)/g, "\u2067($1)\u2069") + "\u200F" : n; // isolate the bracket so it doesn't flip
+const znc = n => isHe() && ZHE[n] ? " he" : "";
 let ZNEXT = null;
-const zIn = ms => { const m = Math.ceil((ms - Date.now()) / 6e4); return m <= 0 ? "now" : m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`; };
+const zIn = ms => { const m = Math.ceil((ms - Date.now()) / 6e4), he = S.lang === "he"; return m <= 0 ? (he ? "עכשיו" : "now") : m < 60 ? (he ? `בעוד ${m} דק׳` : `in ${m} min`) : (he ? `בעוד ${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")} שע׳` : `in ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`); };
+// the date at the top of a day, in the app's language only
+function dayTop(rd, ev) {
+  const [a, b] = dateLines(rd);
+  return `<p class="hd${isHe() ? " he" : ""}">${esc(a)}</p><p class="gd${isHe() ? " he" : ""}">${esc(b)}</p>
+    ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}${isHe() ? " he" : ""}">${esc(evName(e))}</span>`).join("")}</div>` : ""}`;
+}
 function dayHead(rd, ev, h, g, big, z) {
-  return `<p class="hd he">${hebStr(h)}</p>
-    <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
-    ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (S.zmHe ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
-    <button class="tb fullday" data-goday="${rd}"><b>Full day and zmanim ›</b><span>${zn("Netz")} ${tm(z.netz, "c")} · ${zn("Shkia")} ${tm(z.shkia, "f")} · ${KED(S) ? zn("Laila") + " " + tm(z.lila8, "c") : zn("Tzeis") + " " + tm(z.tzeis, "c")}</span></button>`;
+  return `${dayTop(rd, ev)}
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (isHe() ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
+    <button class="tb fullday" data-goday="${rd}"><b>${isHe() ? "כל זמני היום ›" : "Full day and zmanim ›"}</b><span>${zn("Netz")} ${tm(z.netz, "c")} · ${zn("Shkia")} ${tm(z.shkia, "f")} · ${KED(S) ? zn("Laila") + " " + tm(z.lila8, "c") : zn("Tzeis") + " " + tm(z.tzeis, "c")}</span></button>`;
 }
 function dayHTML(rd, compact) {
   const ev = events(rd), h = ev.h, z = Z(rd), g = gDate(rd), st = shabTimes(rd), live = rd === todayRd, nowMs = Date.now();
@@ -171,14 +178,12 @@ function dayHTML(rd, compact) {
   const big = [nx ? [nx.name, nx.t, "k nx", zIn(nx.ms)] : ["Shkia", tm(z.shkia, "f"), "k"], ...st.slice(0, 2)];
   const cls = r => (r.k ? "k" : "") + (live && r.ms != null && r.ms < nowMs && !r.k ? " past" : "");
   if (compact) return dayHead(rd, ev, h, g, big, z);
-  return `<p class="hd he">${hebStr(h)}</p>
-    <p class="gd">${WD[dow(rd)]} ${g.d} ${GM[g.m]} ${g.y} · ${esc(engHeb(h))}</p>
-    ${ev.ev.length ? `<div class="evs">${ev.ev.map((e, i) => `<span class="${i === 0 && (ev.kind === "yt" || dow(rd) === 6) ? "k" : ""}">${esc(e)}</span>`).join("")}</div>` : ""}
-    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (S.zmHe ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
+  return `${dayTop(rd, ev)}
+    <div class="big">${big.map(b => `<div class="${b[2] || ""}"><small class="${znc(b[0])}">${b[3] ? (isHe() ? "הבא · " : "Next · ") : ""}${esc(zn(b[0]))}</small><b>${esc(b[1])}</b>${b[3] ? `<em id="zIn">${b[3]}</em>` : ""}</div>`).join("")}</div>
     <!--SLOT--><div id="zmPane">
-    <div class="sec zsec"><span>${S.zmHe ? "זמני היום" : "Zmanim"} · ${esc(L()[0])}</span><button class="chip" id="zmLang" aria-label="Zmanim names in ${S.zmHe ? "English" : "Hebrew"}">${S.zmHe ? "English" : "עברית"}</button></div>
-    <dl class="zl${S.zmHe ? " zhe" : ""}">${rows.map(r => `<dt class="${cls(r)}${znc(r.name)}">${zn(r.name)}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt class="${znc(r[0])}">${esc(zn(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    <div class="sec zsec"><span>${isHe() ? "זמני היום" : "Zmanim"} · ${esc(locName())}</span></div>
+    <dl class="zl${isHe() ? " zhe" : ""}">${rows.map(r => `<dt class="${cls(r)}${znc(r.name)}">${zn(r.name)}</dt><dd class="${cls(r)}">${r.t}</dd>`).join("")}${st.slice(2).map(r => `<dt class="${znc(r[0])}">${esc(zn(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
     ${z.alos == null ? '<div class="note">In midsummer the sun does not reach 16.1° below the horizon here, so there is no alos by degrees; many follow 72 minutes before netz (' + tm(z.netz - 72 * 6e4, "c") + ').</div>' : ""}
     ${extrasHTML(rd)}
-    <div class="note">${KED(S) ? "Following the Kedassia (UOHC) luach for London" : "Candle lighting " + S.cand + " min before shkia"} · change in Settings</div></div>`;
+    <div class="note">${KED(S) ? T("Following the Kedassia (UOHC) luach for London", "לפי לוח כדסיה (התאחדות) לונדון") : T("Candle lighting " + S.cand + " min before shkia", "הדלקת נרות " + S.cand + " דק׳ לפני השקיעה")} · ${T("change in Settings", "לשינוי בהגדרות")}</div></div>`;
 }

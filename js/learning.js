@@ -164,6 +164,14 @@ const ccshLabel = (kind, ref) => { const f = ref.split("|");
   if (kind === "cc") { const [k, b, e] = f; return `${CC_NAME[k][0]}${b ? " " + b : ""}${e && e !== b ? "–" + e.split(",").pop() : ""}`; }
   const [bk, k, b, e] = f; return `${bk === "2" ? "Book II, " : ""}${SH_NAME[k][0] || "chapter"} ${b}${e && e !== b ? "–" + e : ""}`; };
 
+// the same labels in Hebrew (for the app in Hebrew): numbers as Hebrew letters
+const gemNums = t => t.replace(/(\d+)\.(\d+)/g, "$1:$2").replace(/\d+/g, n => gem(+n));
+const ccshLabelHe = (kind, ref) => { const f = ref.split("|");
+  if (kind === "cc") { const [k, b, e] = f; return gemNums(`${CC_NAME[k][1]}${b ? " " + b : ""}${e && e !== b ? "–" + e.split(",").pop() : ""}`); }
+  const [bk, k, b, e] = f; return gemNums(`${bk === "2" ? "חלק ב׳, " : ""}${SH_NAME[k][1] || "פרק"} ${b}${e && e !== b ? "–" + e : ""}`); };
+const btLabelHe = ref => { const [a, b] = ref.split("|").map(cp), nm = c => c ? "פרק " + gem(c) : "הקדמה";
+  return a[0] === b[0] ? `${nm(a[0])}, ${gem(a[1])}–${gem(b[1])}` : `${nm(a[0])}:${gem(a[1])} – ${nm(b[0])}:${gem(b[1])}`; };
+
 // ---- Kiddush Levanah: may it be said on the night that begins on the evening of rd? ----
 // From 3 days after the molad (or 7, if that's the minhag: S.kl7) until half a month after it (14 days 18 h 22 min 1⅔ ch.);
 // not on Friday night or the night of Yom Tov; in Av only from Motzei Tishah BeAv, in Tishrei only from Motzei Yom Kippur.

@@ -1,7 +1,7 @@
 // Loads the app's own code (js/, all but app.js) into Node, so tools and tests use exactly what the app uses.
 // The page itself (document, storage, network) is replaced by do-nothing stand-ins.
 const fs = require("fs"), vm = require("vm"), path = require("path");
-const FILES = ["calendar", "zmanim", "shnayim-mikra", "siddur", "learning", "more", "iyun", "minyanim"];
+const FILES = ["calendar", "zmanim", "shnayim-mikra", "siddur", "learning", "more", "iyun", "minyanim", "home"];
 const dummy = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => "" : dummy, apply: () => dummy, construct: () => dummy });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
 const ctx = vm.createContext({ console, Intl, Date, Math, JSON, document: dummy, window: dummy, location: dummy, history: dummy, localStorage: store, sessionStorage: store, navigator: {}, indexedDB: dummy, caches: dummy,
