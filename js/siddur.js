@@ -252,7 +252,7 @@ function SEASONAL(nus, c) {
     { label: "Yom Tov davening", he: "תפילות יום טוב", path: A ? ["Festivals", "Shalosh Regalim"] : ["Holidays"], now: c.yt || c.ch }
   ];
 }
-async function drawSiddur() {
+async function drawSiddur() { document.documentElement.classList.toggle("reading", !!sidOpen);
   const host = $("sidHome"), rd = $("sidRead"); setTitle();
   if (sidOpen) return drawSidRead();
   host.hidden = false; rd.hidden = true;
@@ -294,7 +294,7 @@ async function drawSidRead() {
     <div class="sidFoot" id="sidFoot"${pages ? "" : " hidden"}><button class="ib" id="pgNext" aria-label="Next page">‹</button><span id="pgNum"></span><button class="ib" id="pgPrev" aria-label="Previous page">›</button></div>`;
   await sidFill(); sidLayout();
 }
-async function sidFill() { recentAdd();
+async function sidFill() { document.documentElement.classList.toggle("reading", !!sidOpen); recentAdd();
   const o = sidOpen;
   try {
     if (o.book) {
@@ -333,7 +333,7 @@ async function sidFill() { recentAdd();
     }
     if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it
       const d = await getJSON("x/derech.json");
-      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p><p class="ccsw"><button class="lk" id="derechSef">Full chassidish version (נוסח ספרד) ›</button></p>` + d.s.map(x => x.note ? `<p class="gd dnote">${esc(x.note)}</p>`
+      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p><p class="ccsw"><button class="lk" id="derechSef">${T("Full chassidish version (נוסח ספרד)", "הנוסח החסידי המלא (נוסח ספרד)")} ›</button></p>` + d.s.map(x => x.note ? `<p class="gd dnote${S.lang === "he" ? " he" : ""}">${esc(S.lang === "he" && x.note_he ? x.note_he : x.note)}</p>`
         : `${x.h ? `<h3 class="sh">${esc(x.h)}${x.n ? ` <small class="dn">${esc(x.n)}</small>` : ""}</h3>` : ""}${x.p.map(t => `<p>${t.replace(/<(?!\/?small>)[^>]*>/g, "")}</p>`).join("")}`).join("")
         + `<p class="cred">${esc(d.src)}</p>`;
       return;
@@ -380,7 +380,7 @@ function sidLayout() {
   // a fleuron after each section's title line, the first word of each paragraph set large
   b.querySelectorAll("p.hd").forEach(h => { if (!h.nextElementSibling?.classList.contains("orn")) h.insertAdjacentHTML("afterend", '<div class="orn" aria-hidden="true">❦</div>'); });
   if (fr.classList.contains("pg")) {
-    const tabs = document.querySelector(".tabs")?.offsetHeight || 64, foot = $("sidFoot").offsetHeight || 44;
+    const tabs = 12, foot = $("sidFoot").offsetHeight || 44;
     scrollTo(0, 0); const top = fr.getBoundingClientRect().top;
     const h = Math.max(300, innerHeight - top - tabs - foot - 14);
     fr.style.height = h + "px"; const w = fr.clientWidth; PG.w = w;
@@ -454,7 +454,7 @@ document.addEventListener("touchend", e => { const fr = e.target.closest?.("#sid
 document.addEventListener("keydown", e => { if (!$("sidFrame")?.classList.contains("pg") || $("sidRead")?.hidden) return; if (e.key === "ArrowLeft" || e.key === " ") { e.preventDefault(); sidGo(PG.k + 1); } else if (e.key === "ArrowRight") sidGo(PG.k - 1); });
 addEventListener("scroll", () => { if ($("sidFrame") && !$("sidFrame").classList.contains("pg")) sidRunHead(); }, { passive: true });
 let sidRz; addEventListener("resize", () => { clearTimeout(sidRz); sidRz = setTimeout(() => { if ($("sidFrame") && !$("sidRead").hidden) sidLayout(); }, 200); });
-function tehPicker() {
+function tehPicker() { document.documentElement.classList.add("reading");
   const host = $("sidRead"); $("sidHome").hidden = true; host.hidden = false;
   host.innerHTML = `<div class="rtools"><button class="chip" id="sidBack">‹ ${esc(NAV.length ? backLabel() : "Siddur")}</button></div><p class="hd he">תהלים</p><div class="kap">${Array.from({ length: 150 }, (_, i) => `<button class="chip" data-k="${i + 1}">${i + 1}</button>`).join("")}</div>`;
 }

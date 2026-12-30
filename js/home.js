@@ -59,7 +59,8 @@ const HOME = [
 // Home's sections
 const HSEC = [["Davening", "תפילה", ["today", "min", "sid", "teh", "kl", "derech"]], ["This week", "פרשת השבוע", ["sm", "hft", "sheets"]],
   ["Daily learning", "לימוד יומי", ["daf", "amud", "iyun", "mb", "my", "cc", "sh", "bt"]], ["More", "עוד", ["month", "more"]]];
-const tileHTML = x => `<button class="htile" data-home="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><b>${T(x.en, x.he)}</b><span${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(x.sub())}</span></button>`;
+const subOf = x => { try { return x.sub() || ""; } catch (e) { return ""; } };
+const tileHTML = x => `<button class="htile" data-home="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg><b>${T(x.en, x.he)}</b><span${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(subOf(x))}</span></button>`;
 // recently opened tefillos and kapitlach: "continue where you left off"
 function recentAdd() {
   const o = sidOpen; if (!o || o.hal || o.ccsh || o.hft || (o.teh && !(o.range && o.range[0] === o.range[1] && !o.half))) return;
@@ -72,11 +73,11 @@ function recentAdd() {
 }
 const recentHTML = () => (S.recent || []).length ? `<div class="hsec">${T("Recently opened", "נפתחו לאחרונה")}</div><div class="card hrec">${S.recent.map((x, i) => `<button class="tb" data-rec="${i}"><b${S.lang === "he" && x.he ? ' class="he"' : ""}>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><span>${x.o.teh ? T("Tehillim", "תהלים") : x.nus === "s" ? T("Siddur · Sefard", "סידור · ספרד") : T("Siddur · Ashkenaz", "סידור · אשכנז")}</span></button>`).join("")}</div>` : "";
 // Home in the layout chosen in Settings: button grid, sefer list, or side menu
-const rowHTML = (x, cls) => `<button class="hrow ${cls || ""}" data-home="${x.id}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg></i><span class="hrt"><b>${T(x.en, x.he)}</b><small${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(x.sub())}</small></span></button>`;
+const rowHTML = (x, cls) => `<button class="hrow ${cls || ""}" data-home="${x.id}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg></i><span class="hrt"><b>${T(x.en, x.he)}</b><small${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(subOf(x))}</small></span></button>`;
 function homeList() {
-  const n = nextZman(), [d1, d2] = dateLines(todayRd), ev = events(todayRd).ev.filter(e => !/^Omer/.test(e));
+  const n = nextZman(), [d1] = dateLines(todayRd), ev = events(todayRd).ev.filter(e => !/^Omer/.test(e));
   const open = S.hOpen || {};
-  return `<button class="hbar" data-home="today"><i class="hdot"></i><b>${esc(d1)}</b><span>· ${esc(locName())}${n ? " · " + esc(zn(n[0])) + " " + tm(n[1], "f") : ""}</span></button>
+  return `<button class="hbar" data-home="today"><i class="hdot"></i><b>${esc(d1)}</b><span>${esc(locName())}${n ? " · " + esc(zn(n[0])) + " " + tm(n[1], "f") : ""}</span></button>
     ${ev.length ? `<p class="hev2">${ev.map(e => esc(evName(e))).join(" · ")}</p>` : ""}
     ${(S.recent || []).length ? `<details class="hcard" open><summary>${T("Recently opened", "נפתחו לאחרונה")}</summary>${S.recent.map((x, i) => `<button class="hrow" data-rec="${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16 6l3.5-1 3 14-3.5 1z"/></svg></i><span class="hrt"><b${S.lang === "he" && x.he ? ' class="he"' : ""}>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><small>${x.o.teh ? T("Tehillim", "תהלים") : x.nus === "s" ? T("Siddur · Sefard", "סידור · ספרד") : T("Siddur · Ashkenaz", "סידור · אשכנז")}</small></span></button>`).join("")}</details>` : ""}
     ${HSEC.map(([en, he, ids], k) => `<details class="hcard" data-sec="${k}"${open[k] === false ? "" : " open"}><summary>${T(en, he)}</summary>${ids.map(id => rowHTML(HOME.find(x => x.id === id))).join("")}</details>`).join("")}`;
@@ -208,3 +209,4 @@ document.addEventListener("toggle", e => { const d = e.target; if (d.matches?.("
 $("sHome").value = S.homeLayout || "grid";
 $("sHome").addEventListener("change", e => { S.homeLayout = e.target.value; if (e.target.value === "menu" && !S.skin) { S.skin = "lh"; $("sSkin").value = "lh"; applySkin(); } save(); });
 document.documentElement.dataset.home = S.homeLayout || "grid";
+addEventListener("popstate", () => { if (!$("drawer").hidden) drawerOpen(false); });

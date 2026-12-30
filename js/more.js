@@ -50,7 +50,7 @@ async function fillLearn() {
 function moreHTML() {
   const dates = ldGet("luach-dates", []).map(x => ({ ...x, next: nextAnniv(x) })).sort((a, b) => a.next - b.next);
   const df = dafYomi(todayRd);
-  const monthOpts = (y, sel) => MONTHS_ORDER(y || 5787).map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${mName(m, y || 5787)}</option>`).join("");
+  const monthOpts = (y, sel) => MONTHS_ORDER(y || 5787).map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${mName(m, y || 5787, S.lang === "he")}</option>`).join("");
   const th = heb(todayRd);
   return `
   <div class="card"><div class="sec" style="margin-top:0">Tools</div>
@@ -70,12 +70,12 @@ function moreHTML() {
       <label>Type<select id="dKind"><option value="yahrzeit">Yahrzeit</option><option value="birthday">Birthday</option></select></label>
       <label>English date<input type="date" id="dG"></label><label class="ck"><input type="checkbox" id="dSun"> After shkia</label>
       <p class="gd" style="margin:0">or the Hebrew date:</p>
-      <div class="row3"><select id="dHd">${Array.from({ length: 30 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select><select id="dHm">${monthOpts(th.y, th.m)}</select><input id="dHy" type="number" value="${th.y}" inputmode="numeric"></div>
+      <div class="row3"><select id="dHd">${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${S.lang === "he" ? gem(i + 1) : i + 1}</option>`).join("")}</select><select id="dHm">${monthOpts(th.y, th.m)}</select><input id="dHy" type="number" value="${th.y}" inputmode="numeric"></div>
       <button class="done" id="dAdd">Add</button></div></details></div>
 
   <div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0">Date converter and bar mitzvah</div>
     <div class="frm"><label>English date<input type="date" id="cG"></label><label class="ck"><input type="checkbox" id="cSun"> After shkia</label>
-    <div class="row3"><select id="cHd">${Array.from({ length: 30 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select><select id="cHm">${monthOpts(th.y, th.m)}</select><input id="cHy" type="number" value="${th.y}" inputmode="numeric"></div>
+    <div class="row3"><select id="cHd">${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${S.lang === "he" ? gem(i + 1) : i + 1}</option>`).join("")}</select><select id="cHm">${monthOpts(th.y, th.m)}</select><input id="cHy" type="number" value="${th.y}" inputmode="numeric"></div>
     <div class="row3"><button class="chip" id="cToH">To Hebrew</button><button class="chip" id="cToG">To English</button><button class="chip" id="cBM">Bar mitzvah</button></div>
     <div id="cOut" class="cout"></div></div></div>`;
 }

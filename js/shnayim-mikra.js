@@ -26,7 +26,7 @@ async function smRashi(i) { if (!rCache[i]) rCache[i] = fetch("sm/r" + i + ".jso
 async function smLoad(i) { if (!smCache[i]) smCache[i] = fetch("sm/" + i + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); return smCache[i]; }
 function smCount(rd) { const d = smGet(rd), parts = smParts(parsha(rd)); let done = 0; parts.forEach(p => ALY.forEach((_, a) => { if (d[p + ":" + a]) done++; })); return [done, parts.length * 7]; }
 
-async function drawSM() {
+async function drawSM() { document.documentElement.classList.toggle("reading", !!smOpen);
   const rd = smShabbos(smWeek), name = parsha(rd), parts = smParts(name), g = gDate(rd), d = smGet(rd);
   setTitle();
   if (smOpen) return drawReader(rd, smOpen.p, smOpen.a);
@@ -66,10 +66,10 @@ async function drawReader(rd, p, a) {
   $("smList").hidden = true; $("smRead").hidden = false;
   let x, rashi = null; try { x = await smLoad(p); if (S.rashi) rashi = await smRashi(p); } catch (e) { $("smRead").innerHTML = '<div class="card">Could not load the text. Open it once with a connection; after that it works offline.</div>'; return; }
   const al = x.aliyot[a], d = smGet(rd), on = !!d[p + ":" + a];
-  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ ${esc(NAV.length ? backLabel() : "All aliyos")}</button>
-      <div class="tg2"${S.tikkun ? " hidden" : ""}><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> Mikra twice</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> Rashi</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> Taamim</label></div></div>
-    <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">Shnayim Mikra</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">Tikkun</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">With trop</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">Without trop</button></div>
-    <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd">${ALY[a]} · ${esc(al.ref)}</p>
+  $("smRead").innerHTML = `<div class="rtools"><button class="chip" id="smBack">‹ ${esc(NAV.length ? backLabel() : T("All aliyos", "כל העליות"))}</button>
+      <div class="tg2"${S.tikkun ? " hidden" : ""}><label><input type="checkbox" id="smTwice" ${S.twice === false ? "" : "checked"}> ${T("Mikra twice", "מקרא פעמיים")}</label><label><input type="checkbox" id="smRashi" ${S.rashi ? "checked" : ""}> ${T("Rashi", "רש״י")}</label><label><input type="checkbox" id="smTa" ${S.taamim === false ? "" : "checked"}> ${T("Taamim", "טעמים")}</label></div></div>
+    <div class="seg2 tkm" role="group" aria-label="View"><button data-tk="" class="${S.tikkun ? "" : "on"}">${T("Shnayim Mikra", "שנים מקרא")}</button><button data-tk="both" class="${S.tikkun === "both" || S.tikkun === true ? "on" : ""}">${T("Tikkun", "תיקון")}</button><button data-tk="trop" class="${S.tikkun === "trop" ? "on" : ""}">${T("With trop", "עם טעמים")}</button><button data-tk="stam" class="${S.tikkun === "stam" ? "on" : ""}">${T("Without trop", "בלי טעמים")}</button></div>
+    <p class="hd he" style="text-align:right">${esc(x.he)} · ${ALYH[a]}</p><p class="gd"${S.lang === "he" ? ' style="text-align:right"' : ""}>${S.lang === "he" ? gemNums(al.ref.replace(/^\S+ /, "")).replace(/-/g, "–") : ALY[a] + " · " + esc(al.ref)}</p>
     ${S.tikkun ? `<div class="tik${S.nusach === "s" ? " sf" : ""} tk-${S.tikkun === true ? "both" : S.tikkun}">${al.v.map(([c, v, t]) => `<div class="c1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${esc(kri(t))}</div><div class="c2">${S.tikkun === "stam" ? `<span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>` : ""}${esc(stam(t))}</div>`).join("")}</div>` : `<div class="flow">${al.v.map(([c, v, t, o], i) => { const m = esc(tamim(kri(t))), rs = rashi && rashi[a] && rashi[a][i] || [], b = brk(t), ch = i === 0 || al.v[i - 1][0] !== c;
       return `${ch ? `<div class="pch">פרק ${gem(c)}</div>` : ""}<div class="pv${b === "פ" ? " pp" : b === "ס" ? " ps" : ""}"><p class="r1"><span class="vn">${gem(v).replace(/[׳״]/g, "")}</span>${m}</p>${S.twice === false ? "" : `<p class="r2">${m}</p>`}${o ? `<p class="tg">${esc(o).replace(/\(([^)]*)\)/g, '<small class="tv">($1)</small>')}</p>` : ""}${rs.length ? `<div class="rs">${rs.map(([dh, tx]) => `<b>${esc(dh)}</b> ${esc(tx)}`).join(" ")}</div>` : ""}</div>`; }).join("")}</div>`}
     <button class="done" id="smDone" data-p="${p}" data-a="${a}">${on ? "Done ✓ · next aliyah" : "Mark " + ALY[a] + " done"}</button>`;

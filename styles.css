@@ -446,3 +446,4 @@ html.skin-lh .dhead{background:linear-gradient(180deg,#0a2f5c,#1f4f86)}
 .drow{display:flex;align-items:center;gap:14px;width:100%;padding:11px 18px;background:none;border:0;font:inherit;font-size:16.5px;color:var(--ink);text-align:start;cursor:pointer}
 .drow:active{background:var(--tint)}.drow svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dfoot{margin:14px 18px 0;padding-top:12px;border-top:1px solid var(--sep);color:var(--mute);font-size:13.5px}
+html.reading #backBar{display:none}

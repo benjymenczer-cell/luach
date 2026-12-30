@@ -77,14 +77,12 @@ function drawList() {
 }
 
 function render() {
+  document.documentElement.classList.remove("reading");
   document.documentElement.dataset.view = S.view;
   gpsLocOpt();
   if (S.view === "list") { S.view = "month"; S.mview = "list"; } if (S.view === "set") S.view = "more";
   const mv = S.view === "month" ? (S.mview === "list" ? "list" : "month") : S.view;
   for (const [v, id] of [["home", "vHome"], ["find", "vFind"], ["pg", "vPg"], ["today", "vToday"], ["min", "vMin"], ["month", "vMonth"], ["list", "vList"], ["sid", "vSid"], ["sm", "vSM"], ["more", "vMore"], ["more", "vSet"]]) $(id).hidden = mv !== v;
-  document.querySelectorAll(".tabs button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === S.view) || (b.dataset.v === S.view && b.setAttribute("aria-current", "page")));
-  const tabV = S.view === "sid" && NAV[NAV.length - 1]?.v === "sm" ? "sm" : S.view; // a Learn text opened in the reader still belongs to Learn
-  document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === tabV ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const noArrows = !["today", "min", "month"].includes(S.view); // day/month arrows only where they mean something
   $("prev").disabled = $("next").disabled = noArrows;
   $("prev").style.visibility = $("next").style.visibility = noArrows ? "hidden" : ""; // Learn has its own week buttons in the Shnayim Mikra card
@@ -92,7 +90,7 @@ function render() {
   $("next").setAttribute("aria-label", S.view === "today" || S.view === "min" ? "Next day" : S.view === "sm" ? "Next parsha" : "Next month");
   setTitle();
   { let bb = $("backBar"); if (!bb) { bb = document.createElement("div"); bb.id = "backBar"; document.querySelector("main").prepend(bb); }
-    const own = (S.view === "sid" && (sidOpen || $("sidRead") && !$("sidRead").hidden)) || (S.view === "sm" && smOpen); // those screens have their own back button
+    const own = (S.view === "sid" && !!sidOpen) || (S.view === "sm" && !!smOpen); // those screens have their own back button
     const back = S.view === "home" || own ? "" : NAV.length ? `<button class="chip" id="navBack">‹ ${esc(backLabel())}</button>` : `<button class="chip" id="navHome">‹ ${T("Home", "בית")}</button>`;
     const home = (S.view === "today" || S.view === "min") && sel !== todayRd ? `<button class="chip" id="navToday">${T("Today", "היום")} ›</button>` : "";
     bb.innerHTML = back || home ? `${back || "<span></span>"}${home}` : ""; bb.hidden = !(back || home); }
@@ -118,10 +116,10 @@ function navBack() { if (NAV.length) history.back(); }
 // the back button names the screen it returns to
 function backLabel() {
   const t = NAV[NAV.length - 1]; if (!t) return "";
-  if (t.v === "sm") return t.smOpen ? ALY[t.smOpen.a] : S.view === "sm" && smOpen ? "All aliyos" : "Learn";
+  if (t.v === "sm") return t.smOpen ? T(ALY[t.smOpen.a], ALYH[t.smOpen.a]) : S.view === "sm" && smOpen ? T("All aliyos", "כל העליות") : T("Shnayim Mikra", "שנים מקרא");
   if (t.v === "sid") return t.sidOpen ? T("Back", "חזרה") : T("Siddur", "סידור");
-  if (t.v === "month") return S.lang === "he" ? T("", "לוח השנה") : GM[t.cm];
-  if (t.v === "today") return t.sel === todayRd ? "Today" : WD[dow(t.sel)].slice(0, 3) + " " + gDate(t.sel).d + " " + GM[gDate(t.sel).m].slice(0, 3);
+  if (t.v === "month") return S.lang === "he" ? "לוח השנה" : GM[t.cm];
+  if (t.v === "today") return t.sel === todayRd ? T("Zmanim", "זמנים") : S.lang === "he" ? hebStr(heb(t.sel)).replace(/ תש.*$/, "") : WD[dow(t.sel)].slice(0, 3) + " " + gDate(t.sel).d + " " + GM[gDate(t.sel).m].slice(0, 3);
   if (t.v === "home") return T("Home", "בית");
   return S.lang === "he" ? "חזרה" : VNAME[t.v] || "Back";
 }
@@ -137,7 +135,7 @@ function move(k) {
   render();
 }
 
-$("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join("") + '<option value="gps">Current location (GPS)</option>';
+$("sLoc").innerHTML = LOCS.map((l, i) => `<option value="${i}">${S.lang === "he" && LOC_HE[l[0]] ? LOC_HE[l[0]] : l[0]}</option>`).join("") + `<option value="gps">${T("Current location (GPS)", "המיקום הנוכחי (GPS)")}</option>`;
 $("sLuach").value = S.luach; $("sLoc").value = S.loc === "gps" ? "gps" : S.loc; $("sCand").value = S.cand; $("sEnd").value = S.end; $("sFmt").value = S.fmt; $("sSkin").value = S.skin || ""; $("sGrid").value = S.gridShkia ? "1" : "0";
 $("sGrid").addEventListener("change", e => { S.gridShkia = e.target.value === "1"; save(); render(); });
 // look ("skin"): a class on <html>; the blue look uses Heebo/Assistant, fetched only when chosen
@@ -155,7 +153,7 @@ function gpsSet(p) {
   if (old && kmTo(old.lat, old.lon, lat, lon) < 1) { old.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; return; }
   S.gps = { lat, lon, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; gpsName();
 }
-function gpsLocOpt() { const o = $("sLoc").querySelector('option[value="gps"]'); if (o) o.textContent = S.gps && S.loc === "gps" ? "Current location: " + gpsLabel().replace(" (GPS)", "") : "Current location (GPS)"; }
+function gpsLocOpt() { const o = $("sLoc").querySelector('option[value="gps"]'); if (o) o.textContent = S.gps && S.loc === "gps" ? T("Current location: ", "המיקום הנוכחי: ") + gpsLabel().replace(" (GPS)", "") : T("Current location (GPS)", "המיקום הנוכחי (GPS)"); }
 if (S.loc === "gps") {
   gpsName();
   navigator.geolocation?.getCurrentPosition(p => { const before = JSON.stringify(S.gps); gpsSet(p); if (JSON.stringify(S.gps) !== before) { save(); render(); } gpsLocOpt(); }, () => {}, { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60e3 });
@@ -174,14 +172,7 @@ $("prev").onclick = () => move(-1);
 $("next").onclick = () => move(1);
 $("goToday").onclick = () => { sel = todayRd; setMonthFrom(sel); render(); };
 $("jump").addEventListener("change", e => { const v = e.target.value; if (!v) return; sel = rdOf(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)); setMonthFrom(sel); render(); });
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-  NAV.length = 0;
-  if ((b.dataset.v === "today" || b.dataset.v === "min") && S.view === b.dataset.v) sel = todayRd;
-  if (b.dataset.v === "today") setMonthFrom(sel);
-  if (b.dataset.v === "sm" && S.view === "sm") { smWeek = 0; smOpen = null; }
-  if (b.dataset.v === "sid" && S.view === "sid") sidOpen = null;
-  S.view = b.dataset.v; save(); render(); scrollTo(0, 0);
-});
+
 $("dayCard").addEventListener("click", e => { const b = e.target.closest("[data-goday]"); if (!b) return; navPush(); sel = +b.dataset.goday; S.view = "today"; save(); render(); scrollTo(0, 0); });
 $("grid").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; sel = +c.dataset.rd; render(); $("dayCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("list").addEventListener("click", e => { const c = e.target.closest("[data-rd]"); if (!c) return; navPush(); sel = +c.dataset.rd; S.view = "today"; save(); render(); scrollTo(0, 0); });
