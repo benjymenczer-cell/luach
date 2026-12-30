@@ -22,7 +22,7 @@ function extrasHTML(rd) {
 }
 const fmtWhen = (ms, mode) => { const d = new Date(ms); const day = new Intl.DateTimeFormat(S.lang === "he" ? "he" : "en-GB", { timeZone: L()[3], weekday: "short", day: "numeric", month: "short" }).format(d); return day + " " + tm(ms, mode || "c"); };
 function tick() {
-  if (S.view === "home") { const n = nextZman(); if (!n || !$("hIn")) return render(); $("hIn").textContent = zIn(n[1]); }
+  if (S.view === "home") { const n = nextZman(), k = n ? n[0] + n[1] : ""; if (k !== window.homeNext) { window.homeNext = k; return render(); } if ($("hIn") && n) $("hIn").textContent = zIn(n[1]); return; }
   if (typeof ZNEXT !== "undefined" && ZNEXT && (S.view === "today") && sel === todayRd) { if (Date.now() >= ZNEXT.ms) render(); else if ($("zIn")) $("zIn").textContent = zIn(ZNEXT.ms); }
   const el = $("cd"); if (!el) return;
   const z = Z(todayRd), now = Date.now(), k = KED(S), rows = [["Netz", z.netz, "c"], ["Sof zman Shema (MGA)", z.shmaM, "f"], ["Sof zman Shema (Gra)", z.shmaG, "f"], ["Chatzos", z.chatzos, "r"], ["Mincha gedolah", z.mg, k ? "r" : "c"], ["Plag haMincha", z.plag, k ? "r" : "c"], ["Shkia", z.shkia, "f"], [k ? "Laila" : "Tzeis", k ? z.lila8 : z.tzeis, "c"]];

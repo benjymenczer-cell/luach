@@ -71,7 +71,37 @@ function recentAdd() {
   if (!ent.he && o.path) sidIndex(o.nus || nusach()).then(idx => { let l = idx, n; for (const k of o.path) { n = (l || []).find(x => x.e === k); l = n?.c; } if (n) { ent.he = n.t; save(); } }).catch(() => {});
 }
 const recentHTML = () => (S.recent || []).length ? `<div class="hsec">${T("Recently opened", "נפתחו לאחרונה")}</div><div class="card hrec">${S.recent.map((x, i) => `<button class="tb" data-rec="${i}"><b${S.lang === "he" && x.he ? ' class="he"' : ""}>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><span>${x.o.teh ? T("Tehillim", "תהלים") : x.nus === "s" ? T("Siddur · Sefard", "סידור · ספרד") : T("Siddur · Ashkenaz", "סידור · אשכנז")}</span></button>`).join("")}</div>` : "";
+// Home in the layout chosen in Settings: button grid, sefer list, or side menu
+const rowHTML = (x, cls) => `<button class="hrow ${cls || ""}" data-home="${x.id}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg></i><span class="hrt"><b>${T(x.en, x.he)}</b><small${x.lbl ? ` id="${x.lbl}"` : ""}>${esc(x.sub())}</small></span></button>`;
+function homeList() {
+  const n = nextZman(), [d1, d2] = dateLines(todayRd), ev = events(todayRd).ev.filter(e => !/^Omer/.test(e));
+  const open = S.hOpen || {};
+  return `<button class="hbar" data-home="today"><i class="hdot"></i><b>${esc(d1)}</b><span>· ${esc(locName())}${n ? " · " + esc(zn(n[0])) + " " + tm(n[1], "f") : ""}</span></button>
+    ${ev.length ? `<p class="hev2">${ev.map(e => esc(evName(e))).join(" · ")}</p>` : ""}
+    ${(S.recent || []).length ? `<details class="hcard" open><summary>${T("Recently opened", "נפתחו לאחרונה")}</summary>${S.recent.map((x, i) => `<button class="hrow" data-rec="${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16 6l3.5-1 3 14-3.5 1z"/></svg></i><span class="hrt"><b${S.lang === "he" && x.he ? ' class="he"' : ""}>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><small>${x.o.teh ? T("Tehillim", "תהלים") : x.nus === "s" ? T("Siddur · Sefard", "סידור · ספרד") : T("Siddur · Ashkenaz", "סידור · אשכנז")}</small></span></button>`).join("")}</details>` : ""}
+    ${HSEC.map(([en, he, ids], k) => `<details class="hcard" data-sec="${k}"${open[k] === false ? "" : " open"}><summary>${T(en, he)}</summary>${ids.map(id => rowHTML(HOME.find(x => x.id === id))).join("")}</details>`).join("")}`;
+}
+function homeMenu() {
+  const n = nextZman(), [d1, d2] = dateLines(todayRd);
+  return `<div class="mtoday" data-home="today"><b>${esc(d1)}</b><span>${esc(d2)}</span>${n ? `<em>${T("Next", "הבא")} · ${esc(zn(n[0]))} · ${tm(n[1], "f")} <small id="hIn">${zIn(n[1])}</small></em>` : ""}</div>
+    ${(S.recent || []).length ? `<div class="mcard">${S.recent.slice(0, 2).map((x, i) => `<button class="hrow tile" data-rec="${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2V3z"/></svg></i><span class="hrt"><b>${esc(S.lang === "he" && x.he ? x.he : x.en)}</b><small>${T("Continue", "המשך")}</small></span></button>`).join("")}</div>` : ""}
+    <div class="mcard">${["today", "min", "sid", "teh", "sm", "daf"].map(id => rowHTML(HOME.find(x => x.id === id), "tile")).join("")}</div>
+    <p class="mhint">${T("Everything else is in the menu ☰", "כל השאר בתפריט ☰")}</p>`;
+}
+function drawerOpen(on) {
+  const d = $("drawer");
+  if (!on) { d.hidden = true; document.documentElement.classList.remove("drawer-on"); return; }
+  const n = nextZman();
+  d.innerHTML = `<div class="dscrim" data-dclose></div><nav class="dpanel"><div class="dhead"><img src="icon-180.png" alt=""><b>${T("Luach", "לוח")}</b></div>
+    ${HSEC.map(([en, he, ids]) => `<div class="dsec">${T(en, he)}</div>${ids.map(id => { const x = HOME.find(y => y.id === id); return `<button class="drow" data-home="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.ic}</svg>${T(x.en, x.he)}</button>`; }).join("")}`).join("")}
+    <button class="drow" data-dsearch><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${T("Search", "חיפוש")}</button>
+    ${n ? `<p class="dfoot">${T("Next", "הבא")} · ${esc(zn(n[0]))} · ${tm(n[1], "f")}</p>` : ""}</nav>`;
+  d.hidden = false; requestAnimationFrame(() => document.documentElement.classList.add("drawer-on"));
+}
 function drawHome() {
+  document.documentElement.dataset.home = S.homeLayout || "grid";
+  if (S.homeLayout === "list") { $("vHome").innerHTML = homeList(); fillLearn(); return; }
+  if (S.homeLayout === "menu") { $("vHome").innerHTML = homeMenu(); return; }
   const [d1, d2] = dateLines(todayRd), ev = events(todayRd).ev.filter(e => !/^Omer/.test(e)), n = nextZman();
   $("vHome").innerHTML = `<div class="hhead">
       <button class="hpill" data-home="today"><p class="hdate">${esc(d1)}</p><p class="hsub">${esc(d2)} · ${esc(locName())}</p></button>
@@ -102,6 +132,10 @@ async function homeOpen(id) {
 }
 document.addEventListener("click", e => {
   if (e.target.closest("#hSet")) return homeOpen("more");
+  if (e.target.closest("#hMenu")) return drawerOpen(true);
+  if (e.target.closest("[data-dclose]")) return drawerOpen(false);
+  if (e.target.closest("[data-dsearch]")) { drawerOpen(false); navPush(); S.view = "find"; save(); render(); return; }
+  if (e.target.closest("#drawer [data-home]")) drawerOpen(false);
   if (e.target.closest("#hSrch")) { navPush(); S.view = "find"; save(); render(); setTimeout(() => $("fq")?.focus(), 50); return; }
   const rc = e.target.closest("[data-rec]"); if (rc) { const x = S.recent[+rc.dataset.rec]; navPush(); S.view = "sid"; sidOpen = x.o; save(); render(); scrollTo(0, 0); return; }
   const fr = e.target.closest("[data-find]"); if (fr) { const r = FOUND[+fr.dataset.find]; if (r) r.go(); return; }
@@ -121,7 +155,7 @@ async function drawPg() {
 }
 
 // fixed words of the page itself (Settings, Calendar), in Hebrew when the app is set to Hebrew
-const I18N = { "All texts, about 15 MB": "כל הטקסטים, כ-15 מגה", "Settings, ticks and dates": "הגדרות, סימונים ותאריכים", "Add a date": "הוספת תאריך", "Name": "שם", "Type": "סוג", "Yahrzeit": "יארצייט", "Birthday": "יום הולדת",
+const I18N = { "Home screen": "מסך הבית", "Button grid": "כפתורים", "Sefer list": "רשימה", "Side menu": "תפריט צד", "Navy and gold": "כחול כהה וזהב", "Blue": "כחול", "All texts, about 15 MB": "כל הטקסטים, כ-15 מגה", "Settings, ticks and dates": "הגדרות, סימונים ותאריכים", "Add a date": "הוספת תאריך", "Name": "שם", "Type": "סוג", "Yahrzeit": "יארצייט", "Birthday": "יום הולדת",
   "English date": "תאריך לועזי", "After shkia": "אחרי השקיעה", "or the Hebrew date:": "או התאריך העברי:", "Add": "הוסף", "To Hebrew": "לעברי", "To English": "ללועזי", "Bar mitzvah": "בר מצוה",
   "Calendar: tap the link, then Subscribe. Times are the Kedassia (London) times. To get alerts, turn off \"Remove Alerts\" for this calendar in iPhone Settings › Calendar › Accounts.": "יומן: הקש על הקישור ואז Subscribe. הזמנים לפי כדסיה (לונדון).",
   "Add a yahrzeit or Hebrew birthday and the app works out its date every year.": "הוסף יארצייט או יום הולדת עברי והאפליקציה תחשב את התאריך בכל שנה.", "Language": "שפה", "Times follow": "הזמנים לפי", "Luach": "לוח", "Kedassia (UOHC), London": "כדסיה (התאחדות), לונדון", "Calculated for a location": "חישוב למקום", "Place": "מקום", "Location": "מיקום",
@@ -169,3 +203,8 @@ async function findRun() {
 }
 const hebNum = t => [...t.replace(/[״׳"']/g, "")].reduce((a, c) => a + ({ א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100 }[c] || 0), 0);
 document.addEventListener("input", e => { if (e.target.id === "fq") findRun(); });
+
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches?.("details[data-sec]")) { S.hOpen = { ...(S.hOpen || {}), [d.dataset.sec]: d.open }; save(); } }, true);
+$("sHome").value = S.homeLayout || "grid";
+$("sHome").addEventListener("change", e => { S.homeLayout = e.target.value; if (e.target.value === "menu" && !S.skin) { S.skin = "lh"; $("sSkin").value = "lh"; applySkin(); } save(); });
+document.documentElement.dataset.home = S.homeLayout || "grid";
