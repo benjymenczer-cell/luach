@@ -452,3 +452,20 @@ html.reading #backBar{display:none}
 .dins{font-size:.6em;line-height:1.55;text-align:justify;color:var(--mute);margin:10px 0 6px}
 .dtx{margin:4px 0 12px}.dtx small,.dpre{font-size:.5em;color:var(--mute);font-weight:400}
 .dfw{font-size:1.3em;font-weight:700}
+/* month and year picker */
+html[data-view=month] #title,html[data-view=list] #title{cursor:pointer}
+html[data-view=month] #title b::after,html[data-view=list] #title b::after{content:" ⌄";font-size:.8em;opacity:.7}
+#mpick{position:fixed;inset:0;z-index:40}
+.mpscrim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+.mpsheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .22s ease;max-width:560px;margin:0 auto}
+#mpick.on .mpscrim{opacity:1}#mpick.on .mpsheet{transform:none}
+.mphead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mphead .seg2{flex:1}.mphead .ib{color:var(--acc);font-size:24px}
+.mpbody{display:grid;grid-template-columns:92px 1fr;gap:12px;height:300px}
+.mpy{overflow-y:auto;border-inline-end:1px solid var(--sep);padding-inline-end:6px;-webkit-overflow-scrolling:touch}
+.mpy button{display:block;width:100%;padding:9px 4px;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.mpy button.on{background:var(--navy,#13294b);color:#fff;font-weight:700}
+.mpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.mpm button{padding:13px 2px;border:1px solid var(--sep);border-radius:11px;background:var(--bg);font:inherit;font-size:14px;color:var(--acc);cursor:pointer}
+.mpm button.he{font-size:17px}.mpm button.cur{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:700}
+.mpm button:active,.mpy button:active{background:var(--tint)}
+.mphead .seg2{margin:0}.mphead .seg2 button{min-height:38px}

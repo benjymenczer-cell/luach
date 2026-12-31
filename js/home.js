@@ -210,3 +210,37 @@ $("sHome").value = S.homeLayout || "grid";
 $("sHome").addEventListener("change", e => { S.homeLayout = e.target.value; if (e.target.value === "menu" && !S.skin) { S.skin = "lh"; $("sSkin").value = "lh"; applySkin(); } save(); });
 document.documentElement.dataset.home = S.homeLayout || "grid";
 addEventListener("popstate", () => { if (!$("drawer").hidden) drawerOpen(false); });
+
+// Calendar: tap the month at the top to jump to any month and year (English or Hebrew)
+let MP = null; // { heb: bool, y }
+function mpOpen() {
+  const he = S.lang === "he", h = heb(rdOf(cy, cm, 15));
+  MP = { heb: he, y: he ? h.y : cy };
+  let d = $("mpick"); if (!d) { d = document.createElement("div"); d.id = "mpick"; document.body.append(d); }
+  mpDraw(); d.hidden = false; requestAnimationFrame(() => { d.classList.add("on"); d.querySelector(".mpy .on")?.scrollIntoView({ block: "center" }); });
+}
+function mpClose() { const d = $("mpick"); if (d) { d.classList.remove("on"); setTimeout(() => d.hidden = true, 200); } }
+function mpDraw() {
+  const d = $("mpick"), hy = heb(todayRd).y, gy = gDate(todayRd).y;
+  const years = MP.heb ? Array.from({ length: 141 }, (_, i) => hy - 100 + i) : Array.from({ length: 141 }, (_, i) => gy - 100 + i);
+  const curM = MP.heb ? heb(rdOf(cy, cm, 15)).m : cm, curY = MP.heb ? heb(rdOf(cy, cm, 15)).y : cy;
+  const months = MP.heb ? MONTHS_ORDER(MP.y).map(m => [m, mName(m, MP.y, true)]) : GM.map((n, i) => [i, S.lang === "he" ? GM_HE[i] : n]);
+  d.innerHTML = `<div class="mpscrim" data-mp="x"></div><div class="mpsheet">
+    <div class="mphead"><div class="seg2"><button data-mp="g" class="${MP.heb ? "" : "on"}">${T("English", "לועזי")}</button><button data-mp="h" class="${MP.heb ? "on" : ""}">${T("Hebrew", "עברי")}</button></div>
+      <button class="chip" data-mp="t">${T("Today", "היום")}</button><button class="ib" data-mp="x" aria-label="Close">×</button></div>
+    <div class="mpbody"><div class="mpy">${years.map(y => `<button data-mpy="${y}" class="${y === MP.y ? "on" : ""}">${MP.heb ? gem(y) : y}</button>`).join("")}</div>
+      <div class="mpm">${months.map(([m, n]) => `<button data-mpm="${m}" class="${MP.y === curY && m === curM ? "cur" : ""}${MP.heb ? " he" : ""}">${esc(n)}</button>`).join("")}</div></div></div>`;
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#title") && (S.view === "month" || S.view === "list")) return mpOpen();
+  const b = e.target.closest("[data-mp],[data-mpy],[data-mpm]"); if (!b || !$("mpick")?.contains(b)) return;
+  const k = b.dataset.mp;
+  if (k === "x") return mpClose();
+  if (k === "g" || k === "h") { const h = heb(rdOf(cy, cm, 15)); MP = { heb: k === "h", y: k === "h" ? h.y : cy }; mpDraw(); $("mpick").querySelector(".mpy .on")?.scrollIntoView({ block: "center" }); return; }
+  if (k === "t") { sel = todayRd; setMonthFrom(todayRd); save(); render(); return mpClose(); }
+  if (b.dataset.mpy) { MP.y = +b.dataset.mpy; const top = $("mpick").querySelector(".mpy").scrollTop; mpDraw(); $("mpick").querySelector(".mpy").scrollTop = top; return; }
+  if (b.dataset.mpm != null) {
+    const rd = MP.heb ? fx(MP.y, +b.dataset.mpm, 1) : rdOf(MP.y, +b.dataset.mpm, 1);
+    navPush(); setMonthFrom(rd); sel = MP.heb ? rd : (gDate(todayRd).y === MP.y && gDate(todayRd).m === +b.dataset.mpm ? todayRd : rd); save(); render(); mpClose();
+  }
+});
