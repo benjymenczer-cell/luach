@@ -447,3 +447,8 @@ html.skin-lh .dhead{background:linear-gradient(180deg,#0a2f5c,#1f4f86)}
 .drow:active{background:var(--tint)}.drow svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dfoot{margin:14px 18px 0;padding-top:12px;border-top:1px solid var(--sep);color:var(--mute);font-size:13.5px}
 html.reading #backBar{display:none}
+/* Tefillas haderech, laid out as in the siddur */
+.dtitle{text-align:center!important;font-size:1.25em!important;margin-bottom:10px}
+.dins{font-size:.6em;line-height:1.55;text-align:justify;color:var(--mute);margin:10px 0 6px}
+.dtx{margin:4px 0 12px}.dtx small,.dpre{font-size:.5em;color:var(--mute);font-weight:400}
+.dfw{font-size:1.3em;font-weight:700}

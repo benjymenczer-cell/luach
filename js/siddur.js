@@ -232,7 +232,7 @@ const EVERY = nus => nus === "a" ? [
   ["Bentching", ["Berachot", "Birkat HaMazon"], "ברכת המזון"], ["Brachos", ["Berachot", "Birkat Hanehenin"], "ברכות הנהנין"], ["Asher Yatzar", ["Weekday", "Shacharit", "Preparatory Prayers", "Asher Yatzar"], "אשר יצר"],
   ["Tefillas haderech", ["@derech"], "תפילת הדרך"], ["Krias Shema al hamitah", ["Weekday", "Maariv", "Keri'at Shema al Hamita"], "קריאת שמע על המטה"], ["Kiddush Levanah", ["Weekday", "Maariv", "Birkat HaLevana"], "קידוש לבנה"], ["Kaddish", ["Kaddish"], "קדיש"]
 ] : [
-  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"], ["Tefillas haderech", ["Blessings", "Traveler's Prayer"], "תפילת הדרך"], ["Tefillas haderech · flying", ["Blessings", "Air Traveler's Prayer"], "תפילת הדרך לטסים"],
+  ["Upon arising", ["Upon Arising"], "השכמת הבוקר"], ["Bentching", ["Birchat HaMazon"], "ברכת המזון"], ["Brachos", ["Various Blessings"], "ברכות"], ["Krias Shema al hamitah", ["Bedtime Shema"], "קריאת שמע על המטה"], ["Tefillas haderech", ["@derech"], "תפילת הדרך"], ["Tefillas haderech · flying", ["Blessings", "Air Traveler's Prayer"], "תפילת הדרך לטסים"],
   ["Kiddush Levanah", ["Kiddush Levanah"], "קידוש לבנה"], ["Other tefillos and segulos", ["Various Prayers & Segulot"], "תפילות וסגולות"]
 ];
 
@@ -331,11 +331,13 @@ async function sidFill() { document.documentElement.classList.toggle("reading", 
         + `<p class="cred"${S.lang === "he" ? " hidden" : ""}>Text: Tanach with Ta'amei Hamikra; Rashi; Metzudas David; English: JPS 1917 (public domain); via Sefaria. Haftarah tables: Hebcal (${o.hft.nus === "s" ? "Sefard" : "Ashkenaz"} custom, outside Eretz Yisroel).</p>`;
       return;
     }
-    if (o.derech) { // Tefillas haderech with the pesukim and kapitlach said after it
-      const d = await getJSON("x/derech.json");
-      $("sidBody").innerHTML = `<p class="hd he">תְּפִלַּת הַדֶּרֶךְ</p><p class="ccsw"><button class="lk" id="derechSef">${T("Full chassidish version (נוסח ספרד)", "הנוסח החסידי המלא (נוסח ספרד)")} ›</button></p>` + d.s.map(x => x.note ? `<p class="gd dnote${S.lang === "he" ? " he" : ""}">${esc(S.lang === "he" && x.note_he ? x.note_he : x.note)}</p>`
-        : `${x.h ? `<h3 class="sh">${esc(x.h)}${x.n ? ` <small class="dn">${esc(x.n)}</small>` : ""}</h3>` : ""}${x.p.map(t => `<p>${t.replace(/<(?!\/?small>)[^>]*>/g, "")}</p>`).join("")}`).join("")
-        + `<p class="cred">${esc(d.src)}</p>`;
+    if (o.derech) { // Tefillas haderech as laid out in the siddur: small instructions, then each tefillah with its first word large
+      const d = await getJSON("x/derech.json"), keep = t => t.replace(/<(?!\/?small>)[^>]*>/g, "");
+      const big = t => { const m = keep(t).match(/^(\S+)(.*)$/s); return m ? `<b class="dfw">${m[1]}</b>${m[2]}` : keep(t); };
+      $("sidBody").innerHTML = `<p class="hd he dtitle">${esc(d.title)}</p>` + d.s.map(x => x.i ? `<p class="dins">${esc(x.i)}</p>`
+        : x.h ? `<h3 class="sh">${esc(x.h)}</h3>`
+        : `<p class="dtx">${x.pre ? `<small class="dpre">${esc(x.pre)}</small> ` : ""}${big(x.t)}</p>`).join("")
+        + `<p class="ccsw"><button class="lk" id="derechSef">${T("Full chassidish version (נוסח ספרד)", "הנוסח החסידי (נוסח ספרד)")} ›</button></p>`;
       return;
     }
     if (o.hal) { // the day's Daf HaYomi B'Halacha: each se'if of the Shulchan Aruch, then its Mishnah Berurah, then any Biur Halacha

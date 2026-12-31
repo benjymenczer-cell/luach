@@ -129,7 +129,7 @@ async function homeOpen(id) {
   if (id === "bt") return moreClick({ target: { closest: () => ({ id: "btToday", dataset: {} }) } });
   if (id === "my" || id === "sheets") return go("pg", () => { S.pg = id; });
   if (id === "kl") return go("sid", () => { sidOpen = nusach() === "s" ? { nus: "s", path: ["Kiddush Levanah"], svc: "night", label: "Kiddush Levanah" } : { nus: "a", path: ["Weekday", "Maariv", "Birkat HaLevana"], svc: "night", label: "Kiddush Levanah" }; });
-  if (id === "derech") return go("sid", () => { sidOpen = nusach() === "s" ? { nus: "s", path: ["Blessings", "Traveler's Prayer"], svc: "shacharis", label: "Tefillas haderech" } : { nus: "a", derech: 1, label: "Tefillas haderech" }; });
+  if (id === "derech") return go("sid", () => { sidOpen = { nus: nusach(), derech: 1, label: "Tefillas haderech" }; });
 }
 document.addEventListener("click", e => {
   if (e.target.closest("#hSet")) return homeOpen("more");
