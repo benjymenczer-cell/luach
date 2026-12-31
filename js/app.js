@@ -180,6 +180,8 @@ addEventListener("keydown", e => { if (/SELECT|INPUT/.test(e.target.tagName)) re
 S.view = "home"; // the app always opens on Home
 applyLang();
 render();
+// which version of the app this is, shown at the foot of Settings
+if (self.caches) caches.keys().then(k => { const v = k.map(x => x.match(/^luach-v(\d+)$/)?.[1]).filter(Boolean).pop(); if (v && $("verLine")) $("verLine").textContent = T("App version ", "גרסה ") + v; }).catch(() => {});
 if ("serviceWorker" in navigator) {
   const hadSW = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
